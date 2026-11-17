@@ -12,9 +12,17 @@
 - Never guess, extrapolate, or propose arbitrary mechanisms (such as ungrounded timers, transition ads, or altered limits) without verifying against canonical documentation and actual code.
 
 ## Session Lifecycle Commands & Portable Cross-System Sync (`github.com/bsookying/agy-workspace`)
-- **/update**: Trigger the `okf` skill workflow to inspect recent changes, update concept documents, refresh progressive disclosure indexes, append to `knowledge/log.md`, log model/credit usage via `python3 ~/knowledge/scripts/log_model_usage.py`, and push global AGY settings/knowledge to GitHub via `python3 ~/knowledge/scripts/sync_agy.py push`.
-- **/wrapup**: Trigger the `okf` skill workflow to verify codebase health (build/lint), ensure all work is documented in `knowledge/`, record a comprehensive session handover in `knowledge/log.md`, log model/credit usage to `~/knowledge/model_usage_log.md`, sync portable AGY global settings & master knowledge to `github.com/bsookying/agy-workspace` via `python3 ~/knowledge/scripts/sync_agy.py push`, check git status, and provide a clear starting point for the next session.
-- **"sync my agy setup" / "pull my agy setup"**: Run `python3 ~/knowledge/scripts/sync_agy.py push` (or `pull` when arriving on a new machine) to synchronize `~/.gemini/config/` (`GEMINI.md`, `skills/`, sanitized `mcp_config.template.json`) and `~/knowledge/` (`index.md`, `log.md`, `model_usage_log.md`, `scripts/`) with the private repo `github.com/bsookying/agy-workspace`.
+- **/update**: Trigger the `okf` skill workflow to inspect recent changes, update concept documents, refresh progressive disclosure indexes, append to `knowledge/log.md`, log model/credit usage via `python3 ~/knowledge/scripts/log_model_usage.py` (`python` on Windows), and push global AGY settings/knowledge to GitHub via `python3 ~/knowledge/scripts/sync_agy.py push` (`python` on Windows).
+- **/wrapup**: Trigger the `okf` skill workflow to verify codebase health (build/lint), ensure all work is documented in `knowledge/`, record a comprehensive session handover in `knowledge/log.md`, log model/credit usage to `~/knowledge/model_usage_log.md`, sync portable AGY global settings & master knowledge to `github.com/bsookying/agy-workspace` via `python3 ~/knowledge/scripts/sync_agy.py push` (`python` on Windows), check git status, and provide a clear starting point for the next session.
+- **"sync my agy setup" / "pull my agy setup"**: Run `python3 ~/knowledge/scripts/sync_agy.py push` (`pull --with-plugins` when arriving on a new machine; use `python` on Windows) to synchronize `~/.gemini/config/` (`GEMINI.md`, `skills/`, sanitized `mcp_config.template.json`), RevenueCat plugins, and `~/knowledge/` (`index.md`, `playbooks/`, `log.md`, `model_usage_log.md`, `scripts/`) with the private repo `github.com/bsookying/agy-workspace`.
+
+## Configured MCP Servers & Plugins (`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`)
+- **`dart-flutter` (`dart mcp-server`)**: Prefer live Dart Analyzer, `dart fix`, `dart format`, `pub.dev` lookup, hot reload, and live widget/runtime inspection over ad-hoc Python regex patch scripts when working on Flutter/Dart projects.
+- **`supabase` (`https://mcp.supabase.com/mcp`)**: Inspect live PostgreSQL schemas, RLS policies, SQL migrations, and Edge Functions directly.
+- **`revenuecat` (`https://mcp.revenuecat.ai/mcp`) + `revenuecat` / `revenuecat-play-billing` plugins (`46` skills)**: Use for entitlements, offerings, paywalls, App Store / Play Billing lifecycles, and subscription metrics.
+- **`chrome-devtools` (`npx -y chrome-devtools-mcp@latest`)**: Use for live DOM/CSS inspection, console diagnostics, and local HTML/web preview verification.
+- **`stitch` (`https://stitch.googleapis.com/mcp`)**: Single deduplicated UI generation MCP server (authenticated via `.mcp_secrets.json`), paired with the `Stitch` skill plugin.
+- **GitHub (`gh` CLI + `github` skill)**: Authenticated as `bsookying` for issues, PRs, CI workflow runs, and repository sync.
 
 ## Automatic Task-Based Model Routing, Dual-Pool Quota Balancing & Credit Logging
 - **Account Quota Pools (`bensookying@gmail.com`)**:

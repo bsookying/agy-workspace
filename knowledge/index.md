@@ -6,8 +6,8 @@ description: Central registry and progressive disclosure index for all software 
 tags: [master-catalog, okf, portfolio, workspace]
 status: stable
 generated:
-  by: gemini-cli/v1.0
-  at: 2026-10-10T22:54:00-07:00
+  by: antigravity-cli
+  at: 2026-11-16T22:30:00-08:00
 ---
 
 # Master Workspace Portfolio Catalog
@@ -80,13 +80,22 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
   * [Asset Capture & Compositing Playbook](file:///Users/happylife/marketing/knowledge/playbooks/asset_capture_pipeline.md)
   * [Project Session Log](file:///Users/happylife/marketing/knowledge/log.md)
 
-### 4. [Portable AGY Global Workspace](file:///Users/happylife/agy-workspace/README.md)
-* **Path**: `/Users/happylife/agy-workspace` (syncs `~/.gemini/config/` & `/Users/happylife/knowledge/`)
+### 4. [Portable AGY Global Workspace](./playbooks/agy_plugins_and_mcp_setup.md)
+* **Path**: `~/agy-workspace` (syncs `~/.gemini/config/` & `~/knowledge/` across macOS `/Users/happylife` and Windows `C:\Users\benso`)
 * **Repository**: [`github.com/bsookying/agy-workspace`](https://github.com/bsookying/agy-workspace) *(Private)*
 * **Active Branch**: [`main`](https://github.com/bsookying/agy-workspace/tree/main)
-* **Domain**: Portable cross-system synchronization repository for Antigravity (AGY) global rules (`GEMINI.md`), custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`), sanitized MCP config templates (`mcp_config.template.json`), calibrated Dual-Pool Quota & Credit Logger (`log_model_usage.py`), and this Master OKF v0.2 Workspace Portfolio Catalog.
-* **Tech Stack**: Python 3 (`sync_agy.py`, `log_model_usage.py`), GitHub CLI (`gh` authenticated as `bsookying`), Google OKF v0.2.
-* **Current Status**: Active 2-way sync (`python3 ~/knowledge/scripts/sync_agy.py push` / `pull`) wired directly into `/update` and `/wrapup` so moving between machines takes a single command (`python3 ~/agy-workspace/sync_agy.py pull`) with zero secret leakage.
+* **Domain**: Cross-OS synchronization repository (**macOS**, **Windows**, & **Linux/WSL**) for Antigravity (AGY) global rules (`GEMINI.md`), custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`), RevenueCat AI Toolkit plugins (`revenuecat` + `revenuecat-play-billing` — `46` skills), sanitized 7-server MCP configuration (`dart-flutter`, `supabase`, `revenuecat`, `chrome-devtools`, `stitch`, `mcp-lambdatest`, `mcp-adb`), calibrated Dual-Pool Quota & Credit Logger (`log_model_usage.py`), and this Master OKF v0.2 Workspace Portfolio Catalog.
+* **Tech Stack**: Python 3 (`sync_agy.py`, `log_model_usage.py`), GitHub CLI (`gh` authenticated as `bsookying`), Model Context Protocol (MCP), Google OKF v0.2.
+* **Current Status**: Upgraded `sync_agy.py` for full Windows + macOS parity (header/env secret vaulting in `.mcp_secrets.json`, `{{HOME}}` path normalization, automatic host-aware MCP server enable/disable, `sync_agy.py plugins` bootstrap, and `Stitch` MCP deduplication).
+* **Global Workspace Playbooks**:
+  * [Global Playbooks Index](./playbooks/index.md)
+  * [AGY Plugins, MCP Servers & Cross-Platform Setup](./playbooks/agy_plugins_and_mcp_setup.md)
+
+### 5. Beer-IQ YouTube Manager & Beer Judge Mobile v2 (Windows Host)
+* **Paths**: `C:\Users\benso\source\repos\Youtube_Manager` & `C:\Users\benso\source\repos\beerjudgemobilev2`
+* **Domain**: Local OAuth 2.0 YouTube channel management & zero-quota pre-flight upload pipeline (`yt_manager.py`, `preflight_pipeline.py`, `preview_dashboard.html`) for **Beer-IQ (`@beer-iq`)**, alongside the **Beer Judge Mobile v2** Flutter/Supabase/RevenueCat workspace.
+* **Tech Stack**: Python 3 (YouTube Data API v3, YouTube Analytics API v2, Google Cloud TTS), HTML/CSS preview dashboards, Flutter 3 / Dart 3.12 (`dart mcp-server`), Supabase, RevenueCat (`purchases_flutter`).
+* **Global Skill**: `~/.gemini/config/skills/youtube-manager/SKILL.md` (synced via `agy-workspace`).
 
 ---
 

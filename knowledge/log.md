@@ -1,5 +1,19 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-16 - Windows AGY Plugin & MCP Stack Setup, Stitch Deduplication & Cross-Platform Sync Upgrade (`bsookying/agy-workspace`)
+
+* **MCP Server Stack Wired Up (`~/.gemini/config/mcp_config.json` & `gemini-config/mcp_config.template.json`)**:
+  - Registered and verified **`dart-flutter`** (`dart mcp-server` on Dart SDK `3.12.2` — live Dart Analyzer, `dart fix`/`format`, `pub.dev`, hot reload & widget/runtime inspector), **`supabase`** (`https://mcp.supabase.com/mcp` — OAuth 2.1 live schema/RLS/Edge Functions), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp` — OAuth offerings/entitlements/paywalls/metrics), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest` `v1.13.0` — live DOM/CSS/console inspection), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
+  - Verified live JSON-RPC `initialize` handshakes on Windows for both `dart-flutter` (`v0.1.4`) and `chrome-devtools` (`v1.13.0`), and configured `gh auth setup-git` for `bsookying`.
+* **CLI Plugins Installed & Stitch Deduplicated (`~/.gemini/config/plugins/`)**:
+  - Installed **`revenuecat`** (`v2.5.1`, `26` skills with Flutter guides) and **`revenuecat-play-billing`** (`v1.0.0`, `20` Google Play Billing lifecycle skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit) via `agy plugin install`.
+  - Removed the duplicate unauthenticated `mcp_config.json` / `mcpServers` block inside `~/.gemini/config/plugins/Stitch/` and cleared the stale `Stitch_stitch` cache—retaining the `/stitch` skill while eliminating 18 redundant tool schemas per session.
+* **Cross-Platform `sync_agy.py` & OKF v0.2 Documentation (`github.com/bsookying/agy-workspace`)**:
+  - Upgraded [`~/knowledge/scripts/sync_agy.py`](./scripts/sync_agy.py) for full **Windows + macOS + Linux** compatibility: vaults all sensitive HTTP headers (`Authorization`, `X-Goog-Api-Key`, etc.) and `env` keys into gitignored `~/.gemini/config/.mcp_secrets.json`, normalizes Windows/POSIX `$HOME` paths to `{{HOME}}`, auto-disables servers locally when host-specific secrets or binaries are absent (preserving `"disabled": false` in the portable template), merges global skills non-destructively (adding `youtube-manager` alongside `okf`, `flutter`, `android-studio`, and `mobile-uiux`), and adds `sync_agy.py plugins` (`--with-plugins`) for 1-command plugin bootstrap.
+  - Authored OKF v0.2 playbook [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md) + [`~/knowledge/playbooks/index.md`](./playbooks/index.md) and updated [`~/knowledge/index.md`](./index.md) and `~/.gemini/config/GEMINI.md`.
+
+---
+
 ## 2026-11-16 - Session Handover: Portable AGY Workspace (`bsookying/agy-workspace`), Dual-Pool Quota Monitor, Branch Separation & Brewfather Batch #1 E2E
 
 * **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:

@@ -1,5 +1,35 @@
 {
   "mcpServers": {
+    "chrome-devtools": {
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "dart-flutter": {
+      "args": [
+        "mcp-server"
+      ],
+      "command": "dart",
+      "disabled": false
+    },
+    "revenuecat": {
+      "disabled": false,
+      "serverUrl": "https://mcp.revenuecat.ai/mcp"
+    },
+    "stitch": {
+      "disabled": false,
+      "headers": {
+        "X-Goog-Api-Key": "{{MCP_HEADER_STITCH_X_GOOG_API_KEY}}"
+      },
+      "serverUrl": "https://stitch.googleapis.com/mcp"
+    },
+    "supabase": {
+      "disabled": false,
+      "serverUrl": "https://mcp.supabase.com/mcp"
+    },
     "mcp-lambdatest": {
       "disabled": false,
       "headers": {
@@ -8,6 +38,7 @@
       "serverUrl": "https://mcp.lambdatest.com/mcp"
     },
     "mcp-adb": {
+      "disabled": false,
       "command": "{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server",
       "args": [],
       "env": {
