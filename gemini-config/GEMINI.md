@@ -3,7 +3,7 @@
 ## Knowledge Standard (Google OKF v0.2)
 - All projects maintain architectural and conceptual documentation in `knowledge/` conforming to Google's **Open Knowledge Format (OKF v0.2)** standard.
 - The root **Master Workspace Portfolio Catalog** lives at `~/knowledge/index.md` and registers all active projects, tech stacks, and active branches across the workspace.
-- When the user asks to "catch me up" or switches projects, check `~/knowledge/index.md` and the target project's `knowledge/log.md` to resume seamlessly.
+- When the user asks to "catch me up" or switches projects, **first** run `python3 ~/knowledge/scripts/sync_agy.py pull` (`python` on Windows) so local rules, MCP configs, plugins (`~/.gemini/config/plugins/revenuecat`), and `~/knowledge/` are synced with `github.com/bsookying/agy-workspace` (if `~/.gemini/config/plugins/revenuecat` is still missing after pulling from an older script version, immediately run `python3 ~/knowledge/scripts/sync_agy.py plugins`), then check `~/knowledge/index.md` and the target project's `knowledge/log.md` to resume seamlessly.
 - Use the `okf` skill to create and maintain concepts, progressive disclosure `index.md` files, and `log.md` changelogs.
 
 ## Mandatory Knowledge & Code Verification Rule

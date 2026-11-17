@@ -501,14 +501,14 @@ def cmd_push(message: str = None):
     print(f"✓ Successfully synced and pushed to https://github.com/{GITHUB_REPO} ({head})")
 
 
-def cmd_pull(with_plugins: bool = False):
+def cmd_pull(skip_plugins: bool = False):
     ensure_repo_initialized()
     run_cmd(["git", "pull", "--rebase", "origin", "main"], cwd=SYNC_REPO_DIR, check=False)
     copy_repo_to_local()
-    if with_plugins:
+    if not skip_plugins:
         cmd_plugins()
     head = run_cmd(["git", "rev-parse", "--short", "HEAD"], cwd=SYNC_REPO_DIR).stdout.strip()
-    print(f"✓ Pulled https://github.com/{GITHUB_REPO} ({head}) and hydrated ~/.gemini/config/ & ~/knowledge/")
+    print(f"✓ Pulled https://github.com/{GITHUB_REPO} ({head}) and hydrated ~/.gemini/config/, plugins & ~/knowledge/")
 
 
 def cmd_status():
@@ -533,14 +533,19 @@ def main():
     parser.add_argument(
         "--with-plugins",
         action="store_true",
-        help="Also install missing recommended plugins (RevenueCat AI Toolkit) and deduplicate Stitch on pull",
+        help="(Default behavior on pull) Ensure recommended plugins and Stitch deduplication are applied",
+    )
+    parser.add_argument(
+        "--skip-plugins",
+        action="store_true",
+        help="Skip automatic plugin verification/install during pull",
     )
     args = parser.parse_args()
 
     if args.action == "push":
         cmd_push(args.message)
     elif args.action == "pull":
-        cmd_pull(with_plugins=args.with_plugins)
+        cmd_pull(skip_plugins=args.skip_plugins)
     elif args.action == "plugins":
         cmd_plugins()
     else:
