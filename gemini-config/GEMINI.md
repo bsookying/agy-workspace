@@ -23,10 +23,11 @@
   2. **`CLAUDE AND GPT MODELS` Pool** (`Claude Opus 5.5`, `Claude Sonnet 5.5`, `GPT-OSS 120B`):
      - Separate independent 5-Hour and Weekly quota pool!
 - **Smart Subagent Model Routing (`invoke_subagent`)**:
-  When delegating or parallelizing work via `invoke_subagent`, automatically select the `Model` tier that matches the task complexity to stretch the 5-Hour burst window:
-  - **`pro` (`Gemini 4 Argon` — `1.00x` credit weight)**: Multimodal video/audio/storyboard analysis (native MP4/audio inspection) and complex multi-file architecture.
-  - **`flash` (`Gemini 4 Carbon` — `0.25x` credit weight)**: Standard UI widget edits, copy/script updates, and straightforward test additions.
-  - **`flash_lite` (`Gemini 4 Hydrogen` — `0.08x` credit weight)**: Fast codebase searches, file lookups, log checks, and git/cleanup tasks.
+  When delegating or parallelizing work via `invoke_subagent`, automatically select the `Model` tier that matches the task complexity to stretch the 5-Hour burst window — **while avoiding write-subagent approval popups**:
+  - **Do NOT spawn write-subagents (`self`) for routine file edits or test runs**, because subagents run under a separate conversation ID and trigger manual file-edit approval prompts in the UI. Always perform file edits and shell commands directly in the main agent thread.
+  - **`flash_lite` (`Gemini 4 Hydrogen` — `0.08x` credit weight)**: Use with the read-only `research` subagent for multi-file codebase searches, log inspection, and symbol lookups (zero approval popups, `12x` lighter credit spend).
+  - **`flash` (`Gemini 4 Carbon` — `0.25x` credit weight)**: Use with the read-only `research` subagent for deeper multi-file code/architecture analysis (`4x` lighter credit spend).
+  - **`pro` (`Gemini 4 Argon` — `1.00x` credit weight)**: Multimodal video/audio/storyboard analysis (native MP4/audio inspection).
 - **Proactive Dual-Pool & Threshold Recommendations**:
   - **Pure Coding / Refactoring / Test Suites**: When starting a heavy pure-code session (Flutter/Dart/Supabase/SQL/TypeScript with no video/audio playback required) OR whenever the `GEMINI MODELS` 5-Hour window crosses **`70%` used** (`>= 15.4 cr`), proactively remind the user that they can switch the top-level selector to **`Claude Sonnet 5.5`** or **`Claude Opus 5.5`** to tap into their separate `CLAUDE AND GPT MODELS` quota pool (or **`Gemini 4 Carbon`** for `4x` lighter Gemini spend).
   - **Multimodal Video/Audio Work**: When inspecting `.mp4` videos, audio tracks, or visual storyboards, recommend **`Gemini 4 Argon`** for native multimodal perception.
