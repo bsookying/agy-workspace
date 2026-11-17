@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`29.77 cr`** (`197` turns · `297,730` tok) | `22 cr` | `0.00 cr` | `[████████████] 135.1%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`29.77 cr`** (`197` turns · `297,730` tok) | `88 cr` | `58.35 cr` | `[████░░░░░░░░] 33.8%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`144.28 cr`** (`838` turns · `1,442,825` tok) | `634 cr` | `490.12 cr` | `[███░░░░░░░░░] 22.7%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`32.44 cr`** (`217` turns · `324,375` tok) | `22 cr` | `0.00 cr` | `[████████████] 147.3%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`32.44 cr`** (`217` turns · `324,375` tok) | `88 cr` | `55.68 cr` | `[████░░░░░░░░] 36.8%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`146.95 cr`** (`858` turns · `1,469,470` tok) | `634 cr` | `487.45 cr` | `[███░░░░░░░░░] 23.2%` | 🟢 HEALTHY |
 
 ---
 
@@ -36,3 +36,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-16 19:08` | Brewfather Batch #1 3-Judge E2E, Branch Split & Marketing Video #1/#2 Prototypes | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `233` | `300` | `373,146` | **`37.31 cr`** | Homebrew Scene Image Generator (image-generator:inherit) |
 | `2026-11-16 19:52` | Portable AGY GitHub Sync (bsookying/agy-workspace) | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `34` | `37` | `25,473` | **`2.55 cr`** | None (Direct) |
 | `2026-11-16 21:59` | BeerSmith E2E, StyleSelector Flow & History Navigation Fix | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `108` | `132` | `173,243` | **`17.32 cr`** | Flutter UI & E2E Engineer (Carbon/Flash) (self:flash) |
+| `2026-11-16 22:19` | iOS E2E Verification, Steve Release Notes & Final Session Wrapup | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `29` | `33` | `39,129` | **`3.91 cr`** | None (Direct) |
