@@ -1,0 +1,38 @@
+# Global Agent Guidelines & Knowledge Standards
+
+## Knowledge Standard (Google OKF v0.2)
+- All projects maintain architectural and conceptual documentation in `knowledge/` conforming to Google's **Open Knowledge Format (OKF v0.2)** standard.
+- The root **Master Workspace Portfolio Catalog** lives at `~/knowledge/index.md` and registers all active projects, tech stacks, and active branches across the workspace.
+- When the user asks to "catch me up" or switches projects, check `~/knowledge/index.md` and the target project's `knowledge/log.md` to resume seamlessly.
+- Use the `okf` skill to create and maintain concepts, progressive disclosure `index.md` files, and `log.md` changelogs.
+
+## Mandatory Knowledge & Code Verification Rule
+- **Always Reference Knowledge & Code First**: Before making ANY suggestion to improve code, feature changes, UI updates, or architecture proposals, the agent MUST explicitly inspect the project's `knowledge/` bundle first.
+- If full clarity is still needed after reading `knowledge/`, the agent MUST inspect the actual code and database schema in the repository before speaking or proposing changes.
+- Never guess, extrapolate, or propose arbitrary mechanisms (such as ungrounded timers, transition ads, or altered limits) without verifying against canonical documentation and actual code.
+
+## Session Lifecycle Commands & Portable Cross-System Sync (`github.com/bsookying/agy-workspace`)
+- **/update**: Trigger the `okf` skill workflow to inspect recent changes, update concept documents, refresh progressive disclosure indexes, append to `knowledge/log.md`, log model/credit usage via `python3 ~/knowledge/scripts/log_model_usage.py`, and push global AGY settings/knowledge to GitHub via `python3 ~/knowledge/scripts/sync_agy.py push`.
+- **/wrapup**: Trigger the `okf` skill workflow to verify codebase health (build/lint), ensure all work is documented in `knowledge/`, record a comprehensive session handover in `knowledge/log.md`, log model/credit usage to `~/knowledge/model_usage_log.md`, sync portable AGY global settings & master knowledge to `github.com/bsookying/agy-workspace` via `python3 ~/knowledge/scripts/sync_agy.py push`, check git status, and provide a clear starting point for the next session.
+- **"sync my agy setup" / "pull my agy setup"**: Run `python3 ~/knowledge/scripts/sync_agy.py push` (or `pull` when arriving on a new machine) to synchronize `~/.gemini/config/` (`GEMINI.md`, `skills/`, sanitized `mcp_config.template.json`) and `~/knowledge/` (`index.md`, `log.md`, `model_usage_log.md`, `scripts/`) with the private repo `github.com/bsookying/agy-workspace`.
+
+## Automatic Task-Based Model Routing, Dual-Pool Quota Balancing & Credit Logging
+- **Account Quota Pools (`bensookying@gmail.com`)**:
+  1. **`GEMINI MODELS` Pool** (`Gemini 4 Argon`, `Gemini 4 Carbon`, `Gemini 4 Hydrogen`, `Gemini 3.8`):
+     - Calibrated 100% Ceilings: **5-Hour Limit = `22.03 cr`** (~`140` Argon turns / `220K` tokens) · **Weekly Limit = `634.40 cr`** (~`3,560` Argon turns / `6.34M` tokens).
+  2. **`CLAUDE AND GPT MODELS` Pool** (`Claude Opus 5.5`, `Claude Sonnet 5.5`, `GPT-OSS 120B`):
+     - Separate independent 5-Hour and Weekly quota pool!
+- **Smart Subagent Model Routing (`invoke_subagent`)**:
+  When delegating or parallelizing work via `invoke_subagent`, automatically select the `Model` tier that matches the task complexity to stretch the 5-Hour burst window:
+  - **`pro` (`Gemini 4 Argon` — `1.00x` credit weight)**: Multimodal video/audio/storyboard analysis (native MP4/audio inspection) and complex multi-file architecture.
+  - **`flash` (`Gemini 4 Carbon` — `0.25x` credit weight)**: Standard UI widget edits, copy/script updates, and straightforward test additions.
+  - **`flash_lite` (`Gemini 4 Hydrogen` — `0.08x` credit weight)**: Fast codebase searches, file lookups, log checks, and git/cleanup tasks.
+- **Proactive Dual-Pool & Threshold Recommendations**:
+  - **Pure Coding / Refactoring / Test Suites**: When starting a heavy pure-code session (Flutter/Dart/Supabase/SQL/TypeScript with no video/audio playback required) OR whenever the `GEMINI MODELS` 5-Hour window crosses **`70%` used** (`>= 15.4 cr`), proactively remind the user that they can switch the top-level selector to **`Claude Sonnet 5.5`** or **`Claude Opus 5.5`** to tap into their separate `CLAUDE AND GPT MODELS` quota pool (or **`Gemini 4 Carbon`** for `4x` lighter Gemini spend).
+  - **Multimodal Video/Audio Work**: When inspecting `.mp4` videos, audio tracks, or visual storyboards, recommend **`Gemini 4 Argon`** for native multimodal perception.
+- **Model & Quota Usage Tracking (`~/knowledge/model_usage_log.md`)**:
+  - After completing major tasks or when running `/update` or `/wrapup`, run `python3 ~/knowledge/scripts/log_model_usage.py --task "<Task Name>"` (or `--start-step <N>`) to update the live 5-Hour & Weekly Quota Dashboard in `~/knowledge/model_usage_log.md`.
+
+## Natural Language Convenience Commands
+- **"shut it down"**: Automatically execute `./stop_app.sh` in the project root to gracefully force-stop the app, power off the Android emulator via `adb emu kill`, and stop idle Gradle daemons.
+- **"start the app" / "launch the app"**: Automatically execute `./run_app.sh` in the project root to boot the emulator and launch `flutter run`.

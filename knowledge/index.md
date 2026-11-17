@@ -1,0 +1,97 @@
+---
+okf_version: "0.2"
+type: Portfolio Catalog
+title: Master Workspace Portfolio Catalog
+description: Central registry and progressive disclosure index for all software projects and repositories across the workspace.
+tags: [master-catalog, okf, portfolio, workspace]
+status: stable
+generated:
+  by: gemini-cli/v1.0
+  at: 2026-10-10T22:54:00-07:00
+---
+
+# Master Workspace Portfolio Catalog
+
+Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalog. This catalog indexes all active repositories and projects in this workspace, providing quick discovery, stack details, current branches, and direct links to each project's local knowledge bundle.
+
+---
+
+## Active Projects Registry
+
+### 1. [Beer Judge Mobile v1](file:///Users/happylife/beerjudgemobilev1/knowledge/index.md)
+* **Path**: `/Users/happylife/beerjudgemobilev1`
+* **Repository**: [`github.com/beerjudgemobile/beerjudgemobilev1`](https://github.com/beerjudgemobile/beerjudgemobilev1)
+* **Active Branch**: [`main`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/main) (App Code + Supabase) & [`Automation-Testing/android-testing`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/Automation-Testing/android-testing) / [`Automation-Testing/ios-testing`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/Automation-Testing/ios-testing) (QA Automation Suites)
+* **Domain**: Cross-platform mobile sensory evaluation app for BJCP homebrew and commercial beer judging.
+* **Tech Stack**: Flutter 3.47, Dart, Riverpod, Supabase (Auth, PostgreSQL, RLS/RPC, Realtime, Edge Functions), RevenueCat (Monthly/Annual Subscriptions & Consumable Credits), Google Mobile Ads (AdMob), Brewfather REST API, BeerSmith / BeerXML.
+* **Current Status**: Clean App Code + Supabase handover (`supabase/STEVE_SUPABASE_HANDOVER.md`) pushed to `origin/main`; full QA automation suites pushed to `origin/Automation-Testing/android-testing` and `origin/Automation-Testing/ios-testing`. Completed visible `Batch #` capture & duplicate-batch QR label re-use (`SameBeerModalWidget`), batch-anchored 2-way Brewfather feedback sync (`for **Batch #1**`), 3-judge EZ bottle label E2E scenario (`brewfather_pro_e2e_test.dart`), `BeerSmith` button rename on `RequestEvaluationWidget`, 3-Tab Profile Settings (`Profile | Brewfather API | BeerSmith`), and 100% Unlocked History & Batch Reviews.
+* **Next Roadmap**:
+  1. Have Steve run `supabase/STEVE_SUPABASE_HANDOVER.md` in Cursor to apply the SQL migrations and deploy `sync-brewfather-feedback`, `consume-beer-credit`, and `admob-ssv-webhook`.
+  2. Add Anonymous Request (`Switch` ON) and Anonymous Judge Feedback (`Provide Anonymous Feedback: Yes`) test cases to `brewfather_pro_e2e_test.dart`.
+  3. Configure RevenueCat `monthly` (`$4.99/mo`) + `annual` (`$39.99/yr`) packages in App Store Connect & Google Play Console for TestFlight / Internal Track builds.
+* **Project Knowledge Bundle**:
+  * [Project Root Manifest](file:///Users/happylife/beerjudgemobilev1/knowledge/index.md)
+  * [Mobile App Domain Index](file:///Users/happylife/beerjudgemobilev1/knowledge/app/index.md)
+  * [Flutter Application & Backend Overview](file:///Users/happylife/beerjudgemobilev1/knowledge/flutter_app.md)
+  * [Tri-Tier Monetization Spec](file:///Users/happylife/beerjudgemobilev1/knowledge/app/monetization.md)
+  * [Brewfather Integration Spec](file:///Users/happylife/beerjudgemobilev1/knowledge/app/brewfather_integration.md)
+  * [Profile Settings & Provider Integrations](file:///Users/happylife/beerjudgemobilev1/knowledge/app/settings.md)
+  * [iOS Simulator & Xcode 27 Setup](file:///Users/happylife/beerjudgemobilev1/knowledge/playbooks/ios_simulator_setup.md)
+  * [Project Session Log & Handover](file:///Users/happylife/beerjudgemobilev1/knowledge/log.md)
+
+### 2. [Testing Setup](file:///Users/happylife/testing-setup/knowledge/index.md)
+* **Path**: `/Users/happylife/testing-setup`
+* **Repository**: [`github.com/beerjudgemobile/testing-setup`](https://github.com/beerjudgemobile/testing-setup)
+* **Active Branch**: [`ios-testing`](https://github.com/beerjudgemobile/testing-setup/tree/ios-testing) (branched from `main`)
+* **Domain**: Unified cross-platform test automation infrastructure, emulator lifecycle toolchain, LambdaTest cloud QA orchestration, and locked-in reference test datasets for Beer Judge Mobile.
+* **Tech Stack**: Flutter Integration Test, Xcode 27.2 / iOS 27.2 Simulator (iPhone 18 Pro), Android Studio AVD (Pixel 8 API 37), MCP (`mcp-adb`, `mcp-lambdatest`), Bash, Python 3.13, Cursor Rules (`.cursorrules`).
+* **Current Status**: Pushed `a78d35d` to `origin/ios-testing`. 100% pass across all 4 iOS 27.2 (`iPhone 18 Pro`) and Android 17 (`Pixel_8_API_37`) integration suites (`smoke_test`, `examine_scoresheet_test`, `create_request_test`, `e2e_ios_scenarios_test`) including `BatchConsensusSummaryCard`, Pull-to-Refresh, `PaywallWidget` `Annual · Save 33%` ↔ `Monthly` toggle, `WelcomeAllowanceSheet`, Settings `Brewfather | BeerSmith / XML` switcher, and automatic iOS multi-test TCC Photo Library preservation.
+* **Project Knowledge Bundle**:
+  * [Project Root Manifest](file:///Users/happylife/testing-setup/knowledge/index.md)
+  * [Setup & Toolchain Index](file:///Users/happylife/testing-setup/knowledge/setup/index.md)
+  * [Pixel 8 Emulator Setup](file:///Users/happylife/testing-setup/knowledge/setup/emulator.md)
+  * [iPhone 18 Pro iOS Simulator Setup](file:///Users/happylife/testing-setup/knowledge/setup/ios_simulator.md)
+  * [LambdaTest Cloud QA Spec](file:///Users/happylife/testing-setup/knowledge/setup/lambdatest.md)
+  * [Android Studio & ADB MCP Spec](file:///Users/happylife/testing-setup/knowledge/setup/mcp_adb.md)
+  * [Scoresheet Architecture Spec](file:///Users/happylife/testing-setup/knowledge/architecture/scoresheets.md)
+  * [Feedback Request Lifecycle Spec](file:///Users/happylife/testing-setup/knowledge/architecture/request_lifecycle.md)
+  * [Monetization Architecture Spec](file:///Users/happylife/testing-setup/knowledge/architecture/monetization.md)
+  * [Reference Dataset A Index](file:///Users/happylife/testing-setup/knowledge/dataset/index.md)
+  * [Locked-In Dataset A Blueprint](file:///Users/happylife/testing-setup/knowledge/dataset/dataset_a_reference.md)
+  * [Test Data Portability Architecture](file:///Users/happylife/testing-setup/knowledge/dataset/data_portability.md)
+  * [Smoke Test Runbook](file:///Users/happylife/testing-setup/knowledge/playbooks/smoke_test_runbook.md)
+  * [Examine Scoresheets Playbook](file:///Users/happylife/testing-setup/knowledge/playbooks/examine_scoresheets_playbook.md)
+  * [Create Request Playbook](file:///Users/happylife/testing-setup/knowledge/playbooks/create_request_playbook.md)
+  * [Project Session Log & Handover](file:///Users/happylife/testing-setup/knowledge/log.md)
+
+### 3. [Marketing & Creative Assets](file:///Users/happylife/marketing/knowledge/index.md)
+* **Path**: `/Users/happylife/marketing`
+* **Repository**: [`github.com/beerjudgemobile/marketing`](https://github.com/beerjudgemobile/marketing)
+* **Active Branch**: [`main`](https://github.com/beerjudgemobile/marketing/tree/main)
+* **Domain**: Cross-platform video & social campaigns — including the **7-Episode YouTube Feature Deep-Dive Playlist & Shorts Series** (`16:9` chaptered MP4s, `9:16` Shorts, custom `16:9` thumbnails, `YOUTUBE_PLAYLIST_GUIDE.md`) and **4-Week Facebook Homebrew Group Rollout** (`4:5` single- & dual-phone split-screen reels, `@2x` cards, `CALENDAR_AND_COPY_DECK.md`) — plus automated iOS/Android asset production tooling for Beer Judge Mobile.
+* **Tech Stack**: Python 3 (`yt_studio.sh` Local Browser Studio on `127.0.0.1:8765`, `edge-tts` neural narration + SciPy acoustic background ducking, `xcrun simctl` & `adb` HTTP capture coordinators, Headless Chrome HTML/CSS `16:9`, `9:16` & `4:5` plate renderer), Swift (`AVFoundation` / `AVAssetWriter` manifest-driven multi-chapter crossfade compositor `compose_youtube_video.swift`, `mux_audio_mp4.swift`, single/dual-phone `4:5` compositors & `ImageIO` GIF encoder), Google OKF v0.2.
+* **Current Status**: Integrated **Google Cloud Text-to-Speech API** (`en-US-Chirp3-HD-Charon` & Chirp 3 HD / Journey / Studio voices) into the **Zero-Token Self-Serve Local YouTube Studio** ([`yt_studio.sh`](file:///Users/happylife/marketing/yt_studio.sh) / [`playlist_config.json`](file:///Users/happylife/marketing/youtube/playlist_config.json)), captured a clean 1080p live emulator recording of the `Sample Blonde Ale — Batch #1` 3-judge Brewfather workflow (`youtube/raw_assets/bjm_batch1_real.mp4`), and built initial prototypes for rebuilt **Video #1 (Website & Flagship Intro)** and **Video #2 (Option A: The Batch #1 Bottle Share Story)** ready for visual/editing refinement next session.
+* **Project Knowledge Bundle**:
+  * [Project Root Manifest](file:///Users/happylife/marketing/knowledge/index.md)
+  * [Campaigns Index](file:///Users/happylife/marketing/knowledge/campaigns/index.md)
+  * [YouTube 7-Episode Feature Playlist Spec](file:///Users/happylife/marketing/knowledge/campaigns/youtube_feature_playlist.md)
+  * [Four-Week Facebook Rollout Spec](file:///Users/happylife/marketing/knowledge/campaigns/four_week_reintro_rollout.md)
+  * [Recipe Import Launch Deep-Dive (Week 2)](file:///Users/happylife/marketing/knowledge/campaigns/recipe_import_launch.md)
+  * [Asset Capture & Compositing Playbook](file:///Users/happylife/marketing/knowledge/playbooks/asset_capture_pipeline.md)
+  * [Project Session Log](file:///Users/happylife/marketing/knowledge/log.md)
+
+### 4. [Portable AGY Global Workspace](file:///Users/happylife/agy-workspace/README.md)
+* **Path**: `/Users/happylife/agy-workspace` (syncs `~/.gemini/config/` & `/Users/happylife/knowledge/`)
+* **Repository**: [`github.com/bsookying/agy-workspace`](https://github.com/bsookying/agy-workspace) *(Private)*
+* **Active Branch**: [`main`](https://github.com/bsookying/agy-workspace/tree/main)
+* **Domain**: Portable cross-system synchronization repository for Antigravity (AGY) global rules (`GEMINI.md`), custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`), sanitized MCP config templates (`mcp_config.template.json`), calibrated Dual-Pool Quota & Credit Logger (`log_model_usage.py`), and this Master OKF v0.2 Workspace Portfolio Catalog.
+* **Tech Stack**: Python 3 (`sync_agy.py`, `log_model_usage.py`), GitHub CLI (`gh` authenticated as `bsookying`), Google OKF v0.2.
+* **Current Status**: Active 2-way sync (`python3 ~/knowledge/scripts/sync_agy.py push` / `pull`) wired directly into `/update` and `/wrapup` so moving between machines takes a single command (`python3 ~/agy-workspace/sync_agy.py pull`) with zero secret leakage.
+
+---
+
+## Federated Knowledge Guidelines
+
+* **Project Independence**: Each repository maintains its own git-native `knowledge/` directory conforming to OKF v0.2.
+* **Registration**: When starting or cloning a new project in `/Users/happylife/`, add an entry to this Master Catalog and append an event to [`~/knowledge/log.md`](file:///Users/happylife/knowledge/log.md).
+* **Catch Me Up**: Asking *"catch me up"* in a new session will inspect this Master Catalog to identify the current or requested project, read that project's `knowledge/log.md`, and resume work seamlessly.

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "mcp-lambdatest": {
+      "disabled": false,
+      "headers": {
+        "Authorization": "{{MCP_AUTH_MCP_LAMBDATEST}}"
+      },
+      "serverUrl": "https://mcp.lambdatest.com/mcp"
+    },
+    "mcp-adb": {
+      "command": "{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server",
+      "args": [],
+      "env": {
+        "ANDROID_HOME": "{{HOME}}/Library/Android/sdk",
+        "PATH": "{{HOME}}/Library/Android/sdk/platform-tools:{{HOME}}/Library/Android/sdk/emulator:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin"
+      }
+    }
+  }
+}

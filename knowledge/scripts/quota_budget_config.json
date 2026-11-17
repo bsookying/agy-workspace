@@ -1,0 +1,11 @@
+{
+  "rolling_5h_credit_limit": 22.03,
+  "daily_24h_credit_limit": 88.12,
+  "weekly_7d_credit_limit": 634.4,
+  "warn_threshold_pct": 70.0,
+  "critical_threshold_pct": 85.0,
+  "history": [
+    "| `2026-11-16 19:08` | Brewfather Batch #1 3-Judge E2E, Branch Split & Marketing Video #1/#2 Prototypes | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `233` | `300` | `373,146` | **`37.31 cr`** | Homebrew Scene Image Generator (image-generator:inherit) |",
+    "| `2026-11-16 19:52` | Portable AGY GitHub Sync (bsookying/agy-workspace) | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `34` | `37` | `25,473` | **`2.55 cr`** | None (Direct) |"
+  ]
+}
