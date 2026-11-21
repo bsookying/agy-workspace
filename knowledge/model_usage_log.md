@@ -19,20 +19,20 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `gemini-4-carbon-medium`)
 
-🟢 **GUARD RAIL <25% (CRUISE)**: Plenty of headroom — use the best model for the task.
+🟢 **GUARD RAIL >=25% (PACE CHECK)**: Cruising. Only compact/downshift if you burned 25% in under 30 min.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`1.94 cr`** (`55` turns · `77,531` tok) | `22 cr` | `20.09 cr` | `[█░░░░░░░░░░░] 8.8%` | 🟢 <25% CRUISE |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`16.58 cr`** (`318` turns · `533,327` tok) | `88 cr` | `71.54 cr` | `[██░░░░░░░░░░] 18.8%` | 🟢 <25% CRUISE |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`67.70 cr`** (`318` turns · `533,327` tok) | `634 cr` | `566.70 cr` | `[█░░░░░░░░░░░] 10.7%` | 🟢 <25% CRUISE |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`6.90 cr`** (`187` turns · `275,820` tok) | `22 cr` | `15.13 cr` | `[████░░░░░░░░] 31.3%` | 🟢 25%+ PACE CHECK (Cruising) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`25.99 cr`** (`568` turns · `909,698` tok) | `88 cr` | `62.13 cr` | `[████░░░░░░░░] 29.5%` | 🟢 25%+ PACE CHECK (Cruising) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`79.76 cr`** (`568` turns · `909,698` tok) | `634 cr` | `554.64 cr` | `[██░░░░░░░░░░] 12.6%` | 🟢 <25% CRUISE |
 
 ### 1B. 7-Day Weekly Cycle & Recommended Daily Allocation (Per Pool)
 
 | Quota Pool | Week Start (Local) | Week End / Reset (Local) | Days Left | Weekly Used / Rem | Avg Burn / Day | Baseline / Day | **Recommended Safe / Day** | Weekly Pacing Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `10.7%` used / **`89.3%` rem** | `1.5%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
-| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `6.77d` | `51.0%` used / **`49.0%` rem** | `51.0%/d` | `14.3%/d` | **`7.2%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
+| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `12.6%` used / **`87.4%` rem** | `1.8%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
+| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `6.49d` | `51.0%` used / **`49.0%` rem** | `51.0%/d` | `14.3%/d` | **`7.5%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
 
 ---
 
@@ -45,3 +45,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-16 21:59` | BeerSmith E2E, StyleSelector Flow & History Navigation Fix | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `108` | `132` | `173,243` | **`17.32 cr`** | Flutter UI & E2E Engineer (Carbon/Flash) (self:flash) |
 | `2026-11-16 22:19` | iOS E2E Verification, Steve Release Notes & Final Session Wrapup | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `29` | `33` | `39,129` | **`3.91 cr`** | None (Direct) |
 | `2026-11-20 14:22` | [marketing] Grain-to-Glass FB Ad Concept 1 (4:5 MP4 + Local Studio) (`minor-fix`) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** (GEMINI) | `195` | `249` | `264,509` (1,356/t) | **`6.61 cr`** | App Feature Auditor (research:flash), Backend and Integration Auditor (research:flash), Existing Test Suite Auditor (research:flash) |
+| `2026-11-20 18:18` | [marketing] Lock Concept 2, upgrade Concept 1, build fb-community-manager plugin & sync AGY/marketing (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `151` | `281` | `230,935` (1,529/t) | **`5.77 cr`** | None (Direct) |
+| `2026-11-20 21:17` | [marketing] [marketing] Grain-to-Glass FB Ad Concept 3 for Brewfather Brewers (4:5 MP4) (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `36` | `73` | `77,706` (2,158/t) | **`1.94 cr`** | None (Direct) |
+| `2026-11-20 22:38` | [marketing] [marketing] Connect Facebook Page & verify mcp-fb-page plugin (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `71` | `76` | `66,370` (934/t) | **`1.66 cr`** | None (Direct) |
+| `2026-11-20 23:26` | [feature] [marketing] Unified BJM Marketing Studio (FB + YT) & 4-Week 70/30 Scheduler (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `42` | `56` | `67,935` (1,617/t) | **`1.70 cr`** | None (Direct) |
+| `2026-11-20 23:45` | [multimodal] [marketing] Render 14 4:5 visual cards & dual co-founder sign-off UI (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `25` | `43` | `39,466` (1,578/t) | **`0.99 cr`** | Brewhouse Lifestyle Photographer (image-generator:inherit) |
+| `2026-11-20 23:48` | [docs] [marketing+agy] OKF v0.2 documentation for BJM Marketing Studio, FB Ads & Page Scheduler (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `19` | `42` | `23,749` (1,249/t) | **`0.59 cr`** | None (Direct) |

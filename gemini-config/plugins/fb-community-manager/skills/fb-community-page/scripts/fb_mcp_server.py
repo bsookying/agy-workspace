@@ -134,6 +134,9 @@ TOOLS = [
 
 
 def _dispatch_tool(name: str, args: dict) -> dict:
+    import importlib
+
+    importlib.reload(fb)
     if name == "fb_auth_status":
         return fb.auth_status()
     if name == "fb_queue_manage":

@@ -1,5 +1,16 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-20 (Late Night) - Live Facebook Page Connected (`Expires: NEVER`), Concept 3 Locked & Unified `BJM Marketing Studio` Built
+
+* **Marketing (`github.com/beerjudgemobile/marketing`)**:
+  - **Official Concept 3 (`concept03_brewfather_sync_4x5.mp4`, `47.0s`)**: Built 100% Brewfather-focused `4:5` video ad (`campaigns/grain-to-glass-fb/concept3_plugin.py`) completing the 3-ad Grain-to-Glass suite (`Concept 1` + `Concept 2` + `Concept 3`), documented in [`grain_to_glass_fb_ads.md`](file:///Users/happylife/marketing/knowledge/campaigns/grain_to_glass_fb_ads.md).
+  - **Unified `BJM Marketing Studio (Facebook + YouTube)` (`studio.sh` / `studio.bat`, `http://127.0.0.1:8765`)**: Built self-contained [`scripts/fb_page_service.py`](file:///Users/happylife/marketing/scripts/fb_page_service.py) + [`scripts/fb_studio_ui.js`](file:///Users/happylife/marketing/scripts/fb_studio_ui.js) with realistic Facebook Mobile Feed Previews, **Dual Co-Founder Sign-Off (`Ben ✓ + Steve ✓` required to unlock scheduling)**, Meta Graph API `v21.0` server-side scheduling, external Homebrew Group copy-paste tracker, and live Page feed/comment triage, documented in [`bjm_marketing_studio_and_fb_scheduler.md`](file:///Users/happylife/marketing/knowledge/playbooks/bjm_marketing_studio_and_fb_scheduler.md).
+  - **100% Visual 20-Item Queue (`campaigns/community-page/`)**: Generated 4 text-free brewhouse photos + rendered 14 custom `1080×1350` (`4:5`) poll, sensory-tip, weekend check-in, and brand-free group cards via [`scripts/render_community_page_cards.py`](file:///Users/happylife/marketing/scripts/render_community_page_cards.py) (`0` guardrail/fold issues across all 20 items).
+* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
+  - Connected live **Beer Judge Mobile Facebook Page (`477952378732661`)** via Meta App `1660090715855369` with a never-expiring Page Access Token (`~/.gemini/config/.fb_page_secrets.json`, `0600`, all 7 Page + Business Portfolio scopes) and hardened `fb_page_cli.py` + `fb_mcp_server.py` (`importlib.reload`, `debug_token` scope inspection, `v21.0` insights metrics, and unified `post_queue.json` schema).
+
+---
+
 ## 2026-11-20 (Evening) - Baked `fb-community-manager` Plugin, `marketing-copy` Skill & Weekly Quota Pacing Gate into Portable AGY Setup
 
 * **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:

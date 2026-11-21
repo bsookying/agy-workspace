@@ -172,6 +172,16 @@ def graph_multipart_upload(
 # ---------------------------------------------------------------------------
 # Auth & Token Exchange
 # ---------------------------------------------------------------------------
+REQUIRED_PAGE_SCOPES = [
+    "pages_show_list",
+    "pages_read_engagement",
+    "pages_read_user_content",
+    "pages_manage_posts",
+    "pages_manage_engagement",
+    "read_insights",
+]
+
+
 def auth_status() -> dict:
     sec = load_secrets()
     pid = str(sec.get("page_id") or "").strip()
@@ -189,10 +199,28 @@ def auth_status() -> dict:
         {"fields": "id,name,fan_count,followers_count,link", "access_token": tok},
         graph_version=ver,
     )
+    scopes: list[str] = []
+    expires = "UNKNOWN"
+    try:
+        dbg = graph_request(
+            "GET",
+            "debug_token",
+            {"input_token": tok, "access_token": tok},
+            graph_version=ver,
+        ).get("data", {})
+        scopes = list(dbg.get("scopes") or [])
+        exp_ts = int(dbg.get("expires_at") or 0)
+        expires = "NEVER" if exp_ts == 0 else dt.datetime.fromtimestamp(exp_ts, dt.timezone.utc).isoformat()
+    except Exception:
+        pass
+    missing = [s for s in REQUIRED_PAGE_SCOPES if scopes and s not in scopes]
     return {
         "configured": True,
         "secrets_path": str(SECRETS_PATH),
         "token_masked": tok[:6] + "..." + tok[-4:] if len(tok) > 12 else "***",
+        "expires": expires,
+        "scopes": scopes,
+        "missing_recommended_scopes": missing,
         "page": info,
     }
 
@@ -203,6 +231,14 @@ def exchange_for_permanent_page_token(
     short_user_token: str,
     target_page_id: str = "",
 ) -> dict:
+    app_tok = f"{app_id}|{app_secret}"
+    dbg_in = graph_request(
+        "GET",
+        "debug_token",
+        {"input_token": short_user_token, "access_token": app_tok},
+    ).get("data", {})
+    tok_type = dbg_in.get("type", "")
+
     long_resp = graph_request(
         "GET",
         "oauth/access_token",
@@ -213,15 +249,63 @@ def exchange_for_permanent_page_token(
             "fb_exchange_token": short_user_token,
         },
     )
-    long_user_tok = long_resp["access_token"]
+    long_tok = long_resp["access_token"]
+
+    if tok_type == "PAGE":
+        dbg_long = graph_request(
+            "GET",
+            "debug_token",
+            {"input_token": long_tok, "access_token": app_tok},
+        ).get("data", {})
+        me_page = graph_request("GET", "me", {"fields": "id,name", "access_token": long_tok})
+        exp_ts = int(dbg_long.get("expires_at") or 0)
+        save_secrets(
+            {
+                "page_id": me_page["id"],
+                "page_name": me_page.get("name", ""),
+                "page_access_token": long_tok,
+                "graph_version": DEFAULT_GRAPH_VERSION,
+                "saved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+            }
+        )
+        return {
+            "saved_to": str(SECRETS_PATH),
+            "token_type": "PAGE",
+            "expires": "NEVER" if exp_ts == 0 else dt.datetime.fromtimestamp(exp_ts, dt.timezone.utc).isoformat(),
+            "page_id": me_page["id"],
+            "page_name": me_page.get("name", ""),
+            "scopes": dbg_long.get("scopes", []),
+        }
+
     pages = graph_request(
         "GET",
         "me/accounts",
-        {"fields": "id,name,access_token,tasks", "access_token": long_user_tok},
+        {"fields": "id,name,access_token,tasks", "access_token": long_tok},
     ).get("data", [])
     if not pages:
-        raise RuntimeError("No Facebook Pages returned by /me/accounts. Verify pages_show_list permission.")
-    chosen = next((p for p in pages if p["id"] == target_page_id), pages[0])
+        raise RuntimeError(
+            f"No Facebook Pages returned by /me/accounts (token type={tok_type}, "
+            f"scopes={dbg_in.get('scopes')}, granular_scopes={dbg_in.get('granular_scopes')})."
+        )
+    if target_page_id:
+        chosen = next((p for p in pages if p["id"] == target_page_id), None)
+        if not chosen:
+            avail = [(p["id"], p.get("name", "")) for p in pages]
+            raise RuntimeError(
+                f"Target Page ID {target_page_id} not in authorized Pages {avail}. "
+                "Make sure to check 'Beer Judge Mobile' in the Facebook Login popup!"
+            )
+    else:
+        chosen = next(
+            (p for p in pages if "beer judge" in (p.get("name") or "").lower()),
+            pages[0],
+        )
+    dbg_page = graph_request(
+        "GET",
+        "debug_token",
+        {"input_token": chosen["access_token"], "access_token": app_tok},
+    ).get("data", {})
+    exp_ts = int(dbg_page.get("expires_at") or 0)
     save_secrets(
         {
             "page_id": chosen["id"],
@@ -233,9 +317,12 @@ def exchange_for_permanent_page_token(
     )
     return {
         "saved_to": str(SECRETS_PATH),
+        "token_type": "PAGE_FROM_USER",
+        "expires": "NEVER" if exp_ts == 0 else dt.datetime.fromtimestamp(exp_ts, dt.timezone.utc).isoformat(),
         "page_id": chosen["id"],
         "page_name": chosen.get("name", ""),
         "tasks": chosen.get("tasks", []),
+        "scopes": dbg_page.get("scopes", []),
     }
 
 
@@ -277,17 +364,25 @@ def queue_manage(
     if action == "add":
         if category not in QUEUE_CATEGORIES:
             raise ValueError(f"category must be one of {QUEUE_CATEGORIES}")
+        mp_list = [media_path] if media_path else []
         new_item = {
             "id": f"post_{uuid.uuid4().hex[:8]}",
             "created_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "week": 1,
             "category": category,
             "status": status,
+            "approved_by": "",
             "scheduled_at": scheduled_at,
             "title": title,
             "message": message,
             "media_path": media_path,
+            "media_paths": mp_list,
+            "first_comment": "",
+            "first_comment_posted": False,
+            "shared_groups": [],
             "notes": notes,
             "fb_post_id": "",
+            "fb_permalink": "",
         }
         items.append(new_item)
         save_queue(q)
@@ -304,6 +399,7 @@ def queue_manage(
             target["message"] = message
         if media_path:
             target["media_path"] = media_path
+            target["media_paths"] = [media_path]
         if title:
             target["title"] = title
         if scheduled_at:
@@ -424,13 +520,28 @@ def publish_video(
 # ---------------------------------------------------------------------------
 def list_posts(limit: int = 10, include_scheduled: bool = True) -> dict:
     pid, tok, ver = _require_creds()
-    fields = "id,message,created_time,permalink_url,shares,comments.summary(true),reactions.summary(true)"
-    pub = graph_request(
-        "GET",
-        f"{pid}/published_posts",
-        {"fields": fields, "limit": str(limit), "access_token": tok},
-        graph_version=ver,
-    ).get("data", [])
+    full_fields = "id,message,created_time,permalink_url,shares,comments.summary(true),reactions.summary(true)"
+    basic_fields = "id,message,created_time,permalink_url,shares"
+    pub = []
+    note = ""
+    try:
+        pub = graph_request(
+            "GET",
+            f"{pid}/published_posts",
+            {"fields": full_fields, "limit": str(limit), "access_token": tok},
+            graph_version=ver,
+        ).get("data", [])
+    except Exception as e:
+        try:
+            pub = graph_request(
+                "GET",
+                f"{pid}/published_posts",
+                {"fields": basic_fields, "limit": str(limit), "access_token": tok},
+                graph_version=ver,
+            ).get("data", [])
+            note = f"Returned basic post fields ({e})"
+        except Exception as e2:
+            note = str(e2)
     sched = []
     if include_scheduled:
         try:
@@ -442,18 +553,35 @@ def list_posts(limit: int = 10, include_scheduled: bool = True) -> dict:
             ).get("data", [])
         except Exception:
             sched = []
-    return {"published_posts": pub, "scheduled_posts": sched}
+    out: dict = {"published_posts": pub, "scheduled_posts": sched}
+    if note:
+        out["note"] = note
+    return out
 
 
 def page_insights(period: str = "week") -> dict:
     pid, tok, ver = _require_creds()
-    metrics = "page_impressions_unique,page_post_engagements,page_video_views,page_daily_follows_unique"
-    return graph_request(
-        "GET",
-        f"{pid}/insights",
-        {"metric": metrics, "period": period, "access_token": tok},
-        graph_version=ver,
-    )
+    candidate_metrics = [
+        "page_media_view",
+        "page_post_engagements",
+        "page_video_views",
+        "page_daily_follows_unique",
+        "page_views_total",
+    ]
+    data = []
+    skipped = []
+    for metric in candidate_metrics:
+        try:
+            resp = graph_request(
+                "GET",
+                f"{pid}/insights",
+                {"metric": metric, "period": period, "access_token": tok},
+                graph_version=ver,
+            )
+            data.extend(resp.get("data", []))
+        except Exception as e:
+            skipped.append({"metric": metric, "reason": str(e)})
+    return {"period": period, "data": data, "skipped_metrics": skipped}
 
 
 def fetch_unanswered_comments(post_limit: int = 8) -> dict:
