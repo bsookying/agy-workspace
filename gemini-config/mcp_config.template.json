@@ -45,6 +45,13 @@
         "ANDROID_HOME": "{{HOME}}/Library/Android/sdk",
         "PATH": "{{HOME}}/Library/Android/sdk/platform-tools:{{HOME}}/Library/Android/sdk/emulator:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin"
       }
+    },
+    "mcp-fb-page": {
+      "disabled": false,
+      "command": "python3",
+      "args": [
+        "{{HOME}}/.gemini/config/plugins/fb-community-manager/skills/fb-community-page/scripts/fb_mcp_server.py"
+      ]
     }
   }
 }

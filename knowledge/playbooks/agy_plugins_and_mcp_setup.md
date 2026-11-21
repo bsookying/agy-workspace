@@ -21,8 +21,8 @@ Antigravity extensions operate across three distinct layers:
 
 | Layer | Local Directory / Config | Synced in `agy-workspace`? | Role |
 | :--- | :--- | :--- | :--- |
-| **1. Global Custom Skills** | `~/.gemini/config/skills/` | Yes (`gemini-config/skills/`) | Project-tailored workflows (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`). |
-| **2. CLI Plugins** | `~/.gemini/config/plugins/` | Bootstrapped via `sync_agy.py plugins` | Vendor skill & command bundles (`revenuecat`, `revenuecat-play-billing`, `Stitch`, `android-cli-plugin`, `modern-web-guidance-plugin`). |
+| **1. Global Custom Skills** | `~/.gemini/config/skills/` | Yes (`gemini-config/skills/`) | Project-tailored workflows (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`, `marketing-copy`). |
+| **2. CLI Plugins** | `~/.gemini/config/plugins/` | Custom plugins synced (`gemini-config/plugins/`); vendor plugins bootstrapped via `sync_agy.py plugins` | Custom **`fb-community-manager`** plugin + vendor skill bundles (`revenuecat`, `revenuecat-play-billing`, `Stitch`, `android-cli-plugin`, `modern-web-guidance-plugin`). |
 | **3. Live MCP Servers** | `~/.gemini/config/mcp_config.json` | Yes (`gemini-config/mcp_config.template.json`) | Live tool bridges (`stdio` & remote `http`) connecting the agent to compilers, browsers, databases, and cloud APIs. |
 
 ---
@@ -40,6 +40,7 @@ All MCP servers live in `~/.gemini/config/mcp_config.json` and are sanitized to 
 | **`stitch`** | `http` | `https://stitch.googleapis.com/mcp` | AI UI/UX screen generation, design variants & `DESIGN.md` synthesis. | `X-Goog-Api-Key` stored locally in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_STITCH_X_GOOG_API_KEY`). |
 | **`mcp-lambdatest`** | `http` | `https://mcp.lambdatest.com/mcp` | Cloud mobile device QA orchestration (`testing-setup`). | `MCP_AUTH_MCP_LAMBDATEST` in `.mcp_secrets.json` (auto-disabled locally if absent). |
 | **`mcp-adb`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server` | Local Android emulator ADB bridge (`testing-setup`). | Local Python venv + Android SDK (auto-disabled on hosts without the venv). |
+| **`mcp-fb-page`** | `stdio` | `python3 {{HOME}}/.gemini/config/plugins/fb-community-manager/.../fb_mcp_server.py` | Beer Judge Mobile Facebook Community Page manager (weekly post queue, Meta Graph API v21.0 text/`4:5` photo/`.mp4` video publishing & scheduling, comment triage/replies, Page insights). | Local `~/.gemini/config/.fb_page_secrets.json` (`0600`, gitignored). |
 
 ---
 

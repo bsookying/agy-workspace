@@ -6,8 +6,8 @@ description: Central registry and progressive disclosure index for all software 
 tags: [master-catalog, okf, portfolio, workspace]
 status: stable
 generated:
-  by: antigravity-cli
-  at: 2026-11-16T22:30:00-08:00
+  by: gemini-cli/v1.0
+  at: 2026-10-10T22:54:00-07:00
 ---
 
 # Master Workspace Portfolio Catalog
@@ -84,9 +84,9 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Path**: `~/agy-workspace` (syncs `~/.gemini/config/` & `~/knowledge/` across macOS `/Users/happylife` and Windows `C:\Users\benso`)
 * **Repository**: [`github.com/bsookying/agy-workspace`](https://github.com/bsookying/agy-workspace) *(Private)*
 * **Active Branch**: [`main`](https://github.com/bsookying/agy-workspace/tree/main)
-* **Domain**: Cross-OS synchronization repository (**macOS**, **Windows**, & **Linux/WSL**) for Antigravity (AGY) global rules (`GEMINI.md`), custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`), RevenueCat AI Toolkit plugins (`revenuecat` + `revenuecat-play-billing` — `46` skills), sanitized 7-server MCP configuration (`dart-flutter`, `supabase`, `revenuecat`, `chrome-devtools`, `stitch`, `mcp-lambdatest`, `mcp-adb`), calibrated Dual-Pool Quota & Credit Logger (`log_model_usage.py`), and this Master OKF v0.2 Workspace Portfolio Catalog.
-* **Tech Stack**: Python 3 (`sync_agy.py`, `log_model_usage.py`), GitHub CLI (`gh` authenticated as `bsookying`), Model Context Protocol (MCP), Google OKF v0.2.
-* **Current Status**: Upgraded `sync_agy.py` for full Windows + macOS parity (header/env secret vaulting in `.mcp_secrets.json`, `{{HOME}}` path normalization, automatic host-aware MCP server enable/disable, `sync_agy.py plugins` bootstrap, and `Stitch` MCP deduplication).
+* **Domain**: Cross-OS synchronization repository (**macOS**, **Windows**, & **Linux/WSL**) for Antigravity (AGY) global rules (`GEMINI.md` with Mandatory Per-Task Model Fitness + 5-Hour & 7-Day Weekly Daily Allocation Gate), custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`, `marketing-copy`), custom & vendor plugins (`fb-community-manager`, `revenuecat`, `revenuecat-play-billing`), sanitized 8-server MCP configuration (`dart-flutter`, `supabase`, `revenuecat`, `chrome-devtools`, `stitch`, `mcp-lambdatest`, `mcp-adb`, `mcp-fb-page`), calibrated Dual-Pool Quota & Model Study Logger (`log_model_usage.py`, `model_study.jsonl`), and this Master OKF v0.2 Workspace Portfolio Catalog.
+* **Tech Stack**: Python 3 (`sync_agy.py`, `log_model_usage.py`, `audit_ad_copy.py`, `fb_page_cli.py`, `fb_mcp_server.py`), GitHub CLI (`gh` authenticated as `bsookying`), Model Context Protocol (MCP), Google OKF v0.2.
+* **Current Status**: Full Windows + macOS parity (`.mcp_secrets.json` & `.fb_page_secrets.json` local `0600` secret isolation, `{{HOME}}` path normalization, automatic host-aware MCP server enable/disable, custom `fb-community-manager` plugin sync, `sync_agy.py plugins` bootstrap, and `Stitch` / `fb-community-manager` MCP deduplication).
 * **Global Workspace Playbooks**:
   * [Global Playbooks Index](./playbooks/index.md)
   * [AGY Plugins, MCP Servers & Cross-Platform Setup](./playbooks/agy_plugins_and_mcp_setup.md)
@@ -96,6 +96,26 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Domain**: Local OAuth 2.0 YouTube channel management & zero-quota pre-flight upload pipeline (`yt_manager.py`, `preflight_pipeline.py`, `preview_dashboard.html`) for **Beer-IQ (`@beer-iq`)**, alongside the **Beer Judge Mobile v2** Flutter/Supabase/RevenueCat workspace.
 * **Tech Stack**: Python 3 (YouTube Data API v3, YouTube Analytics API v2, Google Cloud TTS), HTML/CSS preview dashboards, Flutter 3 / Dart 3.12 (`dart mcp-server`), Supabase, RevenueCat (`purchases_flutter`).
 * **Global Skill**: `~/.gemini/config/skills/youtube-manager/SKILL.md` (synced via `agy-workspace`).
+
+### 6. [LogSimv2](file:///Users/happylife/LogSimv2/knowledge/index.md)
+* **Path**: `/Users/happylife/LogSimv2`
+* **Repository**: [`github.com/bsookying/LogSimv2`](https://github.com/bsookying/LogSimv2) *(Fork of [`phreezone/LogSimv2`](https://github.com/phreezone/LogSimv2))*
+* **Active Branch**: [`main`](https://github.com/bsookying/LogSimv2/tree/main) (`7ddd64b`)
+* **Domain**: Modular synthetic security-log generator and purple-team orchestration engine for **Palo Alto Networks Cortex XSIAM** (25 auto-discovered log modules, 954 named threats / 481 on-demand analytics, 23 attack scenarios + 21 identity campaigns + 6 XDR WinRM Atomic Red Team stories).
+* **Tech Stack**: Python 3.11, Flask SPA Dashboard (`dashboard/app.py` + `index.html`, `/api/v1/*`, FastMCP server), 6 ingestion transports (Syslog TCP, HTTP Collector, AWS S3, GCP Pub/Sub, Windows WEC mTLS, XSIAM Cribl Receiver with automatic fallback), Docker/Compose, GHCR CI, AWS CloudFormation (`S3LogSim.yaml`), GCP Terraform (`terraform/gcp_pubsub/`), Cortex XSIAM Correlation Rules (`XSIAM imports/`), Google OKF v0.2.
+* **Current Status**: Synced with `upstream/main` (`3c27a12`, incl. `v2.8` XDR closed-loop scorecard & syslog port-probe fallback), integrated **Settings UI v4** natively into `dashboard/app.py` and `dashboard/templates/index.html` (41 `.env` keys across 10 integration cards + 5 polish fixes), retired the 3 standalone `patch_settings_*.py` scripts, and documented with a complete OKF v0.2 `knowledge/` bundle.
+* **Project Knowledge Bundle**:
+  * [Project Root Manifest](file:///Users/happylife/LogSimv2/knowledge/index.md)
+  * [Architecture Index](file:///Users/happylife/LogSimv2/knowledge/architecture/index.md)
+  * [Core Simulator Engine & Configuration](file:///Users/happylife/LogSimv2/knowledge/architecture/core_engine.md)
+  * [Generator Modules & Plugin Catalog](file:///Users/happylife/LogSimv2/knowledge/architecture/modules_catalog.md)
+  * [Transports & Integrations](file:///Users/happylife/LogSimv2/knowledge/architecture/transports_and_integrations.md)
+  * [Fork Customizations & Upstream Delta](file:///Users/happylife/LogSimv2/knowledge/architecture/fork_customizations.md)
+  * [Web Dashboard UI](file:///Users/happylife/LogSimv2/knowledge/app/dashboard_ui.md)
+  * [HTTP API & MCP Control Contract](file:///Users/happylife/LogSimv2/knowledge/app/api_contract.md)
+  * [Deployment, Docker & Cloud IaC](file:///Users/happylife/LogSimv2/knowledge/playbooks/deployment_and_iac.md)
+  * [XSIAM Imports & Operational Maintenance](file:///Users/happylife/LogSimv2/knowledge/playbooks/xsiam_imports_and_ops.md)
+  * [Project Session Log](file:///Users/happylife/LogSimv2/knowledge/log.md)
 
 ---
 

@@ -1,18 +1,32 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-20 (Evening) - Baked `fb-community-manager` Plugin, `marketing-copy` Skill & Weekly Quota Pacing Gate into Portable AGY Setup
+
+* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
+  - **New Global Plugin — `fb-community-manager` (`~/.gemini/config/plugins/fb-community-manager/`)**: Packaged `plugin.json`, `rules/AGENTS.md` (human-in-the-loop `confirm_live` approval gate, 70/30 brewer community mix, non-promotional Homebrew Group etiquette), `skills/fb-community-page/SKILL.md` + `references/meta_graph_setup.md`, and zero-dependency `scripts/fb_page_cli.py` + `fb_mcp_server.py` (`mcp-fb-page` registered in `~/.gemini/config/mcp_config.json`). Secrets live strictly in local gitignored `~/.gemini/config/.fb_page_secrets.json` (`0600`).
+  - **New Global Skill — `marketing-copy` (`~/.gemini/config/skills/marketing-copy/`)**: Spoken video scriptwriting & social ad rules plus deterministic linter `scripts/audit_ad_copy.py`.
+  - **Mandatory Per-Task Model Fitness + 5-Hour & 7-Day Weekly Daily Allocation Gate (`~/.gemini/config/GEMINI.md`, `~/knowledge/scripts/log_model_usage.py`)**: Upgraded `log_model_usage.py` to read exact `PLANNER_RESPONSE.model` IDs from `transcript.jsonl`, track server weekly reset anchors (`Week Start → Week End`), and compute `Recommended Safe Daily Allocation = Remaining Weekly Quota ÷ Days Left` across `GEMINI` and `CLAUDE/GPT` pools.
+  - **Upgraded `sync_agy.py`**: Added automatic `plugins/` directory synchronization (sanitizing `{{HOME}}` paths and excluding `.fb_page_secrets.json`) alongside `GEMINI.md`, `skills/`, `mcp_config.template.json`, and `~/knowledge/`.
+* **Marketing (`marketing`)**:
+  - Completed the **3-Model Controlled Bake-Off** on Concept 2 (`Argon` `9.56/10` vs. `Carbon` `8.80/10` vs. `Hydrogen` `5.45/10`), locked **Official Concept 2** (`concept02_recipe_tweak_4x5.mp4`, `48.2s`), upgraded **Official Concept 1** (`concept01_grain_to_glass_4x5.mp4`, `46.4s`) to the Synced-Screenshot Edition, and seeded [`campaigns/community-page/post_queue.json`](file:///Users/happylife/marketing/campaigns/community-page/post_queue.json).
+
+---
+
+## 2026-11-20 - Onboarded `LogSimv2` (`bsookying/LogSimv2`) & Built OKF v0.2 Knowledge Bundle
+
+* **LogSimv2 (`LogSimv2`)** — Cloned to `/Users/happylife/LogSimv2` (`main` at `7ddd64b`, forked from `phreezone/LogSimv2` at merge base `cec0e22`):
+  - Audited the full repository across core engine (`log_simulator.py`, `config.json`), 54 files in `modules/` (25 auto-discovered generators, 23 shared helpers/engines, 6 `xdr_orchestration` purple-team files), 14 files in `integrations/` (6 transports with automatic Cribl fallback, XSIAM Public API & correlation rule lifecycle scripts, OpenAPI/Postman, 20-tool FastMCP server), Flask SPA dashboard (`dashboard/`), Docker/GHCR/CloudFormation/Terraform IaC, and `157` JSON artifacts in `XSIAM imports/`.
+  - Authored complete Google OKF v0.2 knowledge bundle at [`/Users/happylife/LogSimv2/knowledge/index.md`](file:///Users/happylife/LogSimv2/knowledge/index.md) (`13` files across `architecture/`, `app/`, `playbooks/`, plus root `index.md` and `log.md`) and registered the project in [`~/knowledge/index.md`](file:///Users/happylife/knowledge/index.md).
+  - Documented key fork state: all 6 fork commits add standalone `/opt/logsim` Settings UI patch scripts (`patch_settings_final.py`, `patch_settings_v3.py`, `patch_settings_v4.py`) not yet merged directly into `dashboard/app.py` / `dashboard/templates/index.html`, while `upstream/main` (`3c27a12`, incl. `v2.8`) is 52 commits ahead.
+
+---
+
 ## 2026-11-16 - Windows AGY Plugin & MCP Stack Setup, Stitch Deduplication & Cross-Platform Sync Upgrade (`bsookying/agy-workspace`)
 
-* **NEXT SESSION AUTO-ACTION (macOS / Any Host Resume)**:
-  - **Agent Instruction on `"catch me up"` / `"pull my agy setup"` / Session Start**: Automatically execute `python3 ~/knowledge/scripts/sync_agy.py pull` (`python` on Windows) AND verify `~/.gemini/config/plugins/revenuecat` is installed (if missing because an older `sync_agy.py` performed the initial pull, immediately run `python3 ~/knowledge/scripts/sync_agy.py plugins`). Confirm `agy mcp list` and `agy plugin list` are active, and let the user know if a quick session reload is needed to activate newly hydrated MCP servers (`dart-flutter`, `supabase`, `revenuecat`, `chrome-devtools`).
 * **MCP Server Stack Wired Up (`~/.gemini/config/mcp_config.json` & `gemini-config/mcp_config.template.json`)**:
-  - Registered and verified **`dart-flutter`** (`dart mcp-server` on Dart SDK `3.12.2` — live Dart Analyzer, `dart fix`/`format`, `pub.dev`, hot reload & widget/runtime inspector), **`supabase`** (`https://mcp.supabase.com/mcp` — OAuth 2.1 live schema/RLS/Edge Functions), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp` — OAuth offerings/entitlements/paywalls/metrics), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest` `v1.13.0` — live DOM/CSS/console inspection), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
-  - Verified live JSON-RPC `initialize` handshakes on Windows for both `dart-flutter` (`v0.1.4`) and `chrome-devtools` (`v1.13.0`), and configured `gh auth setup-git` for `bsookying`.
+  - Registered and verified **`dart-flutter`** (`dart mcp-server`), **`supabase`** (`https://mcp.supabase.com/mcp`), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp`), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest`), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
 * **CLI Plugins Installed & Stitch Deduplicated (`~/.gemini/config/plugins/`)**:
-  - Installed **`revenuecat`** (`v2.5.1`, `26` skills with Flutter guides) and **`revenuecat-play-billing`** (`v1.0.0`, `20` Google Play Billing lifecycle skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit) via `agy plugin install`.
-  - Removed the duplicate unauthenticated `mcp_config.json` / `mcpServers` block inside `~/.gemini/config/plugins/Stitch/` and cleared the stale `Stitch_stitch` cache—retaining the `/stitch` skill while eliminating 18 redundant tool schemas per session.
-* **Cross-Platform `sync_agy.py` & OKF v0.2 Documentation (`github.com/bsookying/agy-workspace`)**:
-  - Upgraded [`~/knowledge/scripts/sync_agy.py`](./scripts/sync_agy.py) for full **Windows + macOS + Linux** compatibility: vaults all sensitive HTTP headers (`Authorization`, `X-Goog-Api-Key`, etc.) and `env` keys into gitignored `~/.gemini/config/.mcp_secrets.json`, normalizes Windows/POSIX `$HOME` paths to `{{HOME}}`, auto-disables servers locally when host-specific secrets or binaries are absent (preserving `"disabled": false` in the portable template), merges global skills non-destructively (adding `youtube-manager` alongside `okf`, `flutter`, `android-studio`, and `mobile-uiux`), and adds `sync_agy.py plugins` (`--with-plugins`) for 1-command plugin bootstrap.
-  - Authored OKF v0.2 playbook [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md) + [`~/knowledge/playbooks/index.md`](./playbooks/index.md) and updated [`~/knowledge/index.md`](./index.md) and `~/.gemini/config/GEMINI.md`.
+  - Installed **`revenuecat`** (`26` skills) and **`revenuecat-play-billing`** (`20` skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit), deduplicated `Stitch`'s MCP server, added `youtube-manager` skill, and authored [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md).
 
 ---
 
