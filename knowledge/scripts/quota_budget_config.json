@@ -15,14 +15,16 @@
     "| `2026-11-20 22:38` | [marketing] [marketing] Connect Facebook Page & verify mcp-fb-page plugin (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `71` | `76` | `66,370` (934/t) | **`1.66 cr`** | None (Direct) |",
     "| `2026-11-20 23:26` | [feature] [marketing] Unified BJM Marketing Studio (FB + YT) & 4-Week 70/30 Scheduler (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `42` | `56` | `67,935` (1,617/t) | **`1.70 cr`** | None (Direct) |",
     "| `2026-11-20 23:45` | [multimodal] [marketing] Render 14 4:5 visual cards & dual co-founder sign-off UI (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `25` | `43` | `39,466` (1,578/t) | **`0.99 cr`** | Brewhouse Lifestyle Photographer (image-generator:inherit) |",
-    "| `2026-11-20 23:48` | [docs] [marketing+agy] OKF v0.2 documentation for BJM Marketing Studio, FB Ads & Page Scheduler (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `19` | `42` | `23,749` (1,249/t) | **`0.59 cr`** | None (Direct) |"
+    "| `2026-11-20 23:48` | [docs] [marketing+agy] OKF v0.2 documentation for BJM Marketing Studio, FB Ads & Page Scheduler (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `19` | `42` | `23,749` (1,249/t) | **`0.59 cr`** | None (Direct) |",
+    "| `2026-11-21 08:24` | [e2e-test] [testing-setup+bjm] Reconcile canonical QA repo, scrub secrets, build & pass P0 Suites #1-#6, fix 4 app bugs (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `774` | `1210` | `1,231,491` (1,591/t) | **`30.79 cr`** | Bakeoff Model B (Carbon Flash) (research:flash), Bakeoff Model C (Hydrogen Lite) (research:flash_lite), Brewhouse Lifestyle Photographer (image-generator:inherit), QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite) |",
+    "| `2026-11-21 09:11` | [e2e-test] [testing-setup+bjm] Build & verify P1 E2E Suites #7-#10 and fix 4 production UI/lifecycle bugs (`minor-fix`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `848` | `1343` | `1,387,765` (1,636/t) | **`34.69 cr`** | Bakeoff Model C (Hydrogen Lite) (research:flash_lite), Brewhouse Lifestyle Photographer (image-generator:inherit), QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite) |"
   ],
   "pools": {
     "GEMINI": {
       "week_end_utc": "",
-      "last_remaining_pct": 96.0,
-      "last_reset_utc": "2026-11-21T05:37:40Z",
-      "last_checked_utc": "2026-11-21T01:17:30.122047Z"
+      "last_remaining_pct": 79.0,
+      "last_reset_utc": "2026-11-21T20:28:49Z",
+      "last_checked_utc": "2026-11-21T17:11:52.172995Z"
     },
     "CLAUDE/GPT": {
       "week_end_utc": "2026-11-27T19:41:42Z",
