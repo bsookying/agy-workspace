@@ -1,21 +1,5 @@
 # Master Workspace Portfolio Log
 
-## 2026-11-21 - Onboarded `beerjudgemobile/website` (`wp-site-manager` + 3-Tier QA + Workstreams 1 & 2 Staged), Consolidated `Automation-Testing/*` & Unified Marketing Engine
-
-* **Beer Judge Mobile Website (`github.com/beerjudgemobile/website` · branch `fix/website-v1-updates`)**:
-  - **Repository, Sync Engine & Full Live Baseline**: Connected scoped WordPress Application Password (`~/.gemini/config/.wp_site_secrets.json`, `0600`), built [`scripts/wp_sync.py`](file:///Users/happylife/website/scripts/wp_sync.py) (`pull`, `status`, `audit`, `stage-draft`, `publish --confirm-live`, `rollback`), locked all **8 Mobile-App Critical Routes**, pulled the complete live baseline (`20` pages, `4` posts, `20` Elementor templates, `106` media assets), and authored a 14-file OKF v0.2 knowledge bundle at [`~/website/knowledge/index.md`](file:///Users/happylife/website/knowledge/index.md).
-  - **3-Tier Automated Website QA Suite (`./test_site.sh` / `test_site.bat`)**: Built offline static/route/QR/trademark/WCAG checks + `_MiniCDP` Headless Chrome 3-viewport (`390px`, `768px`, `1440px`) WordPress `[DRAFT PREVIEW]` screenshots (`Cookiez` Shadow DOM banner suppression + in-preview `#anchor` interception) + `dashboard.html` + Tier 3 post-publish smoke checks.
-  - **Workstream 1 (`/app-download/` `#1008` → WP Draft `#1164`)**: Fixed the live Android Google Play fallback JS bug (`S.browser_fallback_url=${encodeURIComponent(marketURL)};end`), restyled onto *Craft Malt & Hop*, and authored [`qr_deep_links_and_steve_summary.md`](file:///Users/happylife/website/knowledge/architecture/qr_deep_links_and_steve_summary.md) documenting `GoRouter` route-casing findings and Universal Links / App Links options for Ben & Steve.
-  - **Workstream 2 (`Homepage #858` → WP Draft `#1170`, `11/17` QA Passing ✅)**: Uploaded V1.0.22 `Batch #4` screenshots (`#1168`, `#1169`), rebuilt Homepage `#858` per 7-point `/grill-me` spec (top navbar prototype, category-first Hero, paired Apple/Google badges, 2-phone QR → Consensus `43.5/50` showcase, `2×2` Feature Pillars with accurate 2-way Brewfather Sync & zero-key BeerSmith Import, `900px` `16:9` walkthrough video, 3-card `Simple Brewer Plans` strip with `grid_rows_grid: 1`, and clean `#2D1807` final CTA), staged WP Draft `#1170`, and paused for Ben's visual review before **Workstream 3 (`Global Header #9` & `Global Footer #110`)**.
-* **Marketing (`github.com/beerjudgemobile/marketing` · branch `feat/studio-and-drive-sync`)**:
-  - Configured cross-OS Google Drive campaign mirror (`My Drive/BJM Marketing/2026 Studio & Campaigns/`) and authored [`unified_marketing_and_channel_engine.md`](file:///Users/happylife/marketing/knowledge/playbooks/unified_marketing_and_channel_engine.md) tying `beerjudgemobilev1` -> `BJM Marketing Studio` -> `@beer-iq` YouTube -> `beerjudgemobile.com` -> Facebook Page & Homebrew Groups.
-* **Beer Judge Mobile App & QA (`github.com/beerjudgemobile/beerjudgemobilev1`)**:
-  - Consolidated all `27` P0/P1 automated QA suites (zero hardcoded secrets) onto `Automation-Testing/android-testing` & `Automation-Testing/ios-testing`, fixed 8 production UI/lifecycle bugs uncovered by E2E testing, and pushed release-prep branch `release/v1.0.22-build-137` (`main` untouched).
-* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - Added custom **`wp-site-manager`** plugin + **`mcp-wordpress`** MCP server, installed Homebrew `node`/`npx` with cross-OS macOS/Windows `chrome-devtools` hydration in `sync_agy.py`, codified **Mandatory Git Branch-First**, **Mandatory Co-Founder (`Steve`) Summary**, and **Tier 2B (`/browser` + `chrome-devtools`)** rules in `GEMINI.md`, and recorded the **Podman + Podman AI Lab (`RamaLama`) Rootless Container & Local-Model Lab Design Standard** in [`~/knowledge/learn-ai-with-happy/index.md`](file:///Users/happylife/knowledge/learn-ai-with-happy/index.md).
-
----
-
 ## 2026-11-21 - `learn-ai-with-happy` Foundation, `automation-testing` Consolidation, `living-portfolio` v1 & Windows `fb-community-manager`
 
 * **Learn AI with Happy (`github.com/bsookying/learn-ai-with-happy`, Public — 3-Pillar Layout, 10/10 OWASP × ATLAS Labs, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark)**:
@@ -43,44 +27,19 @@
 
 ---
 
-## 2026-11-20 (Late Night) - Live Facebook Page Connected (`Expires: NEVER`), Concept 3 Locked & Unified `BJM Marketing Studio` Built
-
-* **Marketing (`github.com/beerjudgemobile/marketing`)**:
-  - **Official Concept 3 (`concept03_brewfather_sync_4x5.mp4`, `47.0s`)**: Built 100% Brewfather-focused `4:5` video ad (`campaigns/grain-to-glass-fb/concept3_plugin.py`) completing the 3-ad Grain-to-Glass suite (`Concept 1` + `Concept 2` + `Concept 3`), documented in [`grain_to_glass_fb_ads.md`](file:///Users/happylife/marketing/knowledge/campaigns/grain_to_glass_fb_ads.md).
-  - **Unified `BJM Marketing Studio (Facebook + YouTube)` (`studio.sh` / `studio.bat`, `http://127.0.0.1:8765`)**: Built self-contained [`scripts/fb_page_service.py`](file:///Users/happylife/marketing/scripts/fb_page_service.py) + [`scripts/fb_studio_ui.js`](file:///Users/happylife/marketing/scripts/fb_studio_ui.js) with realistic Facebook Mobile Feed Previews, **Dual Co-Founder Sign-Off (`Ben ✓ + Steve ✓` required to unlock scheduling)**, Meta Graph API `v21.0` server-side scheduling, external Homebrew Group copy-paste tracker, and live Page feed/comment triage, documented in [`bjm_marketing_studio_and_fb_scheduler.md`](file:///Users/happylife/marketing/knowledge/playbooks/bjm_marketing_studio_and_fb_scheduler.md).
-  - **100% Visual 20-Item Queue (`campaigns/community-page/`)**: Generated 4 text-free brewhouse photos + rendered 14 custom `1080×1350` (`4:5`) poll, sensory-tip, weekend check-in, and brand-free group cards via [`scripts/render_community_page_cards.py`](file:///Users/happylife/marketing/scripts/render_community_page_cards.py) (`0` guardrail/fold issues across all 20 items).
-* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - Connected live **Beer Judge Mobile Facebook Page (`477952378732661`)** via Meta App `1660090715855369` with a never-expiring Page Access Token (`~/.gemini/config/.fb_page_secrets.json`, `0600`, all 7 Page + Business Portfolio scopes) and hardened `fb_page_cli.py` + `fb_mcp_server.py` (`importlib.reload`, `debug_token` scope inspection, `v21.0` insights metrics, and unified `post_queue.json` schema).
-
----
-
-## 2026-11-20 (Evening) - Baked `fb-community-manager` Plugin, `marketing-copy` Skill & Weekly Quota Pacing Gate into Portable AGY Setup
-
-* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - **New Global Plugin — `fb-community-manager` (`~/.gemini/config/plugins/fb-community-manager/`)**: Packaged `plugin.json`, `rules/AGENTS.md` (human-in-the-loop `confirm_live` approval gate, 70/30 brewer community mix, non-promotional Homebrew Group etiquette), `skills/fb-community-page/SKILL.md` + `references/meta_graph_setup.md`, and zero-dependency `scripts/fb_page_cli.py` + `fb_mcp_server.py` (`mcp-fb-page` registered in `~/.gemini/config/mcp_config.json`). Secrets live strictly in local gitignored `~/.gemini/config/.fb_page_secrets.json` (`0600`).
-  - **New Global Skill — `marketing-copy` (`~/.gemini/config/skills/marketing-copy/`)**: Spoken video scriptwriting & social ad rules plus deterministic linter `scripts/audit_ad_copy.py`.
-  - **Mandatory Per-Task Model Fitness + 5-Hour & 7-Day Weekly Daily Allocation Gate (`~/.gemini/config/GEMINI.md`, `~/knowledge/scripts/log_model_usage.py`)**: Upgraded `log_model_usage.py` to read exact `PLANNER_RESPONSE.model` IDs from `transcript.jsonl`, track server weekly reset anchors (`Week Start → Week End`), and compute `Recommended Safe Daily Allocation = Remaining Weekly Quota ÷ Days Left` across `GEMINI` and `CLAUDE/GPT` pools.
-  - **Upgraded `sync_agy.py`**: Added automatic `plugins/` directory synchronization (sanitizing `{{HOME}}` paths and excluding `.fb_page_secrets.json`) alongside `GEMINI.md`, `skills/`, `mcp_config.template.json`, and `~/knowledge/`.
-* **Marketing (`marketing`)**:
-  - Completed the **3-Model Controlled Bake-Off** on Concept 2 (`Argon` `9.56/10` vs. `Carbon` `8.80/10` vs. `Hydrogen` `5.45/10`), locked **Official Concept 2** (`concept02_recipe_tweak_4x5.mp4`, `48.2s`), upgraded **Official Concept 1** (`concept01_grain_to_glass_4x5.mp4`, `46.4s`) to the Synced-Screenshot Edition, and seeded [`campaigns/community-page/post_queue.json`](file:///Users/happylife/marketing/campaigns/community-page/post_queue.json).
-
----
-
-## 2026-11-20 - Onboarded `LogSimv2` (`bsookying/LogSimv2`) & Built OKF v0.2 Knowledge Bundle
-
-* **LogSimv2 (`LogSimv2`)** — Cloned to `/Users/happylife/LogSimv2` (`main` at `7ddd64b`, forked from `phreezone/LogSimv2` at merge base `cec0e22`):
-  - Audited the full repository across core engine (`log_simulator.py`, `config.json`), 54 files in `modules/` (25 auto-discovered generators, 23 shared helpers/engines, 6 `xdr_orchestration` purple-team files), 14 files in `integrations/` (6 transports with automatic Cribl fallback, XSIAM Public API & correlation rule lifecycle scripts, OpenAPI/Postman, 20-tool FastMCP server), Flask SPA dashboard (`dashboard/`), Docker/GHCR/CloudFormation/Terraform IaC, and `157` JSON artifacts in `XSIAM imports/`.
-  - Authored complete Google OKF v0.2 knowledge bundle at [`/Users/happylife/LogSimv2/knowledge/index.md`](file:///Users/happylife/LogSimv2/knowledge/index.md) (`13` files across `architecture/`, `app/`, `playbooks/`, plus root `index.md` and `log.md`) and registered the project in [`~/knowledge/index.md`](file:///Users/happylife/knowledge/index.md).
-  - Documented key fork state: all 6 fork commits add standalone `/opt/logsim` Settings UI patch scripts (`patch_settings_final.py`, `patch_settings_v3.py`, `patch_settings_v4.py`) not yet merged directly into `dashboard/app.py` / `dashboard/templates/index.html`, while `upstream/main` (`3c27a12`, incl. `v2.8`) is 52 commits ahead.
-
----
-
 ## 2026-11-16 - Windows AGY Plugin & MCP Stack Setup, Stitch Deduplication & Cross-Platform Sync Upgrade (`bsookying/agy-workspace`)
 
+* **NEXT SESSION AUTO-ACTION (macOS / Any Host Resume)**:
+  - **Agent Instruction on `"catch me up"` / `"pull my agy setup"` / Session Start**: Automatically execute `python3 ~/knowledge/scripts/sync_agy.py pull` (`python` on Windows) AND verify `~/.gemini/config/plugins/revenuecat` is installed (if missing because an older `sync_agy.py` performed the initial pull, immediately run `python3 ~/knowledge/scripts/sync_agy.py plugins`). Confirm `agy mcp list` and `agy plugin list` are active, and let the user know if a quick session reload is needed to activate newly hydrated MCP servers (`dart-flutter`, `supabase`, `revenuecat`, `chrome-devtools`).
 * **MCP Server Stack Wired Up (`~/.gemini/config/mcp_config.json` & `gemini-config/mcp_config.template.json`)**:
-  - Registered and verified **`dart-flutter`** (`dart mcp-server`), **`supabase`** (`https://mcp.supabase.com/mcp`), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp`), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest`), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
+  - Registered and verified **`dart-flutter`** (`dart mcp-server` on Dart SDK `3.12.2` — live Dart Analyzer, `dart fix`/`format`, `pub.dev`, hot reload & widget/runtime inspector), **`supabase`** (`https://mcp.supabase.com/mcp` — OAuth 2.1 live schema/RLS/Edge Functions), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp` — OAuth offerings/entitlements/paywalls/metrics), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest` `v1.13.0` — live DOM/CSS/console inspection), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
+  - Verified live JSON-RPC `initialize` handshakes on Windows for both `dart-flutter` (`v0.1.4`) and `chrome-devtools` (`v1.13.0`), and configured `gh auth setup-git` for `bsookying`.
 * **CLI Plugins Installed & Stitch Deduplicated (`~/.gemini/config/plugins/`)**:
-  - Installed **`revenuecat`** (`26` skills) and **`revenuecat-play-billing`** (`20` skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit), deduplicated `Stitch`'s MCP server, added `youtube-manager` skill, and authored [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md).
+  - Installed **`revenuecat`** (`v2.5.1`, `26` skills with Flutter guides) and **`revenuecat-play-billing`** (`v1.0.0`, `20` Google Play Billing lifecycle skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit) via `agy plugin install`.
+  - Removed the duplicate unauthenticated `mcp_config.json` / `mcpServers` block inside `~/.gemini/config/plugins/Stitch/` and cleared the stale `Stitch_stitch` cache—retaining the `/stitch` skill while eliminating 18 redundant tool schemas per session.
+* **Cross-Platform `sync_agy.py` & OKF v0.2 Documentation (`github.com/bsookying/agy-workspace`)**:
+  - Upgraded [`~/knowledge/scripts/sync_agy.py`](./scripts/sync_agy.py) for full **Windows + macOS + Linux** compatibility: vaults all sensitive HTTP headers (`Authorization`, `X-Goog-Api-Key`, etc.) and `env` keys into gitignored `~/.gemini/config/.mcp_secrets.json`, normalizes Windows/POSIX `$HOME` paths to `{{HOME}}`, auto-disables servers locally when host-specific secrets or binaries are absent (preserving `"disabled": false` in the portable template), merges global skills non-destructively (adding `youtube-manager` alongside `okf`, `flutter`, `android-studio`, and `mobile-uiux`), and adds `sync_agy.py plugins` (`--with-plugins`) for 1-command plugin bootstrap.
+  - Authored OKF v0.2 playbook [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md) + [`~/knowledge/playbooks/index.md`](./playbooks/index.md) and updated [`~/knowledge/index.md`](./index.md) and `~/.gemini/config/GEMINI.md`.
 
 ---
 
