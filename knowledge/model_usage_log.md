@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`16.42 cr`** (`172` turns · `164,175` tok) | `22 cr` | `5.61 cr` | `[█████████░░░] 74.5%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`97.36 cr`** (`849` turns · `973,617` tok) | `88 cr` | `0.00 cr` | `[████████████] 110.5%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`355.34 cr`** (`2249` turns · `3,553,416` tok) | `634 cr` | `279.06 cr` | `[███████░░░░░] 56.0%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`12.48 cr`** (`139` turns · `124,751` tok) | `22 cr` | `9.55 cr` | `[███████░░░░░] 56.7%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`102.57 cr`** (`892` turns · `1,025,651` tok) | `88 cr` | `0.00 cr` | `[████████████] 116.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`365.07 cr`** (`2352` turns · `3,650,715` tok) | `634 cr` | `269.33 cr` | `[███████░░░░░] 57.5%` | 🟢 HEALTHY |
 
 ---
 
@@ -47,3 +47,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-22 08:01` | Playwright Walkthroughs: Microsoft AI Red Teaming Playground & DVMCP v2.0 | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `640` | `780` | `682,800` | **`68.28 cr`** | None (Direct) |
 | `2026-11-22 09:02` | Mastering Caldera Tier-1 Podman Lab, Video Capture & Guides | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `716` | `884` | `749,717` | **`74.97 cr`** | None (Direct) |
 | `2026-11-22 10:37` | Happy Studio (:8766) & Finalized Episode 00 Faceless Video Kit | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `780` | `953` | `813,975` | **`81.40 cr`** | None (Direct) |
+| `2026-11-22 14:49` | Mastering Caldera EP04-EP07 Drafts, 22-Flag Spec & 9-Episode Plan | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `883` | `1063` | `911,366` | **`91.14 cr`** | None (Direct) |
