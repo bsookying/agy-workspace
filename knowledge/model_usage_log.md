@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
 
-✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
+🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`9.24 cr`** (`103` turns · `92,361` tok) | `22 cr` | `12.79 cr` | `[█████░░░░░░░] 41.9%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`22.30 cr`** (`196` turns · `223,031` tok) | `88 cr` | `65.82 cr` | `[███░░░░░░░░░] 25.3%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`267.31 cr`** (`1505` turns · `2,673,094` tok) | `634 cr` | `367.09 cr` | `[█████░░░░░░░] 42.1%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`38.46 cr`** (`245` turns · `384,600` tok) | `22 cr` | `0.00 cr` | `[████████████] 174.6%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`53.74 cr`** (`359` turns · `537,371` tok) | `88 cr` | `34.38 cr` | `[███████░░░░░] 61.0%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`298.74 cr`** (`1668` turns · `2,987,434` tok) | `634 cr` | `335.66 cr` | `[██████░░░░░░] 47.1%` | 🟢 HEALTHY |
 
 ---
 
@@ -42,3 +42,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-21 08:59` | LogSimv2 Catch-Up & Living Portfolio Blueprint | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `33` | `71` | `74,244` | **`1.86 cr`** | None (Direct) |
 | `2026-11-21 10:08` | Living Portfolio & Resume Engine v1 Build | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `69` | `138` | `139,446` | **`13.94 cr`** | None (Direct) |
 | `2026-11-21 15:53` | QA Consolidation (automation-testing), learn-ai-with-happy Foundation & Global Sync | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `283` | `256,795` | **`25.68 cr`** | None (Direct) |
+| `2026-11-21 17:24` | Learn AI with Happy — 10/10 OWASP x MITRE ATLAS Suite & Swarm | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `269` | `384` | `354,320` | **`35.43 cr`** | None (Direct) |
