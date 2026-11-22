@@ -12,7 +12,7 @@
 * **Beer Judge Mobile App & QA (`github.com/beerjudgemobile/beerjudgemobilev1`)**:
   - Consolidated all `27` P0/P1 automated QA suites (zero hardcoded secrets) onto `Automation-Testing/android-testing` & `Automation-Testing/ios-testing`, fixed 8 production UI/lifecycle bugs uncovered by E2E testing, and pushed release-prep branch `release/v1.0.22-build-137` (`main` untouched).
 * **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - Added custom **`wp-site-manager`** plugin + **`mcp-wordpress`** MCP server, installed Homebrew `node`/`npx` with cross-OS macOS/Windows `chrome-devtools` hydration in `sync_agy.py`, and codified **Mandatory Git Branch-First**, **Mandatory Co-Founder (`Steve`) Summary**, and **Tier 2B (`/browser` + `chrome-devtools`)** rules in `GEMINI.md`.
+  - Added custom **`wp-site-manager`** plugin + **`mcp-wordpress`** MCP server, installed Homebrew `node`/`npx` with cross-OS macOS/Windows `chrome-devtools` hydration in `sync_agy.py`, codified **Mandatory Git Branch-First**, **Mandatory Co-Founder (`Steve`) Summary**, and **Tier 2B (`/browser` + `chrome-devtools`)** rules in `GEMINI.md`, and recorded the **Podman + Podman AI Lab (`RamaLama`) Rootless Container & Local-Model Lab Design Standard** in [`~/knowledge/learn-ai-with-happy/index.md`](file:///Users/happylife/knowledge/learn-ai-with-happy/index.md).
 
 ---
 

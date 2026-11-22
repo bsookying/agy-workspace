@@ -136,7 +136,7 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Path**: `C:\Users\benso\source\repos\learn-ai-with-happy`
 * **Repository**: [`github.com/bsookying/learn-ai-with-happy`](https://github.com/bsookying/learn-ai-with-happy) *(Public — `10/10` OWASP × MITRE ATLAS Suite Verified)*
 * **Active Branch**: [`main`](https://github.com/bsookying/learn-ai-with-happy/tree/main) (`ba58c77`)
-* **Domain**: Public hands-on Applied AI Engineering & AI Security Labs companion repo (`tracks/ai-security-owasp-atlas/` + `tracks/agentic-engineering/`) for the **`@learnAIwithHappy`** YouTube channel — viewers clone or point Antigravity CLI / Cursor / Claude Code at `AGENTS.md` + `PROCTOR.md` to follow along live.
+* **Domain**: Public hands-on Applied AI Engineering & AI Security Labs companion repo (`tracks/ai-security-owasp-atlas/` + `tracks/agentic-engineering/`) for the **`@learnAIwithHappy`** YouTube channel — viewers clone or point Antigravity CLI / Cursor / Claude Code at `AGENTS.md` + `PROCTOR.md` to follow along live (designed for rootless **Podman / Podman AI Lab (`RamaLama`)** + Docker parity).
 * **Private Planning Hub**: [~/knowledge/learn-ai-with-happy/index.md](./learn-ai-with-happy/index.md)
 
 ### 9. [Beer Judge Mobile Website (`beerjudgemobile.com`)](file:///Users/happylife/website/knowledge/index.md)
