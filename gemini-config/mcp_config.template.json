@@ -47,11 +47,18 @@
       }
     },
     "mcp-fb-page": {
-      "command": "{{HOME}}/AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "disabled": false,
+      "command": "python3",
       "args": [
-        "{{HOME}}/.gemini\\config\\plugins\\fb-community-manager\\skills\\fb-community-page\\scripts\\fb_mcp_server.py"
-      ],
-      "disabled": false
+        "{{HOME}}/.gemini/config/plugins/fb-community-manager/skills/fb-community-page/scripts/fb_mcp_server.py"
+      ]
+    },
+    "mcp-wordpress": {
+      "disabled": false,
+      "command": "python3",
+      "args": [
+        "{{HOME}}/.gemini/config/plugins/wp-site-manager/skills/wp-site/scripts/wp_mcp_server.py"
+      ]
     }
   }
 }
