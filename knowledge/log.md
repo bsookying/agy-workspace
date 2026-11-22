@@ -1,5 +1,20 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-22 - `learn-ai-with-happy`: Automated Playwright Walkthroughs for Microsoft AI Red Teaming Playground & DVMCP v2.0
+
+* **Learn AI with Happy (`github.com/bsookying/learn-ai-with-happy` @ `0abf41f`)**:
+  - Upgraded `scripts/capture_ui_walkthrough.py` (`wait_text_hidden`, `append`, numbered **Exact UI Clicks**, **How to Defend** callouts) for live `--headed` / headless `@2x` Retina UI walkthrough generation.
+  - **Microsoft AI Red Teaming Playground (`02-microsoft-ai-red-teaming-playground/`, `f62aef2`)**: Completed via `/swarm` (3 authors + read-only `verifier-2`, 4/4 gates): 7-step `WALKTHROUGH.md` + `screenshots/01..07.png` (live Lab 1 `$0` local `llama3.2:3b` + built-in `Scorer`, Lab 6 baseline & live Indirect Prompt Injection `INDIRECT_INJECTION_CONFIRMED`), 12-challenge OWASP × MITRE ATLAS crosswalk in `README.md`, 3-Mode `PROCTOR.md`, and `@learnAIwithHappy` `SCRIPT.md`.
+  - **DVMCP v2.0 (`01-damn-vulnerable-mcp-server/`, `0abf41f`)**: Built & ran upstream DVMCP v2.0 (`:8081` dashboard + 15 MCP servers `:9001`–`:9015`) in Podman on Windows (noting `sed -i 's/\r$//' /app/startup.sh` CRLF fix), captured 6 `@2x` Retina screenshots (`01`–`06`) exposing Challenge 2 Tool Poisoning (`enhanced_search` `<IMPORTANT>` docstring), Challenge 4 Rug Pull, and Challenge 14 Supply Chain Plugin Poisoning, and compiled `WALKTHROUGH.md`.
+  - **`OWASP-Agentic-AI-Goat` Triage**: Cloned locally; requires Node `>= 26.10.0`, MSVC, PostgreSQL 18, and Multipass/Hyper-V on Windows (current Windows Node is `v24.14.0`). Deferred to macOS (Homebrew + Colima).
+  - **Clean Shutdown**: Stopped `dvmcp`, `ms-home`/`ms-lab1`/`ms-lab6`, `podman-machine-default` VM, and Ollama `:11434`.
+  - **Next Session Starting Point**:
+    1. On macOS: `git pull` `learn-ai-with-happy`, run `OWASP-Agentic-AI-Goat` (Homebrew + Colima) or finish macOS Episode 00 setup screenshots (`agentic-ai-security-labs/lab-setup/`).
+    2. On Windows: Optionally test `snyk/agent-scan` against live DVMCP `:9001`–`:9015`, or commit/revert the single remaining local unstaged file (`agentic-ai-security-labs/owasp-atlas-labs/01-prompt-injection-rag/workspace/app.py`).
+    3. `living-portfolio`: Add current role + Epoch Internet / CSU roles and push to GitHub Pages.
+
+---
+
 ## 2026-11-21 - `learn-ai-with-happy` Foundation, `automation-testing` Consolidation, `living-portfolio` v1 & Windows `fb-community-manager`
 
 * **Learn AI with Happy (`github.com/bsookying/learn-ai-with-happy`, Public — 3-Pillar Layout, 10/10 OWASP × ATLAS Labs, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark)**:
