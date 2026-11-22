@@ -29,14 +29,12 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
 HOME = Path.home()
 GEMINI_CONFIG_DIR = HOME / ".gemini" / "config"
 PLUGINS_DIR = GEMINI_CONFIG_DIR / "plugins"
-CUSTOM_PORTABLE_PLUGINS = ("fb-community-manager", "wp-site-manager")
 MCP_SECRETS_FILE = GEMINI_CONFIG_DIR / ".mcp_secrets.json"
 KNOWLEDGE_DIR = HOME / "knowledge"
 SYNC_REPO_DIR = HOME / "agy-workspace"
@@ -45,53 +43,19 @@ GITHUB_REPO = "bsookying/agy-workspace"
 SECRET_KEY_RE = re.compile(r"(key|token|secret|auth|password)", re.IGNORECASE)
 
 
-def _gh_bin() -> str:
-    if os.name == "nt":
-        return "gh"
-    for cand in ("/opt/homebrew/bin/gh", "/usr/local/bin/gh", "gh"):
-        if cand == "gh" or os.path.exists(cand):
-            return cand
-    return "gh"
-
-
 def run_cmd(cmd, cwd=None, check=True, capture=True):
-    """Run a command authenticated as GitHub account `bsookying` across macOS, Linux, and Windows."""
+    """Run a command with GH_TOKEN stripped so `gh` uses the bsookying keyring account."""
     env = os.environ.copy()
-    tok_res = subprocess.run(
-        [_gh_bin(), "auth", "token", "--user", "bsookying"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    tok = tok_res.stdout.strip() if tok_res.returncode == 0 else ""
-    if tok:
-        env["GH_TOKEN"] = tok
-        env["GITHUB_TOKEN"] = tok
-    else:
-        env.pop("GH_TOKEN", None)
-        env.pop("GITHUB_TOKEN", None)
-
-    if os.name != "nt" and cmd and cmd[0] == "git":
-        cmd = [
-            "git",
-            "-c",
-            "credential.helper=",
-            "-c",
-            f"credential.helper=!{_gh_bin()} auth git-credential",
-        ] + list(cmd[1:])
-
-    res = subprocess.run(
+    env.pop("GH_TOKEN", None)
+    env.pop("GITHUB_TOKEN", None)
+    return subprocess.run(
         cmd,
         cwd=str(cwd) if cwd else None,
         env=env,
-        check=False,
+        check=check,
         capture_output=capture,
         text=True,
     )
-    if check and res.returncode != 0:
-        sys.stderr.write(f"Command failed ({res.returncode}): {' '.join(cmd)}\n{res.stderr or ''}\n")
-        raise subprocess.CalledProcessError(res.returncode, cmd, output=res.stdout, stderr=res.stderr)
-    return res
 
 
 def configure_git_credentials():
@@ -231,15 +195,7 @@ def sanitize_mcp_config_to_template(mcp_path: Path, template_path: Path):
                 secrets[placeholder_key] = val
                 env_map[env_key] = f"{{{{{placeholder_key}}}}}"
 
-        # 3. Normalize macOS Homebrew npx back to portable "npx" in template
-        if srv_name == "chrome-devtools" and srv_cfg.get("command") == "/opt/homebrew/bin/npx":
-            srv_cfg["command"] = "npx"
-            if isinstance(srv_cfg.get("env"), dict):
-                srv_cfg["env"].pop("PATH", None)
-                if not srv_cfg["env"]:
-                    srv_cfg.pop("env", None)
-
-        # 4. Preserve portable enabled state if server was only auto-disabled locally due to missing host secret/binary
+        # 3. Preserve portable enabled state if server was only auto-disabled locally due to missing host secret/binary
         if srv_cfg.get("disabled") is True:
             if _has_unresolved_placeholder(srv_cfg) or _missing_local_command_binary(srv_cfg):
                 prev_srv = prev_template.get(srv_name, {})
@@ -286,15 +242,6 @@ def hydrate_mcp_template_to_local(template_path: Path, mcp_path: Path):
 
     data = json.loads(text)
     for srv_name, srv_cfg in data.get("mcpServers", {}).items():
-        if os.name == "nt" and srv_cfg.get("command") == "python3":
-            srv_cfg["command"] = "python"
-        elif os.name != "nt" and srv_cfg.get("command") == "python":
-            srv_cfg["command"] = "python3"
-        if os.name != "nt" and srv_name == "chrome-devtools" and srv_cfg.get("command") == "npx":
-            if Path("/opt/homebrew/bin/npx").exists():
-                srv_cfg["command"] = "/opt/homebrew/bin/npx"
-                env_map = srv_cfg.setdefault("env", {})
-                env_map.setdefault("PATH", "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
         if _has_unresolved_placeholder(srv_cfg) or _missing_local_command_binary(srv_cfg):
             srv_cfg["disabled"] = True
 
@@ -364,8 +311,7 @@ Private cross-machine synchronization repository (**macOS**, **Windows**, & **Li
 | Portable Repo Path | Local Machine Path | Purpose |
 | :--- | :--- | :--- |
 | `gemini-config/GEMINI.md` | `~/.gemini/config/GEMINI.md` | Global Agent Rules, OKF v0.2 standard, Smart Model Routing & Dual-Pool Quota rules |
-| `gemini-config/skills/` | `~/.gemini/config/skills/` | Global custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`, `marketing-copy`) |
-| `gemini-config/plugins/` | `~/.gemini/config/plugins/` | Custom portable plugins (`fb-community-manager`) |
+| `gemini-config/skills/` | `~/.gemini/config/skills/` | Global custom skills (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`) |
 | `gemini-config/mcp_config.template.json` | `~/.gemini/config/mcp_config.json` | Sanitized cross-platform MCP stack (`{{HOME}}` & `.mcp_secrets.json` placeholders) |
 | `knowledge/index.md` | `~/knowledge/index.md` | Master Workspace Portfolio Catalog (active projects, branches, tech stacks) |
 | `knowledge/playbooks/` | `~/knowledge/playbooks/` | Cross-platform setup & operations playbooks (including AGY Plugins & MCP Setup) |
@@ -386,7 +332,6 @@ Private cross-machine synchronization repository (**macOS**, **Windows**, & **Li
 | **`stitch`** | MCP (`http`) + Skill | `https://stitch.googleapis.com/mcp` | AI UI/UX screen generation & design systems (deduplicated; key in `.mcp_secrets.json`) |
 | **`mcp-lambdatest`** | MCP (`http`) | `https://mcp.lambdatest.com/mcp` | Cloud QA orchestration (auto-enabled when `MCP_AUTH_MCP_LAMBDATEST` is in `.mcp_secrets.json`) |
 | **`mcp-adb`** | MCP (`stdio`) | `{{HOME}}/.gemini/mcp-venvs/adb/...` | Android emulator ADB bridge (auto-enabled on hosts with local ADB MCP venv) |
-| **`mcp-fb-page`** | MCP (`stdio`) + Plugin | `python3 .../fb_mcp_server.py` | Beer Judge Mobile Facebook Community Page manager (`fb-community-manager` plugin; token in local `.fb_page_secrets.json`) |
 
 Full setup, OAuth onboarding, and troubleshooting details live in [`knowledge/playbooks/agy_plugins_and_mcp_setup.md`](knowledge/playbooks/agy_plugins_and_mcp_setup.md).
 
@@ -437,7 +382,7 @@ python "$HOME\\agy-workspace\\sync_agy.py" pull --with-plugins
 
     gitignore_path = SYNC_REPO_DIR / ".gitignore"
     gitignore_path.write_text(
-        ".DS_Store\nThumbs.db\n__pycache__/\n*.pyc\n.env*\n.mcp_secrets.json\n.fb_page_secrets.json\n",
+        ".DS_Store\nThumbs.db\n__pycache__/\n*.pyc\n.env*\n.mcp_secrets.json\n",
         encoding="utf-8",
     )
 
@@ -468,24 +413,6 @@ def copy_local_to_repo():
                     target,
                     ignore=shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__"),
                 )
-
-    # 2b. Custom portable plugins (e.g. fb-community-manager)
-    dst_plugins = gemini_dst / "plugins"
-    dst_plugins.mkdir(parents=True, exist_ok=True)
-    for plug_name in CUSTOM_PORTABLE_PLUGINS:
-        src_plug = PLUGINS_DIR / plug_name
-        if src_plug.exists():
-            target = dst_plugins / plug_name
-            if target.exists():
-                shutil.rmtree(target)
-            shutil.copytree(
-                src_plug,
-                target,
-                ignore=shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__", "*.pyc", ".fb_page_secrets.json"),
-            )
-            for pmcp in target.rglob("mcp_config.json"):
-                txt = pmcp.read_text(encoding="utf-8").replace(HOME.as_posix(), "{{HOME}}").replace(str(HOME), "{{HOME}}")
-                pmcp.write_text(txt, encoding="utf-8")
 
     # 3. mcp_config.json -> sanitized mcp_config.template.json
     sanitize_mcp_config_to_template(
@@ -533,19 +460,6 @@ def copy_repo_to_local():
                 if target.exists():
                     shutil.rmtree(target)
                 shutil.copytree(skill_dir, target)
-
-    # 2b. Custom portable plugins (e.g. fb-community-manager)
-    src_plugins = gemini_src / "plugins"
-    if src_plugins.exists():
-        PLUGINS_DIR.mkdir(parents=True, exist_ok=True)
-        for plug_dir in src_plugins.iterdir():
-            if plug_dir.is_dir():
-                target = PLUGINS_DIR / plug_dir.name
-                if target.exists():
-                    shutil.rmtree(target)
-                shutil.copytree(plug_dir, target)
-                for pmcp in target.rglob("mcp_config.json"):
-                    pmcp.write_text(pmcp.read_text(encoding="utf-8").replace("{{HOME}}", HOME.as_posix()), encoding="utf-8")
 
     # 3. mcp_config.template.json -> hydrated ~/.gemini/config/mcp_config.json
     hydrate_mcp_template_to_local(
