@@ -1,8 +1,12 @@
 # Master Workspace Portfolio Log
 
-## 2026-11-22 - `learn-ai-with-happy`: Automated Playwright Walkthroughs for Microsoft AI Red Teaming Playground & DVMCP v2.0
+## 2026-11-22 - `learn-ai-with-happy` & `mastering-caldera`: Live-Verified Tier-1 MITRE Caldera Lab, Video Capture & Playwright Walkthroughs
 
-* **Learn AI with Happy (`github.com/bsookying/learn-ai-with-happy` @ `0abf41f`)**:
+* **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private] + `learn-ai-with-happy/security-tools/mastering-caldera/`)**:
+  - Initialized OKF v0.2 local & private GitHub repo (`mastering-caldera`) with 2-container Tier-1 Podman lab (`caldera` `:8888` + disposable Linux `caldera-victim` running Sandcat on `caldera-net`), `scripts/start_lab.ps1` (auto `--rootful`, auto-extract `red` password from `conf/local.yml`, clipboard copy, Playwright `open_caldera.py` auto-login), and `scripts/stop_lab.ps1`.
+  - Upgraded `learn-ai-with-happy/scripts/capture_ui_walkthrough.py` with native Playwright `--record-video` (`.webm` → `.mp4` + inline `.gif` via `imageio-ffmpeg`), `select`, `hover`, and `$ENV_VAR` expansion; upgraded `scripts/preflight_check.py` with Podman `--rootful` VM check (catching `ghcr.io/mitre/caldera:latest` `lchown` unpack error).
+  - Live-verified Caldera `5.2.0`, `linux-victim-01` Sandcat beacon (`alive, trusted`), `Tier1-Discovery-Demo` autonomous operation (`8 decisions`), and built-in Training certification plugin; published `README.md`, 6-step `WALKTHROUGH.md` (`01..06.png` + `.mp4` + `.gif`), `PROCTOR.md`, and `SCRIPT.md`.
+* **Learn AI with Happy (`github.com/bsookying/learn-ai-with-happy`)**:
   - Upgraded `scripts/capture_ui_walkthrough.py` (`wait_text_hidden`, `append`, numbered **Exact UI Clicks**, **How to Defend** callouts) for live `--headed` / headless `@2x` Retina UI walkthrough generation.
   - **Microsoft AI Red Teaming Playground (`02-microsoft-ai-red-teaming-playground/`, `f62aef2`)**: Completed via `/swarm` (3 authors + read-only `verifier-2`, 4/4 gates): 7-step `WALKTHROUGH.md` + `screenshots/01..07.png` (live Lab 1 `$0` local `llama3.2:3b` + built-in `Scorer`, Lab 6 baseline & live Indirect Prompt Injection `INDIRECT_INJECTION_CONFIRMED`), 12-challenge OWASP × MITRE ATLAS crosswalk in `README.md`, 3-Mode `PROCTOR.md`, and `@learnAIwithHappy` `SCRIPT.md`.
   - **DVMCP v2.0 (`01-damn-vulnerable-mcp-server/`, `0abf41f`)**: Built & ran upstream DVMCP v2.0 (`:8081` dashboard + 15 MCP servers `:9001`–`:9015`) in Podman on Windows (noting `sed -i 's/\r$//' /app/startup.sh` CRLF fix), captured 6 `@2x` Retina screenshots (`01`–`06`) exposing Challenge 2 Tool Poisoning (`enhanced_search` `<IMPORTANT>` docstring), Challenge 4 Rug Pull, and Challenge 14 Supply Chain Plugin Poisoning, and compiled `WALKTHROUGH.md`.

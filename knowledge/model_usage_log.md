@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`3.15 cr`** (`29` turns · `31,451` tok) | `22 cr` | `18.88 cr` | `[██░░░░░░░░░░] 14.3%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`97.06 cr`** (`797` turns · `970,629` tok) | `88 cr` | `0.00 cr` | `[████████████] 110.1%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`342.07 cr`** (`2106` turns · `3,420,692` tok) | `634 cr` | `292.33 cr` | `[██████░░░░░░] 53.9%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`9.88 cr`** (`106` turns · `98,843` tok) | `22 cr` | `12.15 cr` | `[█████░░░░░░░] 44.8%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`99.80 cr`** (`853` turns · `998,009` tok) | `88 cr` | `0.00 cr` | `[████████████] 113.3%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`348.81 cr`** (`2183` turns · `3,488,084` tok) | `634 cr` | `285.59 cr` | `[███████░░░░░] 55.0%` | 🟢 HEALTHY |
 
 ---
 
@@ -45,3 +45,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-21 17:24` | Learn AI with Happy — 10/10 OWASP x MITRE ATLAS Suite & Swarm | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `269` | `384` | `354,320` | **`35.43 cr`** | None (Direct) |
 | `2026-11-21 19:04` | Learn AI with Happy — 3-Pillar Restructure, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `346` | `472` | `433,938` | **`43.39 cr`** | None (Direct) |
 | `2026-11-22 08:01` | Playwright Walkthroughs: Microsoft AI Red Teaming Playground & DVMCP v2.0 | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `640` | `780` | `682,800` | **`68.28 cr`** | None (Direct) |
+| `2026-11-22 09:02` | Mastering Caldera Tier-1 Podman Lab, Video Capture & Guides | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `716` | `884` | `749,717` | **`74.97 cr`** | None (Direct) |

@@ -108,12 +108,25 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
   * [OPSEC, PII Hygiene & Sanitization Guardrails](file:///C:/Users/benso/source/repos/living-portfolio/knowledge/opsec_and_sanitization.md)
   * [Project Session Log](file:///C:/Users/benso/source/repos/living-portfolio/knowledge/log.md)
 
-### 7. [Learn AI with Happy (`@learnAIwithHappy`)](file:///C:/Users/benso/source/repos/learn-ai-with-happy/knowledge/index.md)
+### 7. [Learn AI with Happy (`@learnAIwithHappy`)](file:///C:/Users/benso/source/repos/learn-ai-with-happy/docs/index.md)
 * **Path**: `C:\Users\benso\source\repos\learn-ai-with-happy`
 * **Repository**: [`github.com/bsookying/learn-ai-with-happy`](https://github.com/bsookying/learn-ai-with-happy) *(Public)*
 * **Active Branch**: [`main`](https://github.com/bsookying/learn-ai-with-happy/tree/main)
-* **Domain**: Public hands-on Applied AI Engineering Labs companion repo for the **`@learnAIwithHappy`** YouTube channel — viewers clone or point Antigravity CLI / Cursor / Claude Code at `AGENTS.md` + `labs/` to follow along live.
+* **Domain**: Public hands-on Applied AI Engineering & Agentic AI Security Labs companion repo for the **`@learnAIwithHappy`** YouTube channel — viewers clone or point Antigravity CLI / Cursor / Claude Code at `AGENTS.md` + labs to follow along live.
 * **Private Planning Hub**: [~/knowledge/learn-ai-with-happy/index.md](file:///C:/Users/benso/knowledge/learn-ai-with-happy/index.md)
+
+### 8. [Mastering Caldera](file:///C:/Users/benso/source/repos/mastering-caldera/docs/index.md)
+* **Path**: `C:\Users\benso\source\repos\mastering-caldera`
+* **Repository**: [`github.com/bsookying/mastering-caldera`](https://github.com/bsookying/mastering-caldera) *(Private)*
+* **Companion Publication Path**: `C:\Users\benso\source\repos\learn-ai-with-happy\security-tools\mastering-caldera`
+* **Active Branch**: [`main`](https://github.com/bsookying/mastering-caldera/tree/main) (`051acb5`)
+* **Domain**: Reproducible Tier-1 **MITRE Caldera** 2-container Podman adversary emulation lab (`caldera` `:8888` w/ `training` plugin + disposable Linux `caldera-victim` running Sandcat on `caldera-net`), with verified install instructions, automated Playwright `@2x` Retina screenshots & `.mp4`/`.gif` clips, and Tier-2 Windows Eval VM + Sysmon roadmap.
+* **Tech Stack**: MITRE Caldera, Podman (`caldera-net`), Sandcat agent, Python 3.14 + Playwright (`capture_ui_walkthrough.py` + `imageio-ffmpeg`), Google OKF v0.2.
+* **Project Knowledge Bundle**:
+  * [Project Root Manifest](file:///C:/Users/benso/source/repos/mastering-caldera/docs/index.md)
+  * [Architecture & 2-Container Topology](file:///C:/Users/benso/source/repos/mastering-caldera/docs/architecture.md)
+  * [Lab Setup & Capture Specification](file:///C:/Users/benso/source/repos/mastering-caldera/docs/lab_setup_spec.md)
+  * [Project Session Log](file:///C:/Users/benso/source/repos/mastering-caldera/docs/log.md)
 
 ---
 
