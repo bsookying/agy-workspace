@@ -597,6 +597,11 @@ def cmd_push(message: str = None, force: bool = False):
     run_cmd(["git", "add", "-A"], cwd=SYNC_REPO_DIR)
     status = run_cmd(["git", "status", "--porcelain"], cwd=SYNC_REPO_DIR)
     if not status.stdout.strip():
+        cur_head = run_cmd(["git", "rev-parse", "HEAD"], cwd=SYNC_REPO_DIR, check=False).stdout.strip()
+        if cur_head and remote_head and cur_head != remote_head:
+            run_cmd(["git", "push", "-u", "origin", "main"], cwd=SYNC_REPO_DIR)
+            print(f"✓ Pushed pending commit to https://github.com/{GITHUB_REPO} ({cur_head[:7]})")
+            return
         print("✓ Portable AGY workspace is already up-to-date with github.com/bsookying/agy-workspace.")
         return
 
