@@ -24,14 +24,15 @@
     "| `2026-11-21 17:24` | Learn AI with Happy \u2014 10/10 OWASP x MITRE ATLAS Suite & Swarm | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `269` | `384` | `354,320` | **`35.43 cr`** | None (Direct) |",
     "| `2026-11-21 17:34` | [docs] [website+agy] Register website (#9) in Master OKF Catalog, update workstream tracker & sync agy-workspace (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `18` | `45` | `44,836` (2,490/t) | **`1.12 cr`** | None (Direct) |",
     "| `2026-11-21 19:04` | Learn AI with Happy \u2014 3-Pillar Restructure, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `346` | `472` | `433,938` | **`43.39 cr`** | None (Direct) |",
-    "| `2026-11-21 19:43` | [feature] [learn-ai-with-happy] macOS Apple M5 Podman 6.2 benchmark & 10/10 Retina WALKTHROUGH.md rollout (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1538` | `2461` | `2,315,643` (1,505/t) | **`57.89 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |"
+    "| `2026-11-21 19:43` | [feature] [learn-ai-with-happy] macOS Apple M5 Podman 6.2 benchmark & 10/10 Retina WALKTHROUGH.md rollout (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1538` | `2461` | `2,315,643` (1,505/t) | **`57.89 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |",
+    "| `2026-11-21 21:24` | [e2e-test] [website] Build & pass 4/4 Playwright Chromium + Safari WebKit click-through, video & trace E2E suite (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1586` | `2554` | `2,377,178` (1,498/t) | **`59.43 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |"
   ],
   "pools": {
     "GEMINI": {
       "week_end_utc": "",
-      "last_remaining_pct": 91.0,
+      "last_remaining_pct": 58.0,
       "last_reset_utc": "2026-11-22T06:28:49Z",
-      "last_checked_utc": "2026-11-22T03:15:05.094190Z"
+      "last_checked_utc": "2026-11-22T05:24:05.404587Z"
     },
     "CLAUDE/GPT": {
       "week_end_utc": "2026-11-27T19:41:42Z",

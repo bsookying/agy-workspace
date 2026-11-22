@@ -19,20 +19,20 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `gemini-4-carbon-medium`)
 
-🟢 **GUARD RAIL <25% (CRUISE)**: Plenty of headroom — use the best model for the task.
+🟢 **GUARD RAIL >=25% (PACE CHECK)**: Cruising. Only compact/downshift if you burned 25% in under 30 min.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`5.07 cr`** (`122` turns · `202,677` tok) | `22 cr` | `16.96 cr` | `[███░░░░░░░░░] 23.0%` | 🟢 <25% CRUISE |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`39.94 cr`** (`1020` turns · `1,597,706` tok) | `88 cr` | `48.18 cr` | `[█████░░░░░░░] 45.3%` | 🟢 25%+ PACE CHECK (Cruising) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`267.25 cr`** (`1401` turns · `2,231,584` tok) | `634 cr` | `367.15 cr` | `[█████░░░░░░░] 42.1%` | 🟢 25%+ PACE CHECK (Cruising) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`6.60 cr`** (`170` turns · `264,163` tok) | `22 cr` | `15.43 cr` | `[████░░░░░░░░] 30.0%` | 🟢 25%+ PACE CHECK (Cruising) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`39.46 cr`** (`1027` turns · `1,578,355` tok) | `88 cr` | `48.66 cr` | `[█████░░░░░░░] 44.8%` | 🟢 25%+ PACE CHECK (Cruising) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`325.14 cr`** (`1449` turns · `2,293,070` tok) | `634 cr` | `309.26 cr` | `[██████░░░░░░] 51.3%` | 🟡 50%+ HALFWAY (Check Pace / Compact) |
 
 ### 1B. 7-Day Weekly Cycle & Recommended Daily Allocation (Per Pool)
 
 | Quota Pool | Week Start (Local) | Week End / Reset (Local) | Days Left | Weekly Used / Rem | Avg Burn / Day | Baseline / Day | **Recommended Safe / Day** | Weekly Pacing Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `42.1%` used / **`57.9%` rem** | `6.0%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
-| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `5.67d` | `82.0%` used / **`18.0%` rem** | `61.4%/d` | `14.3%/d` | **`3.2%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
+| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `51.3%` used / **`48.7%` rem** | `7.3%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
+| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `5.6d` | `82.0%` used / **`18.0%` rem** | `58.4%/d` | `14.3%/d` | **`3.2%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
 
 ---
 
@@ -60,3 +60,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-21 17:34` | [docs] [website+agy] Register website (#9) in Master OKF Catalog, update workstream tracker & sync agy-workspace (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `18` | `45` | `44,836` (2,490/t) | **`1.12 cr`** | None (Direct) |
 | `2026-11-21 19:04` | Learn AI with Happy — 3-Pillar Restructure, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `346` | `472` | `433,938` | **`43.39 cr`** | None (Direct) |
 | `2026-11-21 19:43` | [feature] [learn-ai-with-happy] macOS Apple M5 Podman 6.2 benchmark & 10/10 Retina WALKTHROUGH.md rollout (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1538` | `2461` | `2,315,643` (1,505/t) | **`57.89 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |
+| `2026-11-21 21:24` | [e2e-test] [website] Build & pass 4/4 Playwright Chromium + Safari WebKit click-through, video & trace E2E suite (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1586` | `2554` | `2,377,178` (1,498/t) | **`59.43 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |
