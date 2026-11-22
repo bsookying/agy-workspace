@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .env*
 .mcp_secrets.json
+.fb_page_secrets.json
