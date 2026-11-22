@@ -23,16 +23,16 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.66 cr`** (`12` turns · `26,362` tok) | `22 cr` | `21.37 cr` | `[░░░░░░░░░░░░] 3.0%` | 🟢 <25% CRUISE |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`37.41 cr`** (`957` turns · `1,496,383` tok) | `88 cr` | `50.71 cr` | `[█████░░░░░░░] 42.5%` | 🟢 25%+ PACE CHECK (Cruising) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`146.95 cr`** (`1291` turns · `2,055,269` tok) | `634 cr` | `487.45 cr` | `[███░░░░░░░░░] 23.2%` | 🟢 <25% CRUISE |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.00 cr`** (`0` turns · `0` tok) | `22 cr` | `22.03 cr` | `[░░░░░░░░░░░░] 0.0%` | 🟢 <25% CRUISE |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`0.00 cr`** (`0` turns · `0` tok) | `88 cr` | `88.12 cr` | `[░░░░░░░░░░░░] 0.0%` | 🟢 <25% CRUISE |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`267.25 cr`** (`0` turns · `0` tok) | `634 cr` | `367.15 cr` | `[█████░░░░░░░] 42.1%` | 🟢 25%+ PACE CHECK (Cruising) |
 
 ### 1B. 7-Day Weekly Cycle & Recommended Daily Allocation (Per Pool)
 
 | Quota Pool | Week Start (Local) | Week End / Reset (Local) | Days Left | Weekly Used / Rem | Avg Burn / Day | Baseline / Day | **Recommended Safe / Day** | Weekly Pacing Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `23.2%` used / **`76.8%` rem** | `3.3%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
-| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `5.75d` | `51.0%` used / **`49.0%` rem** | `40.9%/d` | `14.3%/d` | **`8.5%/d`** | 🟡 SLIGHTLY AHEAD — Stick to 0.25x (Carbon/Sonnet) |
+| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `42.1%` used / **`57.9%` rem** | `6.0%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
+| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `5.68d` | `82.0%` used / **`18.0%` rem** | `62.4%/d` | `14.3%/d` | **`3.2%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
 
 ---
 
@@ -52,5 +52,10 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-20 23:45` | [multimodal] [marketing] Render 14 4:5 visual cards & dual co-founder sign-off UI (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `25` | `43` | `39,466` (1,578/t) | **`0.99 cr`** | Brewhouse Lifestyle Photographer (image-generator:inherit) |
 | `2026-11-20 23:48` | [docs] [marketing+agy] OKF v0.2 documentation for BJM Marketing Studio, FB Ads & Page Scheduler (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `19` | `42` | `23,749` (1,249/t) | **`0.59 cr`** | None (Direct) |
 | `2026-11-21 08:24` | [e2e-test] [testing-setup+bjm] Reconcile canonical QA repo, scrub secrets, build & pass P0 Suites #1-#6, fix 4 app bugs (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `774` | `1210` | `1,231,491` (1,591/t) | **`30.79 cr`** | Bakeoff Model B (Carbon Flash) (research:flash), Bakeoff Model C (Hydrogen Lite) (research:flash_lite), Brewhouse Lifestyle Photographer (image-generator:inherit), QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite) |
+| `2026-11-21 08:59` | LogSimv2 Catch-Up & Living Portfolio Blueprint | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `33` | `71` | `74,244` | **`1.86 cr`** | None (Direct) |
 | `2026-11-21 09:11` | [e2e-test] [testing-setup+bjm] Build & verify P1 E2E Suites #7-#10 and fix 4 production UI/lifecycle bugs (`minor-fix`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `848` | `1343` | `1,387,765` (1,636/t) | **`34.69 cr`** | Bakeoff Model C (Hydrogen Lite) (research:flash_lite), Brewhouse Lifestyle Photographer (image-generator:inherit), QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite) |
-| `2026-11-21 17:34` | [docs] [docs] [website+agy] Register website (#7) in Master OKF Catalog, update workstream tracker & sync agy-workspace (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `18` | `45` | `44,836` (2,490/t) | **`1.12 cr`** | None (Direct) |
+| `2026-11-21 10:08` | Living Portfolio & Resume Engine v1 Build | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `69` | `138` | `139,446` | **`13.94 cr`** | None (Direct) |
+| `2026-11-21 15:53` | QA Consolidation (automation-testing), learn-ai-with-happy Foundation & Global Sync | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `283` | `256,795` | **`25.68 cr`** | None (Direct) |
+| `2026-11-21 17:24` | Learn AI with Happy — 10/10 OWASP x MITRE ATLAS Suite & Swarm | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `269` | `384` | `354,320` | **`35.43 cr`** | None (Direct) |
+| `2026-11-21 17:34` | [docs] [website+agy] Register website (#9) in Master OKF Catalog, update workstream tracker & sync agy-workspace (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `18` | `45` | `44,836` (2,490/t) | **`1.12 cr`** | None (Direct) |
+| `2026-11-21 19:04` | Learn AI with Happy — 3-Pillar Restructure, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `346` | `472` | `433,938` | **`43.39 cr`** | None (Direct) |

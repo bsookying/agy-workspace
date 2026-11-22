@@ -30,13 +30,13 @@
       "week_end_utc": "",
       "last_remaining_pct": 91.0,
       "last_reset_utc": "2026-11-22T06:28:49Z",
-      "last_checked_utc": "2026-11-22T03:08:25Z"
+      "last_checked_utc": "2026-11-22T03:15:05.094190Z"
     },
     "CLAUDE/GPT": {
       "week_end_utc": "2026-11-27T19:41:42Z",
-      "last_remaining_pct": 49.0,
+      "last_remaining_pct": 18.0,
       "last_reset_utc": "2026-11-27T19:41:42Z",
-      "last_checked_utc": "2026-11-21T01:17:30.122047Z"
+      "last_checked_utc": "2026-11-22T03:15:21.418079Z"
     },
     "CLAUDE": {
       "last_remaining_pct": 18.0,
