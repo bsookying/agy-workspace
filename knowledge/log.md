@@ -1,5 +1,27 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-22 (Late Night · macOS) - `mastering-caldera`: Apple Silicon Parity (`feat/macos-parity`), Locked Season 1 Blueprint & Sprint A Swarm (`feat/cockpit-and-engine`)
+
+* **Mastering Caldera (`github.com/bsookying/mastering-caldera` · Private)**:
+  - **Local & Remote Branch Map**:
+    - `main` @ `eb9c8ce` (untouched baseline)
+    - `origin/feat/macos-parity` @ `d9a0e6b` (Phase 3 macOS Apple Silicon parity + 5-screen Campaigns walkthrough + custom `EP00` dark cyber-command 3D art + locked Season 1 YouTube Monetization Blueprint)
+    - `origin/feat/cockpit-and-engine` @ `7bff5b5` (**active working branch**, cut from `feat/macos-parity` — Sprint A complete, live-verified on Apple M5, and pushed cleanly)
+  - **Phase 3 — macOS Apple Silicon End-to-End Parity (`be08e16`, `d9a0e6b`)**:
+    - Added macOS `.sh` parity scripts (`scripts/start_lab.sh`, `scripts/stop_lab.sh`, `scripts/enable_emu.sh`, `studio/start_studio.sh`), `platform: linux/amd64` on `caldera`, and a 2-stage `golang:1.24-bookworm` native `linux/arm64` Sandcat build in `victim/Dockerfile` (eliminating `qemu-x86_64` Go `netpoll_epoll` `SIGSEGV`; zero-cost no-op on `amd64`).
+    - Fixed Caldera `SIGTERM` config-flush trap in `enable_emu.sh` (stop → `podman cp` patch → start) and live-verified **`541` Abilities · `39` Adversaries** on Apple M5 (`Podman 6.2.0` + `libkrun`).
+    - Vendored `learn-ai-with-happy` screenshots so `mastering-caldera` renders 100% standalone, added HTTP `206` Range scrubbing to Happy Studio (`:8766`), generated 5 cohesive dark cyber-command 3D illustrations, and locked the **6-Episode (`8:30–11:00`) + `2–3` Shorts/ep + `~55 min` Supercut** Season 1 Blueprint in `docs/youtube_production_playbook.md`.
+  - **Sprint A — Split-Screen Lab Cockpit & Video/Audio Engine (`/swarm` · `7bff5b5`)**:
+    - **Victim Terminal Cockpit (`127.0.0.1:7681`)**: Baked `ttyd` v1.7.7 + dual-pane `tmux` (`tail -F /var/log/sandcat.log` top / interactive `analyst@linux-victim-01` `bash` bottom) into `victim/Dockerfile` & `victim/entrypoint.sh`; exposed loopback-only in `compose.yaml`, `start_lab.sh`, and `start_lab.ps1`.
+    - **Happy Studio `/cockpit` (`:8766/cockpit`)**: Added 65/35 draggable split-screen (Caldera UI Left | Victim Terminal Right), `/api/cockpit/health` status pills, `?clean=1` Recording Mode, `/caldera-proxy/` header-stripping loopback proxy, and Multi-Short preview UI.
+    - **Video/Audio Engine (`scripts/produce_episode.py`)**: Generated 100% Content-ID-free procedural ambient pad (`assets/audio/ambient_cyber_bed.wav`), added `"video"` / `"video_fullscreen"` beat compositing with Smart Duration Sync (`tpad` / `setpts`), `-24 dB` ambient mix + `-14 LUFS` `loudnorm`, and backwards-compatible `"shorts": [...]` multi-short rendering.
+    - **Live Verification**: 100% PASS on Apple M5 (Podman rebuild, native `arm64` Sandcat check-in, `/cockpit` 1920×1080 visual + 5s `?clean=1` Playwright clip, smoke Episode `-14.4 LUFS` + 2 Shorts `-14.6` / `-15.0 LUFS`, `stop_lab.sh --stop-vm` clean).
+  - **Tomorrow's Starting Point (`mastering-caldera` · `feat/cockpit-and-engine`)**:
+    1. **Sprint B — Consolidate & Script Flagship `EP01` & `EP02` (`8:30–11:00` each)**: Merge intro/prereqs (`$20/mo` AI coding agent, `Gemini 4 Neon` benchmark, 5 custom 3D illustrations) + Podman Lab Setup into Flagship `EP01`, and 5-screen Campaigns UI Tour + Settings Flags (`#16`, `#3`, `#5`) into Flagship `EP02`, each with live Playwright/Cockpit click-through clips, `-24 dB` ambient bed, `-14 LUFS`, and `2–3` Shorts.
+    2. **Sprint C — Live 22-Flag Split-Screen Captures (`EP03`–`EP06`) & `~55 min` Supercut** + optional `enable_emu.ps1` stop/cp/start backport and `learn-ai-with-happy` sync.
+
+---
+
 ## 2026-11-22 (Evening · macOS) - `marketing`: Founder-Approved Brewfather Sneak Peek (`concept4b`), Live Brewfather Notes Screenshot, Studio UI Declutter & Draft Queue Prep
 
 * **Marketing & Creative Assets (`github.com/beerjudgemobile/marketing` · Branch `feat/studio-and-drive-sync`)**:

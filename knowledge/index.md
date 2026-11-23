@@ -170,13 +170,15 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Path**: `/Users/happylife/mastering-caldera` (Windows: `C:\Users\benso\source\repos\mastering-caldera`)
 * **Repository**: [`github.com/bsookying/mastering-caldera`](https://github.com/bsookying/mastering-caldera) *(Private)*
 * **Companion Publication Path**: `/Users/happylife/learn-ai-with-happy/security-tools/mastering-caldera`
-* **Active Branch**: [`main`](https://github.com/bsookying/mastering-caldera/tree/main) (`eb9c8ce`)
-* **Domain**: Reproducible Tier-1 **MITRE Caldera** 2-container Podman adversary emulation lab (`caldera` `:8888` w/ `training` & `emu` plugins + disposable Linux `caldera-victim` running Sandcat on `caldera-net`), **Happy Studio (`:8766`)** 9-episode YouTube production pipeline, automated Playwright `@2x` Retina screenshots & `.mp4`/`.gif` clips, and Tier-2 Windows Eval VM + Sysmon roadmap.
-* **Tech Stack**: MITRE Caldera `5.2.0`, Podman (`caldera-net`), Sandcat agent, Python 3 + Playwright (`capture_ui_walkthrough.py` + `produce_episode.py` + `imageio-ffmpeg`), Google OKF v0.2.
+* **Active Branches**: [`feat/cockpit-and-engine`](https://github.com/bsookying/mastering-caldera/tree/feat/cockpit-and-engine) (`7bff5b5` — Sprint A Split-Screen Lab Cockpit & Video/Audio Engine, cut from [`feat/macos-parity`](https://github.com/bsookying/mastering-caldera/tree/feat/macos-parity) @ `d9a0e6b`) · [`main`](https://github.com/bsookying/mastering-caldera/tree/main) (`eb9c8ce`, untouched)
+* **Domain**: Cross-OS (Windows 11 + macOS Apple Silicon) Tier-1 **MITRE Caldera `5.2.0`** 2-container Podman adversary emulation lab (`caldera` `:8888` w/ `training` & `emu` `541`-ability plugins + disposable Linux `caldera-victim` running native `arm64`/`amd64` Sandcat + loopback `ttyd` v1.7.7 dual-pane `tmux` terminal on `127.0.0.1:7681`), **Happy Studio (`:8766`)** w/ **Split-Screen Lab Cockpit (`/cockpit`, `?clean=1` Recording Mode, `/caldera-proxy/`)**, upgraded `produce_episode.py` (embedded `"video"`/`"video_fullscreen"` beats w/ Smart Duration Sync, `-24 dB` procedural ambient bed + `-14 LUFS` `loudnorm`, `"shorts": [...]` multi-shorts), and the locked **6-Episode (`8:30–11:00`) + `2–3` Shorts/ep + `~55 min` Supercut** Season 1 YouTube Blueprint.
+* **Tech Stack**: MITRE Caldera `5.2.0`, Podman (`libkrun` `--rootful --memory 4096` on Apple M5 / WSL2 on Windows), native `linux/arm64` Go `1.24` Sandcat stage, `ttyd` + `tmux`, Python 3 + Playwright + Edge TTS + `imageio-ffmpeg`, Google OKF v0.2.
 * **Project Knowledge Bundle**:
   * [Project Root Manifest](file:///Users/happylife/mastering-caldera/docs/index.md)
   * [Architecture & 2-Container Topology](file:///Users/happylife/mastering-caldera/docs/architecture.md)
   * [Lab Setup & Capture Specification](file:///Users/happylife/mastering-caldera/docs/lab_setup_spec.md)
+  * [EMU Plugin Setup (`541` Abilities)](file:///Users/happylife/mastering-caldera/docs/emu_plugin_setup.md)
+  * [YouTube Production Playbook (Locked Season 1 Blueprint)](file:///Users/happylife/mastering-caldera/docs/youtube_production_playbook.md)
   * [Project Session Log](file:///Users/happylife/mastering-caldera/docs/log.md)
 
 ---

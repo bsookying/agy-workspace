@@ -17,22 +17,22 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `gemini-4-carbon-medium`)
+## 1. Live Quota Utilization Dashboard (Active Model: `gemini-4-neon-medium`)
 
-🟢 **GUARD RAIL <25% (CRUISE)**: Plenty of headroom — use the best model for the task.
+🟠 **GUARD RAIL >=75% (POOL-SWAP GATE)**: Do not start a new heavy sprint on this pool if >45 min left before reset. Flip pools (`Gemini` ↔ `Claude/GPT`) or downshift to **`Carbon` / `Sonnet`**.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.63 cr`** (`26` turns · `25,066` tok) | `22 cr` | `21.40 cr` | `[░░░░░░░░░░░░] 2.9%` | 🟢 <25% CRUISE |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`11.93 cr`** (`359` turns · `485,339` tok) | `88 cr` | `76.19 cr` | `[██░░░░░░░░░░] 13.5%` | 🟢 <25% CRUISE |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`108.09 cr`** (`2309` turns · `4,157,571` tok) | `634 cr` | `526.31 cr` | `[██░░░░░░░░░░] 17.0%` | 🟢 <25% CRUISE |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`18.61 cr`** (`183` turns · `210,553` tok) | `22 cr` | `3.42 cr` | `[██████████░░] 84.5%` | 🟠 75%+ POOL-SWAP GATE (Flip Pool or Downshift) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`36.47 cr`** (`399` turns · `488,318` tok) | `88 cr` | `51.65 cr` | `[█████░░░░░░░] 41.4%` | 🟢 25%+ PACE CHECK (Cruising) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`390.74 cr`** (`1814` turns · `2,735,430` tok) | `634 cr` | `243.66 cr` | `[███████░░░░░] 61.6%` | 🟡 50%+ HALFWAY (Check Pace / Compact) |
 
 ### 1B. 7-Day Weekly Cycle & Recommended Daily Allocation (Per Pool)
 
 | Quota Pool | Week Start (Local) | Week End / Reset (Local) | Days Left | Weekly Used / Rem | Avg Burn / Day | Baseline / Day | **Recommended Safe / Day** | Weekly Pacing Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `17.0%` used / **`83.0%` rem** | `2.4%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
-| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `4.7d` | `82.0%` used / **`18.0%` rem** | `35.7%/d` | `14.3%/d` | **`3.8%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
+| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `61.6%` used / **`38.4%` rem** | `8.8%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
+| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `4.61d` | `82.0%` used / **`18.0%` rem** | `34.3%/d` | `14.3%/d` | **`3.9%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
 
 ---
 
@@ -62,9 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-21 19:43` | [feature] [learn-ai-with-happy] macOS Apple M5 Podman 6.2 benchmark & 10/10 Retina WALKTHROUGH.md rollout (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1538` | `2461` | `2,315,643` (1,505/t) | **`57.89 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |
 | `2026-11-21 21:24` | [e2e-test] [website] Build & pass 4/4 Playwright Chromium + Safari WebKit click-through, video & trace E2E suite (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1586` | `2554` | `2,377,178` (1,498/t) | **`59.43 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |
 | `2026-11-22 18:53` | [marketing] [marketing] Brewfather 4:5 Sneak Peek (Option B + live Brewfather Notes + Studio UI declutter) (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `199` | `274` | `246,603` (1,239/t) | **`6.17 cr`** | None (Direct) |
-| `2026-11-16 22:36` | AGY Plugins, MCP Stack & Cross-Platform Sync Setup | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `50` | `66` | `74,087` | **`1.85 cr`** | None (Direct) |
-| `2026-11-16 22:47` | Session Wrapup: AGY Plugins & Cross-Platform Sync | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `55` | `72` | `78,074` | **`1.95 cr`** | None (Direct) |
-| `2026-11-22 08:01` | Playwright Walkthroughs: Microsoft AI Red Teaming Playground & DVMCP v2.0 | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `640` | `780` | `682,800` | **`68.28 cr`** | None (Direct) |
-| `2026-11-22 09:02` | Mastering Caldera Tier-1 Podman Lab, Video Capture & Guides | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `716` | `884` | `749,717` | **`74.97 cr`** | None (Direct) |
-| `2026-11-22 10:37` | Happy Studio (:8766) & Finalized Episode 00 Faceless Video Kit | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `780` | `953` | `813,975` | **`81.40 cr`** | None (Direct) |
-| `2026-11-22 14:49` | Mastering Caldera EP04-EP07 Drafts, 22-Flag Spec & 9-Episode Plan | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `883` | `1063` | `911,366` | **`91.14 cr`** | None (Direct) |
+| `2026-11-22 21:09` | [feature] mastering-caldera Phase 3 macOS Parity + Sprint A Cockpit & Engine Swarm (`1-shot`) | `gemini-4-neon-medium` | **Argon (Pro)** (GEMINI) | `1951` | `3059` | `2,819,856` (1,445/t) | **`281.99 cr`** | App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite), Episode 00 Cyber-Command Visual Artist (image-generator:inherit) |
