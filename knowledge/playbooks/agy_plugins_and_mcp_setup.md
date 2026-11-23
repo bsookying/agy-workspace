@@ -1,12 +1,13 @@
 ---
-okf_version: "0.2"
 type: Playbook
 title: AGY Plugins, MCP Servers & Cross-Platform Setup
 description: Canonical configuration, OAuth/secret onboarding, deduplication rules, and macOS/Windows synchronization guide for Antigravity (AGY) plugins and Model Context Protocol (MCP) servers.
 resource: https://github.com/bsookying/agy-workspace
-tags: [antigravity, agy, mcp, plugins, flutter, supabase, revenuecat, stitch, chrome-devtools, github-cli, cross-platform]
+tags: [antigravity, agy, mcp, plugins, flutter, supabase, revenuecat, stitch, chrome-devtools, wordpress, facebook, github-cli, cross-platform]
 status: stable
-timestamp: 2026-11-16T22:30:00-08:00
+generated:
+  by: antigravity/v1.0
+  at: 2026-11-21T17:32:00-08:00
 ---
 
 # AGY Plugins, MCP Servers & Cross-Platform Setup
@@ -21,8 +22,8 @@ Antigravity extensions operate across three distinct layers:
 
 | Layer | Local Directory / Config | Synced in `agy-workspace`? | Role |
 | :--- | :--- | :--- | :--- |
-| **1. Global Custom Skills** | `~/.gemini/config/skills/` | Yes (`gemini-config/skills/`) | Project-tailored workflows (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`). |
-| **2. CLI Plugins** | `~/.gemini/config/plugins/` | Bootstrapped via `sync_agy.py plugins` | Vendor skill & command bundles (`revenuecat`, `revenuecat-play-billing`, `Stitch`, `android-cli-plugin`, `modern-web-guidance-plugin`). |
+| **1. Global Custom Skills** | `~/.gemini/config/skills/` | Yes (`gemini-config/skills/`) | Project-tailored workflows (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`, `marketing-copy`). |
+| **2. CLI Plugins** | `~/.gemini/config/plugins/` | Custom plugins synced (`gemini-config/plugins/`); vendor plugins bootstrapped via `sync_agy.py plugins` | Custom **`fb-community-manager`** & **`wp-site-manager`** plugins + vendor skill bundles (`revenuecat`, `revenuecat-play-billing`, `Stitch`, `android-cli-plugin`, `modern-web-guidance-plugin`). |
 | **3. Live MCP Servers** | `~/.gemini/config/mcp_config.json` | Yes (`gemini-config/mcp_config.template.json`) | Live tool bridges (`stdio` & remote `http`) connecting the agent to compilers, browsers, databases, and cloud APIs. |
 
 ---
@@ -36,10 +37,12 @@ All MCP servers live in `~/.gemini/config/mcp_config.json` and are sanitized to 
 | **`dart-flutter`** | `stdio` | `dart mcp-server` | Live Dart Analyzer, `dart fix` / `dart format`, `pub.dev` search, hot reload/restart, running widget-tree inspector & runtime errors [1]. | Built into Dart SDK `>= 3.8` (`Flutter` on `PATH`). |
 | **`supabase`** | `http` | `https://mcp.supabase.com/mcp` | Inspect live PostgreSQL schemas, RLS policies, SQL queries, migrations & Edge Functions for `beerjudgemobilev1`/`v2` and `Brew-IQ` [2]. | Browser OAuth 2.1 (or `Authorization: Bearer <PAT>` in `.mcp_secrets.json`). Append `?read_only=true` for strict read-only sessions. |
 | **`revenuecat`** | `http` | `https://mcp.revenuecat.ai/mcp` | Manage apps, entitlements, offerings, App Store / Play Store products, paywalls & subscription metrics [3]. | Browser OAuth (or API v2 secret key). |
-| **`chrome-devtools`** | `stdio` | `npx -y chrome-devtools-mcp@latest` | Live browser DOM/CSS inspection, console/network diagnostics & visual checks for `Youtube_Manager` HTML dashboards and web targets [4]. | Node.js `>= 18.19` + Chrome installed. |
+| **`chrome-devtools`** | `stdio` | `npx -y chrome-devtools-mcp@latest` | **Tier 2B Interactive Gate**: Live DOM/CSS inspection, console/network diagnostics, logged-in WordPress `?preview=true`, and interactive click-testing **after** zero-token `./test_site.sh` passes (*read/preview-only*; never click *Publish*/*Update*/*Schedule* in UI) [4]. | Node.js `>= 18.19` + Chrome (`chrome://inspect/#remote-debugging` enabled + one-time Chrome *"Allow remote debugging?"* modal approved; `sync_agy.py` auto-hydrates `/opt/homebrew/bin/npx` on macOS). |
 | **`stitch`** | `http` | `https://stitch.googleapis.com/mcp` | AI UI/UX screen generation, design variants & `DESIGN.md` synthesis. | `X-Goog-Api-Key` stored locally in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_STITCH_X_GOOG_API_KEY`). |
 | **`mcp-lambdatest`** | `http` | `https://mcp.lambdatest.com/mcp` | Cloud mobile device QA orchestration (`testing-setup`). | `MCP_AUTH_MCP_LAMBDATEST` in `.mcp_secrets.json` (auto-disabled locally if absent). |
 | **`mcp-adb`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server` | Local Android emulator ADB bridge (`testing-setup`). | Local Python venv + Android SDK (auto-disabled on hosts without the venv). |
+| **`mcp-fb-page`** | `stdio` | `python3 {{HOME}}/.gemini/config/plugins/fb-community-manager/.../fb_mcp_server.py` | Beer Judge Mobile Facebook Community Page manager (weekly post queue, Meta Graph API v21.0 text/`4:5` photo/`.mp4` video publishing & scheduling, comment triage/replies, Page insights). | Local `~/.gemini/config/.fb_page_secrets.json` (`0600`, gitignored; live writes require `confirm_live=True`). |
+| **`mcp-wordpress`** | `stdio` | `python3 {{HOME}}/.gemini/config/plugins/wp-site-manager/.../wp_mcp_server.py` | **`https://beerjudgemobile.com`** WordPress + Elementor Pro + AIOSEO manager (read/audit, `_elementor_data` inspection, `wp_clone_to_draft`, `wp_save_draft`, `wp_upload_media`, & Elementor/WP MCP bridge). | Local `~/.gemini/config/.wp_site_secrets.json` (`0600`, gitignored; modifying live pages requires `confirm_live_publish=True`). |
 
 ---
 
