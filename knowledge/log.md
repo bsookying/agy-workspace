@@ -1,5 +1,20 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-23 - `mastering-caldera` Sprint B (`EP01`/`EP02`), Cockpit System Utilization HUD, Reusable Capture Factory & Content-Sharpening Workflow
+
+* **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private], `main`)**:
+  - Merged `feat/cockpit-and-engine` → `main` (`7bff5b5`) and live-verified the 2-container Podman lab + Split-Screen Lab Cockpit (`:8766/cockpit`) on Windows 11.
+  - Upgraded `studio/happy_studio.py` (`45f4ab8`) with cross-platform `/api/cockpit/stats` live **System Utilization** telemetry (`~120 MB RAM` / `0.2–0.3% CPU` total for `caldera` + `caldera-victim`), toggleable floating **`Stats Overlay`** (`?clean=1&hud=1`), click-to-cycle split presets (`65/35`, `60/40`, `50/50`, `70/30`), `Esc` exit from Clean Recording Mode, and `? Guide` popover.
+  - Built reusable storyboard-driven `scripts/capture_cockpit_walkthrough.py` (`3707944`) outputting `1920×1080` PNGs, sliced 30fps H.264 `.mp4` clips, optional `.gif` previews, and `COCKPIT_CAPTURE_LOG.md`; captured 5 live `EP02` Cockpit clips and documented Caldera's sequential Training flag-unlock behavior.
+  - Consolidated and rendered **Flagship `EP01` (`11:01` + 3 Shorts)** and **Flagship `EP02` (`08:33` + 5 live Cockpit clips + 3 Shorts)** (`c352d8f`) with `-24 dB` cyber ambient bed + `-14 LUFS` mastering.
+  - Logged **`gocortexio/gocortexbrokenbank`** in `~/knowledge/learn-ai-with-happy/index.md` as a Future Series Backlog item (after Mastering Caldera Season 1).
+  - **Next Session Starting Point (Auto-Resume Workflow — `docs/youtube_production_playbook.md` Section 5)**:
+    1. **`/grill-me`** (5–10 min): Lock creative direction for sharpening `EP01`–`EP06` (narration tone, `8–15s` visual rhythm, animated SVG/HTML explainers, zoom-spotlights, metric counters, full-screen cockpit beats).
+    2. **`/plan`** (2 min): Turn decisions into an episode-by-episode sharpening checklist.
+    3. **`/teamwork`** (Swarm — *after* `/grill-me` + `/plan`): Route **`Claude Opus 5.5` / `Sonnet 5.5`** to narration/script sharpening (separate quota pool + Season 1 Model Benchmark Scorecard), **`Gemini 4 Neon` / `Carbon`** to animated HTML/SVG explainer templates in `produce_episode.py`, and **`Gemini 4 Neon`** to multimodal visual verification.
+
+---
+
 ## 2026-11-22 - `learn-ai-with-happy` & `mastering-caldera`: Live-Verified Tier-1 MITRE Caldera Lab, Video Capture & Playwright Walkthroughs
 
 * **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private] + `learn-ai-with-happy/security-tools/mastering-caldera/`)**:

@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
 
-🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
+✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`12.48 cr`** (`139` turns · `124,751` tok) | `22 cr` | `9.55 cr` | `[███████░░░░░] 56.7%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`102.57 cr`** (`892` turns · `1,025,651` tok) | `88 cr` | `0.00 cr` | `[████████████] 116.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`365.07 cr`** (`2352` turns · `3,650,715` tok) | `634 cr` | `269.33 cr` | `[███████░░░░░] 57.5%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`12.31 cr`** (`121` turns · `123,129` tok) | `22 cr` | `9.72 cr` | `[███████░░░░░] 55.9%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`12.31 cr`** (`121` turns · `123,129` tok) | `88 cr` | `75.81 cr` | `[██░░░░░░░░░░] 14.0%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`375.63 cr`** (`2458` turns · `3,756,335` tok) | `634 cr` | `258.77 cr` | `[███████░░░░░] 59.2%` | 🟢 HEALTHY |
 
 ---
 
@@ -48,3 +48,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-22 09:02` | Mastering Caldera Tier-1 Podman Lab, Video Capture & Guides | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `716` | `884` | `749,717` | **`74.97 cr`** | None (Direct) |
 | `2026-11-22 10:37` | Happy Studio (:8766) & Finalized Episode 00 Faceless Video Kit | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `780` | `953` | `813,975` | **`81.40 cr`** | None (Direct) |
 | `2026-11-22 14:49` | Mastering Caldera EP04-EP07 Drafts, 22-Flag Spec & 9-Episode Plan | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `883` | `1063` | `911,366` | **`91.14 cr`** | None (Direct) |
+| `2026-11-23 22:03` | Mastering Caldera Sprint B + Cockpit Telemetry & Capture Factory | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1007` | `1201` | `1,037,233` | **`103.72 cr`** | None (Direct) |
