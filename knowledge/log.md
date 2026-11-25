@@ -2,10 +2,27 @@
 
 ## 2026-11-24 (Evening · macOS) - Multi-Season Cyber-Range & Security Lab Research Matrix (`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`)
 
-* **Evaluated 11 Security Lab & Cyber-Range References** for resource footprint (RAM/CPU/disk), Apple Silicon (`arm64`) vs. Windows 11 (`amd64`) Podman parity, port-conflict mapping, and `@learnAIwithHappy` multi-season placement:
+* **Evaluated 14 Security Lab & Cyber-Range References** for resource footprint (RAM/CPU/disk), Apple Silicon (`arm64`) vs. Windows 11 (`amd64`) Podman parity, port-conflict mapping, and `@learnAIwithHappy` multi-season placement:
+  - **Priority AI & Agentic Security (Season 2 Target)**: **`OWASP/www-project-agentic-skills-top-10` (AST10 — prioritized #1 next lab)** custom Podman sandbox (~200–400 MB) + **`GenAI-Security-Project/GenAI-LLM-Top10` (2026 OWASP LLM Top 10)** with `DonkAI` / native host Ollama (M5 Metal `:11434`) + `garak` + `PyRIT`.
   - **Container-Native Podman Labs**: Kali Linux Containers (`kali.org/docs/containers/`), `0x4m4/hexstrike-ai` + `bsookying/hexstrike-cyber-range`, `bsookying/zebbern-kali-mcp` (official Dockerfile/Compose/GHCR + async jobs + VPN/SOCKS), `bsookying/websploit` (cherry-picked targets), `juice-shop/juice-shop` (~114 MB, native `arm64`), `WebGoat v2026.5` (5 new lessons: HMAC Timing Attack, HPP, Command Injection, Password Storage, Chained Scenario; native `arm64`), `erev0s/VAmPI` (~41 MB, vulnerable/patched side-by-side OWASP API Top 10), **Wazuh SIEM/XDR + Official PoC Guide** (8 GB Podman VM, `vm.max_map_count=262144`, native `arm64`), and `madhuakula/kubernetes-goat` (staged `kind`/`minikube`).
   - **Cloud Terraform / x86 Labs**: `Orange-Cyberdefense/GOAD` (AWS/Azure Terraform Windows AD forest) and `bsookying/AutomatedEmulation` (AWS BAS stack + ~50 MB local **Caldera MCP Server** gem that can plug straight into `mastering-caldera`).
-  - **Saved & Indexed**: Created [`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`](file:///Users/happylife/knowledge/playbooks/cyber_range_lab_research_matrix.md) and registered it in [`~/knowledge/playbooks/index.md`](file:///Users/happylife/knowledge/playbooks/index.md).
+  - **Skipped**: `OWASP/SecurityShepherd` (too heavy — 3 containers Tomcat+MariaDB+MongoDB + Maven build; redundant with Juice Shop + WebGoat `v2026.5` + VAmPI).
+  - **Saved & Synced**: Updated [`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`](file:///Users/happylife/knowledge/playbooks/cyber_range_lab_research_matrix.md), locked all **8 `$0`-Local Season Episode Blueprints** (Seasons 1–8 + Season 9 Cloud AD deferred) in [`~/knowledge/playbooks/season_blueprints.md`](file:///Users/happylife/knowledge/playbooks/season_blueprints.md), and registered both in [`~/knowledge/playbooks/index.md`](file:///Users/happylife/knowledge/playbooks/index.md).
+
+---
+
+## 2026-11-23 (Windows) - `mastering-caldera` Sprint B (`EP01`/`EP02`), Cockpit System Utilization HUD, Reusable Capture Factory & Content-Sharpening Workflow
+
+* **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private], `main`)**:
+  - Merged `feat/cockpit-and-engine` → `main` (`7bff5b5`) and live-verified the 2-container Podman lab + Split-Screen Lab Cockpit (`:8766/cockpit`) on Windows 11.
+  - Upgraded `studio/happy_studio.py` (`45f4ab8`) with cross-platform `/api/cockpit/stats` live **System Utilization** telemetry (`~120 MB RAM` / `0.2–0.3% CPU` total for `caldera` + `caldera-victim`), toggleable floating **`Stats Overlay`** (`?clean=1&hud=1`), click-to-cycle split presets (`65/35`, `60/40`, `50/50`, `70/30`), `Esc` exit from Clean Recording Mode, and `? Guide` popover.
+  - Built reusable storyboard-driven `scripts/capture_cockpit_walkthrough.py` (`3707944`) outputting `1920×1080` PNGs, sliced 30fps H.264 `.mp4` clips, optional `.gif` previews, and `COCKPIT_CAPTURE_LOG.md`; captured 5 live `EP02` Cockpit clips and documented Caldera's sequential Training flag-unlock behavior.
+  - Consolidated and rendered **Flagship `EP01` (`11:01` + 3 Shorts)** and **Flagship `EP02` (`08:33` + 5 live Cockpit clips + 3 Shorts)** (`c352d8f`) with `-24 dB` cyber ambient bed + `-14 LUFS` mastering.
+  - Logged **`gocortexio/gocortexbrokenbank`** in `~/knowledge/learn-ai-with-happy/index.md` as a Future Series Backlog item (after Mastering Caldera Season 1).
+  - **Next Session Starting Point (Auto-Resume Workflow — `docs/youtube_production_playbook.md` Section 5)**:
+    1. **`/grill-me`** (5–10 min): Lock creative direction for sharpening `EP01`–`EP06` (narration tone, `8–15s` visual rhythm, animated SVG/HTML explainers, zoom-spotlights, metric counters, full-screen cockpit beats).
+    2. **`/plan`** (2 min): Turn decisions into an episode-by-episode sharpening checklist.
+    3. **`/teamwork`** (Swarm — *after* `/grill-me` + `/plan`): Route **`Claude Opus 5.5` / `Sonnet 5.5`** to narration/script sharpening (separate quota pool + Season 1 Model Benchmark Scorecard), **`Gemini 4 Neon` / `Carbon`** to animated HTML/SVG explainer templates in `produce_episode.py`, and **`Gemini 4 Neon`** to multimodal visual verification.
 
 ---
 
