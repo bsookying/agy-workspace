@@ -1,5 +1,29 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-24 (Late Night · macOS) - `mastering-caldera` macOS OBS v5 Handshake & Cross-OS Pre-Content OBS Verification Gate
+
+* **Mastering Caldera (`github.com/bsookying/mastering-caldera` · branch `feat/macos-obs-verification`)**:
+  - Fast-forwarded local Mac `main` to `5c2cfae` (incorporating Windows's `2026-11-24` `EP01`/`EP02` sharpening sprint, animated explainer templates, Google Docs script export, and OBS WebSocket v5 integration) and cut branch `feat/macos-obs-verification`.
+  - Installed `obsws-python 1.8.1` into Mac `.venv`, configured OBS `33.0.3` (`1920x1080` Base & Output, `30 FPS`), and verified live WebSocket v5 handshake (`connected: true`, `ws_version: 5.7.6`).
+  - Updated [`mastering-caldera/docs/obs_setup_guide.md`](file:///Users/happylife/mastering-caldera/docs/obs_setup_guide.md) & [`mastering-caldera/docs/log.md`](file:///Users/happylife/mastering-caldera/docs/log.md) with macOS setup tips and the mandatory pre-content OBS verification gate.
+  - **ACTION REQUIRED ON BOTH WINDOWS & MACOS BEFORE WORKING ON ANY MORE CONTENT**:
+    1. **macOS**: Verify all OBS settings (Video `1920x1080` / `30 FPS`, Output `mp4`/`mkv`, `macOS Screen Capture` source added & fitted via `Transform → Fit to screen`), start the Caldera Podman lab + Happy Studio (`/cockpit`), and run a quick test recording (`● Record OBS` → `■ Stop OBS`) to confirm clean `.mp4` auto-ingest and visual playback.
+    2. **Windows**: Pull latest `agy-workspace` (`python ~/knowledge/scripts/sync_agy.py pull`) and `mastering-caldera`, then run the exact same OBS verification (verify all OBS settings/configurations + source framing + `obs_capture.py status` + quick test recording with the Caldera Podman lab & Happy Studio `/cockpit` running) **before** working on any more episodes or content.
+
+---
+
+## 2026-11-24 (Windows) - `mastering-caldera` Content-Sharpening Sprint (`EP01`/`EP02` `VICTORY CONFIRMED`), Google Docs Script Export & Portable OBS WebSocket Integration
+
+* **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private], `main`)**:
+  - Completed `/grill-me` → `/plan` → `/teamwork` Content-Sharpening Sprint (`VICTORY CONFIRMED` by independent Victory Auditor):
+    - Built reusable `scripts/explainer_templates.py` (`network_flow`, `zoom_spotlight`, `metric_counter`, `--selftest` `5/5 PASS`) and wired into `scripts/produce_episode.py` with HUD-safe `bottom-right`/`top` fullscreen Cockpit lower-thirds (`0` overlap with `⚡ SYSTEM UTILIZATION`).
+    - Retired `episodes/ep00/` so Happy Studio opens directly on `ep01`.
+    - Rewrote & verified **`EP01`** (`09:50`, `34` micro-beats @ `17.4s` avg, `-14.14 LUFS`, 3 Shorts) and **`EP02`** (`09:28`, `33` micro-beats @ `17.2s` avg, `-14.07 LUFS`, 3 Shorts).
+  - Exported all Season 1 scripts (`EP01`–`EP08` + Shorts) to Google Drive (`G:\My Drive\Mastering Caldera\Mastering_Caldera_Season1_Scripts_Review.docx`) for direct Google Docs editing, mirrored in `docs/season1_narration_review.md`.
+  - Built & live-verified **OBS Studio WebSocket v5** integration (`scripts/obs_capture.py` + Happy Studio `/cockpit` `● Record OBS` / `■ Stop OBS` auto-ingest into `episodes/epXX/media/`, `.env` gitignored) and wrote full cross-platform setup guide in `docs/obs_setup_guide.md`.
+
+---
+
 ## 2026-11-24 (Evening · macOS) - Multi-Season Cyber-Range & Security Lab Research Matrix (`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`)
 
 * **Evaluated 14 Security Lab & Cyber-Range References** for resource footprint (RAM/CPU/disk), Apple Silicon (`arm64`) vs. Windows 11 (`amd64`) Podman parity, port-conflict mapping, and `@learnAIwithHappy` multi-season placement:

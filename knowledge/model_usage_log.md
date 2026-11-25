@@ -23,16 +23,16 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`18.61 cr`** (`183` turns · `210,553` tok) | `22 cr` | `3.42 cr` | `[██████████░░] 84.5%` | 🟠 75%+ POOL-SWAP GATE (Flip Pool or Downshift) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`36.47 cr`** (`399` turns · `488,318` tok) | `88 cr` | `51.65 cr` | `[█████░░░░░░░] 41.4%` | 🟢 25%+ PACE CHECK (Cruising) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`390.74 cr`** (`1814` turns · `2,735,430` tok) | `634 cr` | `243.66 cr` | `[███████░░░░░] 61.6%` | 🟡 50%+ HALFWAY (Check Pace / Compact) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`17.19 cr`** (`144` turns · `171,949` tok) | `22 cr` | `4.84 cr` | `[█████████░░░] 78.0%` | 🟠 75%+ POOL-SWAP GATE (Flip Pool or Downshift) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`17.19 cr`** (`144` turns · `171,949` tok) | `88 cr` | `70.93 cr` | `[██░░░░░░░░░░] 19.5%` | 🟢 <25% CRUISE |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`611.64 cr`** (`1961` turns · `2,910,863` tok) | `634 cr` | `22.76 cr` | `[████████████] 96.4%` | 🔴 95%+ RESERVE (Wrapup/Commit Only) |
 
 ### 1B. 7-Day Weekly Cycle & Recommended Daily Allocation (Per Pool)
 
 | Quota Pool | Week Start (Local) | Week End / Reset (Local) | Days Left | Weekly Used / Rem | Avg Burn / Day | Baseline / Day | **Recommended Safe / Day** | Weekly Pacing Status |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `61.6%` used / **`38.4%` rem** | `8.8%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
-| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `4.61d` | `82.0%` used / **`18.0%` rem** | `34.3%/d` | `14.3%/d` | **`3.9%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
+| **`GEMINI MODELS`** | `Rolling 7d (awaiting >6h idle check)` | `Rolling 7d` | `7.0d` | `96.4%` used / **`3.6%` rem** | `13.8%/d` | `14.3%/d` (`90.6 cr/d`) | **`14.3%/d` (`90.7 cr/d`)** | 🟢 ON / UNDER PACE — Healthy daily runway |
+| **`CLAUDE & GPT`** | `Fri Nov 20 11:41 AM` | `Fri Nov 27 11:41 AM` | `2.49d` | `82.0%` used / **`18.0%` rem** | `18.2%/d` | `14.3%/d` | **`7.2%/d`** | 🔴 OVER WEEKLY PACE — Park 1.00x models / swap pool |
 
 ---
 
@@ -63,3 +63,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-21 21:24` | [e2e-test] [website] Build & pass 4/4 Playwright Chromium + Safari WebKit click-through, video & trace E2E suite (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `1586` | `2554` | `2,377,178` (1,498/t) | **`59.43 cr`** | QA Suite & Harness Inspector (research:flash_lite), App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite) |
 | `2026-11-22 18:53` | [marketing] [marketing] Brewfather 4:5 Sneak Peek (Option B + live Brewfather Notes + Studio UI declutter) (`1-shot`) | `gemini-4-carbon-medium` | **Carbon (Flash)** (GEMINI) | `199` | `274` | `246,603` (1,239/t) | **`6.17 cr`** | None (Direct) |
 | `2026-11-22 21:09` | [feature] mastering-caldera Phase 3 macOS Parity + Sprint A Cockpit & Engine Swarm (`1-shot`) | `gemini-4-neon-medium` | **Argon (Pro)** (GEMINI) | `1951` | `3059` | `2,819,856` (1,445/t) | **`281.99 cr`** | App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite), Episode 00 Cyber-Command Visual Artist (image-generator:inherit) |
+| `2026-11-24 23:59` | [docs] Mastering Caldera macOS OBS v5 setup and cross-OS verification gate (`1-shot`) | `gemini-4-neon-medium` | **Argon (Pro)** (GEMINI) | `2098` | `3215` | `2,995,424` (1,427/t) | **`299.54 cr`** | App & Supabase API Surface Inspector (research:flash_lite), P1 UI & Widget Surface Inspector (research:flash_lite), Tier 2B Interactive Browser QA (browser:inherit), OWASP Labs 01-10 UI & Pipeline Inspector (research:flash_lite), Episode 00 Cyber-Command Visual Artist (image-generator:inherit) |
