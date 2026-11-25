@@ -1,5 +1,14 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-24 (Evening · macOS) - Multi-Season Cyber-Range & Security Lab Research Matrix (`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`)
+
+* **Evaluated 11 Security Lab & Cyber-Range References** for resource footprint (RAM/CPU/disk), Apple Silicon (`arm64`) vs. Windows 11 (`amd64`) Podman parity, port-conflict mapping, and `@learnAIwithHappy` multi-season placement:
+  - **Container-Native Podman Labs**: Kali Linux Containers (`kali.org/docs/containers/`), `0x4m4/hexstrike-ai` + `bsookying/hexstrike-cyber-range`, `bsookying/zebbern-kali-mcp` (official Dockerfile/Compose/GHCR + async jobs + VPN/SOCKS), `bsookying/websploit` (cherry-picked targets), `juice-shop/juice-shop` (~114 MB, native `arm64`), `WebGoat v2026.5` (5 new lessons: HMAC Timing Attack, HPP, Command Injection, Password Storage, Chained Scenario; native `arm64`), `erev0s/VAmPI` (~41 MB, vulnerable/patched side-by-side OWASP API Top 10), **Wazuh SIEM/XDR + Official PoC Guide** (8 GB Podman VM, `vm.max_map_count=262144`, native `arm64`), and `madhuakula/kubernetes-goat` (staged `kind`/`minikube`).
+  - **Cloud Terraform / x86 Labs**: `Orange-Cyberdefense/GOAD` (AWS/Azure Terraform Windows AD forest) and `bsookying/AutomatedEmulation` (AWS BAS stack + ~50 MB local **Caldera MCP Server** gem that can plug straight into `mastering-caldera`).
+  - **Saved & Indexed**: Created [`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`](file:///Users/happylife/knowledge/playbooks/cyber_range_lab_research_matrix.md) and registered it in [`~/knowledge/playbooks/index.md`](file:///Users/happylife/knowledge/playbooks/index.md).
+
+---
+
 ## 2026-11-22 (Late Night · macOS) - `mastering-caldera`: Apple Silicon Parity (`feat/macos-parity`), Locked Season 1 Blueprint & Sprint A Swarm (`feat/cockpit-and-engine`)
 
 * **Mastering Caldera (`github.com/bsookying/mastering-caldera` · Private)**:
