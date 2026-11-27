@@ -1,11 +1,10 @@
 ---
+okf_version: "0.2"
 type: Applied Lab Template
 title: "Lab XX: <Short Action Title>"
 description: Reusable 1-page Applied AGY Lab card feeding personal mastery, living-portfolio, and @learnAIwithHappy YouTube episodes.
-tags: [learn-ai-with-happy, applied-lab, agy-cli, podman-ai-lab, youtube, portfolio]
-generated:
-  by: antigravity/v1.0
-  at: 2026-11-21T18:02:00-08:00
+tags: [learn-ai-with-happy, applied-lab, agy-cli, youtube, portfolio]
+timestamp: 2026-11-21T15:26:00-08:00
 ---
 
 # Lab XX: `<Short Action Title>`
@@ -13,7 +12,6 @@ generated:
 * **Channel**: `@learnAIwithHappy` (Season 1)
 * **AGY Superpower**: `<e.g., /plan | Live MCP | run_workflow | /teamwork | /goal | /schedule>`
 * **Target Repo**: `<repo-name>` *(Sanitize all private endpoints, customer names, and PII)*
-* **Container / Model Runtime**: `<Rootless Podman + Podman AI Lab / RamaLama (OPENAI_BASE_URL) | Docker parity | --in-process>`
 * **GCP Exam Bridge**: `<e.g., Domain 2 — Coding Agents & MCP>`
 * **Time Box**: `15–25 min`
 

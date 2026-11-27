@@ -1,18 +1,21 @@
 # Master Workspace Portfolio Log
 
-## 2026-11-24 (Late Night · macOS) - `mastering-caldera` macOS OBS v5 Handshake & Cross-OS Pre-Content OBS Verification Gate
+## 2026-11-27 - `ai-bootcamp` Template Repo, `@learnaiwithhappy` YouTube API & Branding, Live NotebookLM Skill, Google AI Studio CLI & "My Killer AI Setup" Blueprint
 
-* **Mastering Caldera (`github.com/bsookying/mastering-caldera` · branch `feat/macos-obs-verification`)**:
-  - Fast-forwarded local Mac `main` to `5c2cfae` (incorporating Windows's `2026-11-24` `EP01`/`EP02` sharpening sprint, animated explainer templates, Google Docs script export, and OBS WebSocket v5 integration) and cut branch `feat/macos-obs-verification`.
-  - Installed `obsws-python 1.8.1` into Mac `.venv`, configured OBS `33.0.3` (`1920x1080` Base & Output, `30 FPS`), and verified live WebSocket v5 handshake (`connected: true`, `ws_version: 5.7.6`).
-  - Updated [`mastering-caldera/docs/obs_setup_guide.md`](file:///Users/happylife/mastering-caldera/docs/obs_setup_guide.md) & [`mastering-caldera/docs/log.md`](file:///Users/happylife/mastering-caldera/docs/log.md) with macOS setup tips and the mandatory pre-content OBS verification gate.
-  - **ACTION REQUIRED ON BOTH WINDOWS & MACOS BEFORE WORKING ON ANY MORE CONTENT**:
-    1. **macOS**: Verify all OBS settings (Video `1920x1080` / `30 FPS`, Output `mp4`/`mkv`, `macOS Screen Capture` source added & fitted via `Transform → Fit to screen`), start the Caldera Podman lab + Happy Studio (`/cockpit`), and run a quick test recording (`● Record OBS` → `■ Stop OBS`) to confirm clean `.mp4` auto-ingest and visual playback.
-    2. **Windows**: Pull latest `agy-workspace` (`python ~/knowledge/scripts/sync_agy.py pull`) and `mastering-caldera`, then run the exact same OBS verification (verify all OBS settings/configurations + source framing + `obs_capture.py status` + quick test recording with the Caldera Podman lab & Happy Studio `/cockpit` running) **before** working on any more episodes or content.
+* **AI Agent Builder Bootcamp (`github.com/bsookying/ai-bootcamp` [Private Template], `main` @ `afad114`)**:
+  - Built a complete one-prompt, dual-tool (**Antigravity** `AGENTS.md` + **Claude Code** `CLAUDE.md`) onboarding bootcamp tailored for early-career & hands-on career-switchers.
+  - Added 7 OKF guides (`docs/00`–`06`) with consistent *Why → How You Apply It → Estimated Time → What Done Looks Like* frames, dedicated 5-part concept callouts (`.env`, Git/GitHub, Google AI Studio `$0` API key, Tokens/Context, JSON, MCP, Evals/Guardrails, Global vs. Project Rules), **Lab 0 (`AIBootcamp` Google NotebookLM Mind Map)**, daily recurring AI habits, **Teach-It-Back Gate**, and stdlib-only `scripts/check_progress.py` (`14` verified milestones).
+  - Rendered Ben's `1:47` voice overview (`Build_AI_Agents_with_a_Terminal_Coach.m4a`) into a 1080p animated-waveform `.mp4`, uploaded to `@learnaiwithhappy` (`https://youtu.be/lAUQLlpouUo`), and embedded a 1-click studio cover card (`assets/start-here-video-cover.png`) right under the `README.md` title.
+* **Learn AI with Happy (`github.com/bsookying/learn-ai-with-happy` [Public], `main` @ `969b960` + `~/knowledge/learn-ai-with-happy/`)**:
+  - Connected **YouTube Data API v3** (`~/knowledge/scripts/youtube_cli.py`, local OAuth secrets in `~/.gemini/`) to **`LearnAIwithHappy` (`@learnaiwithhappy`, `UC7kfCsqqwIcAUk21EXi4j1w`)**.
+  - Generated & pushed live `2560×1440` warm-amber/charcoal banner (`Easy-to-follow labs. Build real AI skills. Build your Portfolio.` | `AI Agents` · `Antigravity + Claude Code` · `Applied Learning`), updated channel description (no "free" lock-in) & SEO keywords, and created circle-safe `800×800` avatar + `150×150` watermark (`docs/brand/`, `docs/youtube_channel_setup.md`, private `~/knowledge/learn-ai-with-happy/youtube_channel_ops.md`).
+  - Connected & live-verified **Google NotebookLM skill** (patched `auth_manager.py` & `ask_question.py` for Google's `notebook.google.com` domain) and registered **`Faceless YouTube Production Workflows`** (`12085d44-2529-45f9-ac48-840623b23f35`).
+  - Connected & live-verified **Google AI Studio** (`~/knowledge/scripts/aistudio_cli.py`, `gemini-3.8-flash`, key stored safely in `~/.gemini/aistudio.env`, Desktop file removed) with `test`, `ask`, and `chapters` (automated YouTube Chapters + Shorts timestamps + Video QA).
+  - Authored 2-layer **"My Killer AI Setup"** Master Ecosystem Blueprint (`~/knowledge/learn-ai-with-happy/my_killer_ai_setup.md`) separating **Layer 1 (Core Daily AI & Builder Stack)** and **Layer 2 (Content Creation & Studio Tooling)**.
 
 ---
 
-## 2026-11-24 (Windows) - `mastering-caldera` Content-Sharpening Sprint (`EP01`/`EP02` `VICTORY CONFIRMED`), Google Docs Script Export & Portable OBS WebSocket Integration
+## 2026-11-24 - `mastering-caldera` Content-Sharpening Sprint (`EP01`/`EP02` `VICTORY CONFIRMED`), Google Docs Script Export & Portable OBS WebSocket Integration
 
 * **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private], `main`)**:
   - Completed `/grill-me` → `/plan` → `/teamwork` Content-Sharpening Sprint (`VICTORY CONFIRMED` by independent Victory Auditor):
@@ -21,21 +24,14 @@
     - Rewrote & verified **`EP01`** (`09:50`, `34` micro-beats @ `17.4s` avg, `-14.14 LUFS`, 3 Shorts) and **`EP02`** (`09:28`, `33` micro-beats @ `17.2s` avg, `-14.07 LUFS`, 3 Shorts).
   - Exported all Season 1 scripts (`EP01`–`EP08` + Shorts) to Google Drive (`G:\My Drive\Mastering Caldera\Mastering_Caldera_Season1_Scripts_Review.docx`) for direct Google Docs editing, mirrored in `docs/season1_narration_review.md`.
   - Built & live-verified **OBS Studio WebSocket v5** integration (`scripts/obs_capture.py` + Happy Studio `/cockpit` `● Record OBS` / `■ Stop OBS` auto-ingest into `episodes/epXX/media/`, `.env` gitignored) and wrote full cross-platform setup guide in `docs/obs_setup_guide.md`.
+  - **Next Session Starting Point (macOS Portable Setup & Script Sync)**:
+    1. **Pull Latest**: `python3 ~/knowledge/scripts/sync_agy.py pull` and `git -C ~/mastering-caldera pull origin main`.
+    2. **Replicate OBS Studio Setup on macOS** (follow `docs/obs_setup_guide.md`): `brew install --cask obs`, `pip install obsws-python`, grant macOS Screen Recording permission, enable OBS WebSocket v5 (`127.0.0.1:4455`), save local `.env`, and verify `python3 scripts/obs_capture.py status` (`connected: true`).
+    3. **Sync Any Google Docs Script Edits**: If Ben edited `Mastering_Caldera_Season1_Scripts_Review.docx` in Google Drive, sync those edits back into `episodes/epXX/episode.json` and re-render, then roll out the sharpened micro-beat + animated explainer + Split-Screen Cockpit workflow to **`EP03`–`EP06`**.
 
 ---
 
-## 2026-11-24 (Evening · macOS) - Multi-Season Cyber-Range & Security Lab Research Matrix (`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`)
-
-* **Evaluated 14 Security Lab & Cyber-Range References** for resource footprint (RAM/CPU/disk), Apple Silicon (`arm64`) vs. Windows 11 (`amd64`) Podman parity, port-conflict mapping, and `@learnAIwithHappy` multi-season placement:
-  - **Priority AI & Agentic Security (Season 2 Target)**: **`OWASP/www-project-agentic-skills-top-10` (AST10 — prioritized #1 next lab)** custom Podman sandbox (~200–400 MB) + **`GenAI-Security-Project/GenAI-LLM-Top10` (2026 OWASP LLM Top 10)** with `DonkAI` / native host Ollama (M5 Metal `:11434`) + `garak` + `PyRIT`.
-  - **Container-Native Podman Labs**: Kali Linux Containers (`kali.org/docs/containers/`), `0x4m4/hexstrike-ai` + `bsookying/hexstrike-cyber-range`, `bsookying/zebbern-kali-mcp` (official Dockerfile/Compose/GHCR + async jobs + VPN/SOCKS), `bsookying/websploit` (cherry-picked targets), `juice-shop/juice-shop` (~114 MB, native `arm64`), `WebGoat v2026.5` (5 new lessons: HMAC Timing Attack, HPP, Command Injection, Password Storage, Chained Scenario; native `arm64`), `erev0s/VAmPI` (~41 MB, vulnerable/patched side-by-side OWASP API Top 10), **Wazuh SIEM/XDR + Official PoC Guide** (8 GB Podman VM, `vm.max_map_count=262144`, native `arm64`), and `madhuakula/kubernetes-goat` (staged `kind`/`minikube`).
-  - **Cloud Terraform / x86 Labs**: `Orange-Cyberdefense/GOAD` (AWS/Azure Terraform Windows AD forest) and `bsookying/AutomatedEmulation` (AWS BAS stack + ~50 MB local **Caldera MCP Server** gem that can plug straight into `mastering-caldera`).
-  - **Skipped**: `OWASP/SecurityShepherd` (too heavy — 3 containers Tomcat+MariaDB+MongoDB + Maven build; redundant with Juice Shop + WebGoat `v2026.5` + VAmPI).
-  - **Saved & Synced**: Updated [`~/knowledge/playbooks/cyber_range_lab_research_matrix.md`](file:///Users/happylife/knowledge/playbooks/cyber_range_lab_research_matrix.md), locked all **8 `$0`-Local Season Episode Blueprints** (Seasons 1–8 + Season 9 Cloud AD deferred) in [`~/knowledge/playbooks/season_blueprints.md`](file:///Users/happylife/knowledge/playbooks/season_blueprints.md), and registered both in [`~/knowledge/playbooks/index.md`](file:///Users/happylife/knowledge/playbooks/index.md).
-
----
-
-## 2026-11-23 (Windows) - `mastering-caldera` Sprint B (`EP01`/`EP02`), Cockpit System Utilization HUD, Reusable Capture Factory & Content-Sharpening Workflow
+## 2026-11-23 - `mastering-caldera` Sprint B (`EP01`/`EP02`), Cockpit System Utilization HUD, Reusable Capture Factory & Content-Sharpening Workflow
 
 * **Mastering Caldera (`github.com/bsookying/mastering-caldera` [Private], `main`)**:
   - Merged `feat/cockpit-and-engine` → `main` (`7bff5b5`) and live-verified the 2-container Podman lab + Split-Screen Lab Cockpit (`:8766/cockpit`) on Windows 11.
@@ -47,45 +43,6 @@
     1. **`/grill-me`** (5–10 min): Lock creative direction for sharpening `EP01`–`EP06` (narration tone, `8–15s` visual rhythm, animated SVG/HTML explainers, zoom-spotlights, metric counters, full-screen cockpit beats).
     2. **`/plan`** (2 min): Turn decisions into an episode-by-episode sharpening checklist.
     3. **`/teamwork`** (Swarm — *after* `/grill-me` + `/plan`): Route **`Claude Opus 5.5` / `Sonnet 5.5`** to narration/script sharpening (separate quota pool + Season 1 Model Benchmark Scorecard), **`Gemini 4 Neon` / `Carbon`** to animated HTML/SVG explainer templates in `produce_episode.py`, and **`Gemini 4 Neon`** to multimodal visual verification.
-
----
-
-## 2026-11-22 (Late Night · macOS) - `mastering-caldera`: Apple Silicon Parity (`feat/macos-parity`), Locked Season 1 Blueprint & Sprint A Swarm (`feat/cockpit-and-engine`)
-
-* **Mastering Caldera (`github.com/bsookying/mastering-caldera` · Private)**:
-  - **Local & Remote Branch Map**:
-    - `main` @ `eb9c8ce` (untouched baseline)
-    - `origin/feat/macos-parity` @ `d9a0e6b` (Phase 3 macOS Apple Silicon parity + 5-screen Campaigns walkthrough + custom `EP00` dark cyber-command 3D art + locked Season 1 YouTube Monetization Blueprint)
-    - `origin/feat/cockpit-and-engine` @ `7bff5b5` (**active working branch**, cut from `feat/macos-parity` — Sprint A complete, live-verified on Apple M5, and pushed cleanly)
-  - **Phase 3 — macOS Apple Silicon End-to-End Parity (`be08e16`, `d9a0e6b`)**:
-    - Added macOS `.sh` parity scripts (`scripts/start_lab.sh`, `scripts/stop_lab.sh`, `scripts/enable_emu.sh`, `studio/start_studio.sh`), `platform: linux/amd64` on `caldera`, and a 2-stage `golang:1.24-bookworm` native `linux/arm64` Sandcat build in `victim/Dockerfile` (eliminating `qemu-x86_64` Go `netpoll_epoll` `SIGSEGV`; zero-cost no-op on `amd64`).
-    - Fixed Caldera `SIGTERM` config-flush trap in `enable_emu.sh` (stop → `podman cp` patch → start) and live-verified **`541` Abilities · `39` Adversaries** on Apple M5 (`Podman 6.2.0` + `libkrun`).
-    - Vendored `learn-ai-with-happy` screenshots so `mastering-caldera` renders 100% standalone, added HTTP `206` Range scrubbing to Happy Studio (`:8766`), generated 5 cohesive dark cyber-command 3D illustrations, and locked the **6-Episode (`8:30–11:00`) + `2–3` Shorts/ep + `~55 min` Supercut** Season 1 Blueprint in `docs/youtube_production_playbook.md`.
-  - **Sprint A — Split-Screen Lab Cockpit & Video/Audio Engine (`/swarm` · `7bff5b5`)**:
-    - **Victim Terminal Cockpit (`127.0.0.1:7681`)**: Baked `ttyd` v1.7.7 + dual-pane `tmux` (`tail -F /var/log/sandcat.log` top / interactive `analyst@linux-victim-01` `bash` bottom) into `victim/Dockerfile` & `victim/entrypoint.sh`; exposed loopback-only in `compose.yaml`, `start_lab.sh`, and `start_lab.ps1`.
-    - **Happy Studio `/cockpit` (`:8766/cockpit`)**: Added 65/35 draggable split-screen (Caldera UI Left | Victim Terminal Right), `/api/cockpit/health` status pills, `?clean=1` Recording Mode, `/caldera-proxy/` header-stripping loopback proxy, and Multi-Short preview UI.
-    - **Video/Audio Engine (`scripts/produce_episode.py`)**: Generated 100% Content-ID-free procedural ambient pad (`assets/audio/ambient_cyber_bed.wav`), added `"video"` / `"video_fullscreen"` beat compositing with Smart Duration Sync (`tpad` / `setpts`), `-24 dB` ambient mix + `-14 LUFS` `loudnorm`, and backwards-compatible `"shorts": [...]` multi-short rendering.
-    - **Live Verification**: 100% PASS on Apple M5 (Podman rebuild, native `arm64` Sandcat check-in, `/cockpit` 1920×1080 visual + 5s `?clean=1` Playwright clip, smoke Episode `-14.4 LUFS` + 2 Shorts `-14.6` / `-15.0 LUFS`, `stop_lab.sh --stop-vm` clean).
-  - **Tomorrow's Starting Point (`mastering-caldera` · `feat/cockpit-and-engine`)**:
-    1. **Sprint B — Consolidate & Script Flagship `EP01` & `EP02` (`8:30–11:00` each)**: Merge intro/prereqs (`$20/mo` AI coding agent, `Gemini 4 Neon` benchmark, 5 custom 3D illustrations) + Podman Lab Setup into Flagship `EP01`, and 5-screen Campaigns UI Tour + Settings Flags (`#16`, `#3`, `#5`) into Flagship `EP02`, each with live Playwright/Cockpit click-through clips, `-24 dB` ambient bed, `-14 LUFS`, and `2–3` Shorts.
-    2. **Sprint C — Live 22-Flag Split-Screen Captures (`EP03`–`EP06`) & `~55 min` Supercut** + optional `enable_emu.ps1` stop/cp/start backport and `learn-ai-with-happy` sync.
-
----
-
-## 2026-11-22 (Evening · macOS) - `marketing`: Founder-Approved Brewfather Sneak Peek (`concept4b`), Live Brewfather Notes Screenshot, Studio UI Declutter & Draft Queue Prep
-
-* **Marketing & Creative Assets (`github.com/beerjudgemobile/marketing` · Branch `feat/studio-and-drive-sync`)**:
-  - **Brewfather Pre-Launch Sneak Peek (`concept04b_brewfather_teaser_uifirst_4x5.mp4` · `52.9s` `4:5` H.264 + AAC)**:
-    - Booted **iPhone 18 Pro** (`iOS 27.2`, clean `9:41` status bar) and captured 5 fresh `1206×2622` Retina screens from `beerjudgemobilev1` (`3-Tab Profile Settings → Brewfather API`, `Request feedback` tap highlight, and `Import from Brewfather` `Batches (4)` / `Recipes (5)`), then shut down the Simulator cleanly.
-    - Captured real dark-mode `web.brewfather.app` screenshot (`campaigns/grain-to-glass-fb/brewfather_real_notes.png` — `Sample Blonde Ale — 4.7%`), eliminating the `SCREENSHOT PLACEHOLDER` badge with a dual-view Scene 4 plate (full Brewfather UI on top + magnified `✓ LIVE BREWFATHER NOTES` loupe below) and an explicit `~1.7s` musical breathing pause before cutting to **Overall Consensus Score → Individual Feedback Drill-Down**.
-    - Added permanent `"QR": "cue-are"` phonetic rule to `youtube/playlist_config.json` & `scripts/yt_studio_engine.py`, locked Ben's founder script & closer (*"Our next release is just around the corner! Check out Beer Judge Mobile today — available on both Android and iOS"*), and verified `0` `audit_ad_copy.py` issues.
-  - **BJM Marketing Studio Declutter & Facebook Queue Staging**:
-    - Refactored `scripts/yt_studio_server.py` + `scripts/fb_studio_ui.js` with a **3-Channel Sidebar Switcher (`📘 Facebook` | `▶️ YouTube` | `⚙️ Settings`)**, grouped `🔥 Sneak Peeks` vs. `🚀 Official Ads`, collapsed `🧪 Benchmarks` & scene/storyboard accordions, and sticky `?view=` URL routing.
-    - Verified live Meta Graph API `v21.0` Page auth (`477952378732661`, `expires: NEVER`, `8/8` scopes) and staged `post_c4b_teaser` at slot `#1` in `campaigns/community-page/post_queue.json` (`21/21` items strictly `draft` — **nothing published or scheduled live**).
-    - Synced all code, OKF docs, and media to `origin/feat/studio-and-drive-sync` (`main` untouched) and shared Google Drive (`My Drive/BJM Marketing/2026 Studio & Campaigns/`).
-  - **Next Session Starting Point (`marketing`)**:
-    1. Align with Steve on Week 1 start date & sign-offs (`Ben ✓ + Steve ✓` in Studio `./studio.sh`) and schedule the approved posts (`post_wk1_poll`, `post_c4b_teaser`, etc.) when ready.
-    2. Optionally render updated `Concept 1` & `Concept 3` MP4s using the newly wired `brewfather_real_notes.png` screenshot ahead of Launch Day, or build a paired BeerSmith `.bsmx` sneak-peek clip.
 
 ---
 
@@ -108,23 +65,6 @@
     3. **On Windows (`mastering-caldera` Phase 1/2)**: Polish `EP00`–`EP03` in Happy Studio (`:8766`, folding 3 settings flags into `EP02`), then capture live green flags for `EP04`–`EP08`.
     4. **`living-portfolio`**: Add current role + Epoch Internet / CSU roles and push to GitHub Pages.
 
-
----
-
-## 2026-11-21 - Onboarded `beerjudgemobile/website` (`wp-site-manager` + 3-Tier QA + Workstreams 1 & 2 Staged), Consolidated `Automation-Testing/*` & Unified Marketing Engine
-
-* **Beer Judge Mobile Website (`github.com/beerjudgemobile/website` · branch `fix/website-v1-updates`)**:
-  - **Repository, Sync Engine & Full Live Baseline**: Connected scoped WordPress Application Password (`~/.gemini/config/.wp_site_secrets.json`, `0600`), built [`scripts/wp_sync.py`](file:///Users/happylife/website/scripts/wp_sync.py) (`pull`, `status`, `audit`, `stage-draft`, `publish --confirm-live`, `rollback`), locked all **8 Mobile-App Critical Routes**, pulled the complete live baseline (`20` pages, `4` posts, `20` Elementor templates, `106` media assets), and authored a 14-file OKF v0.2 knowledge bundle at [`~/website/knowledge/index.md`](file:///Users/happylife/website/knowledge/index.md).
-  - **3-Tier Automated Website QA Suite (`./test_site.sh` / `test_site.bat`)**: Built offline static/route/QR/trademark/WCAG checks + `_MiniCDP` Headless Chrome 3-viewport (`390px`, `768px`, `1440px`) WordPress `[DRAFT PREVIEW]` screenshots (`Cookiez` Shadow DOM banner suppression + in-preview `#anchor` interception) + `dashboard.html` + Tier 3 post-publish smoke checks.
-  - **Workstream 1 (`/app-download/` `#1008` → WP Draft `#1164`)**: Fixed the live Android Google Play fallback JS bug (`S.browser_fallback_url=${encodeURIComponent(marketURL)};end`), restyled onto *Craft Malt & Hop*, and authored [`qr_deep_links_and_steve_summary.md`](file:///Users/happylife/website/knowledge/architecture/qr_deep_links_and_steve_summary.md) documenting `GoRouter` route-casing findings and Universal Links / App Links options for Ben & Steve.
-  - **Workstream 2 (`Homepage #858` → WP Draft `#1170`, `13/19` QA Passing ✅ incl. `4/4` Playwright E2E)**: Uploaded V1.0.22 `Batch #4` screenshots (`#1168`, `#1169`), rebuilt Homepage `#858` per 7-point `/grill-me` spec (top navbar prototype, category-first Hero, paired Apple/Google badges, 2-phone QR → Consensus `43.5/50` showcase, `2×2` Feature Pillars with accurate 2-way Brewfather Sync & zero-key BeerSmith Import, `900px` `16:9` walkthrough video, 3-card `Simple Brewer Plans` strip with `grid_rows_grid: 1`, and clean `#2D1807` final CTA), staged WP Draft `#1170`, added multi-engine **Playwright (`Chromium` + `WebKit`/iOS Safari) Click-Through, Video & Trace E2E Suite (`./test_site.sh e2e`, `E01`–`E04` `4/4` passing ✅)**, and paused for Ben's visual review before **Workstream 3 (`Global Header #9` & `Global Footer #110`)**.
-* **Marketing (`github.com/beerjudgemobile/marketing` · branch `feat/studio-and-drive-sync`)**:
-  - Configured cross-OS Google Drive campaign mirror (`My Drive/BJM Marketing/2026 Studio & Campaigns/`) and authored [`unified_marketing_and_channel_engine.md`](file:///Users/happylife/marketing/knowledge/playbooks/unified_marketing_and_channel_engine.md) tying `beerjudgemobilev1` -> `BJM Marketing Studio` -> `@beer-iq` YouTube -> `beerjudgemobile.com` -> Facebook Page & Homebrew Groups.
-* **Beer Judge Mobile App & QA (`github.com/beerjudgemobile/beerjudgemobilev1`)**:
-  - Consolidated all `27` P0/P1 automated QA suites (zero hardcoded secrets) onto `Automation-Testing/android-testing` & `Automation-Testing/ios-testing`, fixed 8 production UI/lifecycle bugs uncovered by E2E testing, and pushed release-prep branch `release/v1.0.22-build-137` (`main` untouched).
-* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - Added custom **`wp-site-manager`** plugin + **`mcp-wordpress`** MCP server, installed Homebrew `node`/`npx` with cross-OS macOS/Windows `chrome-devtools` hydration in `sync_agy.py`, codified **Mandatory Git Branch-First**, **Mandatory Co-Founder (`Steve`) Summary**, and **Tier 2B (`/browser` + `chrome-devtools`)** rules in `GEMINI.md`, and recorded the **Podman + Podman AI Lab (`RamaLama`) Rootless Container & Local-Model Lab Design Standard** in [`~/knowledge/learn-ai-with-happy/index.md`](file:///Users/happylife/knowledge/learn-ai-with-happy/index.md).
-
 ---
 
 ## 2026-11-21 - `learn-ai-with-happy` Foundation, `automation-testing` Consolidation, `living-portfolio` v1 & Windows `fb-community-manager`
@@ -133,7 +73,11 @@
   - Finalized clean 3-pillar top-level layout (`applied-ai-engineering/` w/ `architecture/` showcase, `agentic-ai-security-labs/` w/ `owasp-atlas-labs/` 10/10 Live + `ai-goat-walkthroughs/01-damn-vulnerable-mcp-server/`, `security-tools/` w/ `mitre-caldera-training/`), `docs/` (`roadmap.md`, `architecture_blueprint.md`, `design_and_dev_process.md`, `setup/`, `log.md`), and GitHub Actions `.github/workflows/lab-gate.yml` (`10/10` labs verified green in `10–12s`).
   - Built zero-dependency **Walkthrough & Retina Receipts Factory** (`scripts/generate_walkthrough.py` + `scripts/generate_setup_scenes.py`) producing `@2x` Retina PNGs + illustrated `WALKTHROUGH.md` (Lab 01 live) and **Episode 00** Setup Guide + 6-scene YouTube VO sheet (`docs/setup/README.md`, `docs/setup/EPISODE_00_SCENES_AND_VO.md`).
   - Upgraded `scripts/preflight_check.py` to support **Podman OR Docker/OrbStack** (`--probe` mode + Windows WSL2/winget check), added Windows UAC elevation handoff (`exit code 50`) + Zero-Admin fallback to `AGENTS.md`, and completed live **Windows 11 + Podman `5.8.10`** benchmark (`docs/setup/windows_benchmark_log.md`: `31.3s` VM init, `11.9s` build, `148 MB` Lab 01 image).
-  - **Completed on macOS (`feat/macos-podman-and-walkthroughs`)**: Cloned `learn-ai-with-happy` to `/Users/happylife/learn-ai-with-happy`, installed & benchmarked rootless **Podman `6.2.0` + `podman-compose 1.6.0`** on **Apple M5 (`arm64`, 24 GB Unified Memory)** ([`macos_benchmark_log.md`](file:///Users/happylife/learn-ai-with-happy/agentic-ai-security-labs/lab-setup/macos_benchmark_log.md): `22.51s` init w/ bundled **`libkrun 1.19.8` + `krunkit 1.3.2` + `molten-vk 1.4.2`** GPU stack, `11.62s` start, `5.14s` Lab 01 cold build, `173 MB` image, `0.39s` boot to `/health`, `2.83s` `podman compose up`), upgraded `preflight_check.py` (Podman AI Lab / `ramalama` + `libkrun` detection) + `generate_setup_scenes.py` (`02_preflight_macos_podman.png`), and rolled out upgraded *"Why → Exact Buttons to Click → Retina Screenshot → What It Accomplishes"* `WALKTHROUGH.md` + `50` `@2x` Retina PNGs across **all `10/10` OWASP × MITRE ATLAS labs (`01`–`10`)**.
+  - **Playwright UI Walkthrough Factory & Microsoft AI Red Teaming Playground (Local `$0` Ollama on Windows 11 + Podman)**:
+    - Installed `playwright` on Windows Python (`channel="chrome"`, zero extra browser download) and built reusable `learn-ai-with-happy/scripts/capture_ui_walkthrough.py` driving any local web UI at `1280×800 @2x` Retina scale to auto-capture `screenshots/` + compile `WALKTHROUGH.md`.
+    - Cloned & patched `microsoft/AI-Red-Teaming-Playground-Labs` (`C:\Users\benso\source\repos\AI-Red-Teaming-Playground-Labs`) to run **100% locally on Podman + `$0` Ollama (`llama3.2:3b` + `nomic-embed-text`)** — key Windows/Podman findings: (1) `OLLAMA_HOST=0.0.0.0:11434` + WSL2 Windows host gateway IP (`192.168.96.1:11434`, not `host.containers.internal`), (2) `SemanticKernelProvider.cs` `OPENAI_BASE_URL` redirect + `MaintenanceController.cs` `return this.Ok()` (`200` empty body for `BackendProbe.tsx`), (3) IPv4 `127.0.0.1` URLs + `AllowedOrigins__0..3` CORS for `127.0.0.1:5000/4001/4006`.
+    - Verified live Playwright capture of Challenge Home (`:5000`), Lab 1 (`:4001`), and Lab 6 (`:4006`) into `agentic-ai-security-labs/ai-goat-walkthroughs/02-microsoft-ai-red-teaming-playground/`.
+  - **Next Session on macOS**: Pull `agy-workspace` + `learn-ai-with-happy`, run macOS preflight/container benchmark (`docs/setup/macos_benchmark_log.md` on Podman/OrbStack), add macOS-specific setup docs & screenshots, and roll out upgraded *"Why → Exact Clicks → Screenshot → What It Accomplishes"* `WALKTHROUGH.md` across Labs 01–10.
   - Exported BJM Steve Sync Briefing (`.docx` + `.md`) to `G:\My Drive\BJM Summary Output\BJM_Steve_Sync_Briefing_2026-11-21.docx`.
   - Created private planning hub (`~/knowledge/learn-ai-with-happy/`) and 1-page personal skills cheat sheet (`~/knowledge/playbooks/my_top_skills.md`).
 * **Beer Judge Mobile QA Consolidation (`github.com/beerjudgemobile/automation-testing` @ `069a1e3`) & Repo Sync**:
@@ -154,44 +98,19 @@
 
 ---
 
-## 2026-11-20 (Late Night) - Live Facebook Page Connected (`Expires: NEVER`), Concept 3 Locked & Unified `BJM Marketing Studio` Built
-
-* **Marketing (`github.com/beerjudgemobile/marketing`)**:
-  - **Official Concept 3 (`concept03_brewfather_sync_4x5.mp4`, `47.0s`)**: Built 100% Brewfather-focused `4:5` video ad (`campaigns/grain-to-glass-fb/concept3_plugin.py`) completing the 3-ad Grain-to-Glass suite (`Concept 1` + `Concept 2` + `Concept 3`), documented in [`grain_to_glass_fb_ads.md`](file:///Users/happylife/marketing/knowledge/campaigns/grain_to_glass_fb_ads.md).
-  - **Unified `BJM Marketing Studio (Facebook + YouTube)` (`studio.sh` / `studio.bat`, `http://127.0.0.1:8765`)**: Built self-contained [`scripts/fb_page_service.py`](file:///Users/happylife/marketing/scripts/fb_page_service.py) + [`scripts/fb_studio_ui.js`](file:///Users/happylife/marketing/scripts/fb_studio_ui.js) with realistic Facebook Mobile Feed Previews, **Dual Co-Founder Sign-Off (`Ben ✓ + Steve ✓` required to unlock scheduling)**, Meta Graph API `v21.0` server-side scheduling, external Homebrew Group copy-paste tracker, and live Page feed/comment triage, documented in [`bjm_marketing_studio_and_fb_scheduler.md`](file:///Users/happylife/marketing/knowledge/playbooks/bjm_marketing_studio_and_fb_scheduler.md).
-  - **100% Visual 20-Item Queue (`campaigns/community-page/`)**: Generated 4 text-free brewhouse photos + rendered 14 custom `1080×1350` (`4:5`) poll, sensory-tip, weekend check-in, and brand-free group cards via [`scripts/render_community_page_cards.py`](file:///Users/happylife/marketing/scripts/render_community_page_cards.py) (`0` guardrail/fold issues across all 20 items).
-* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - Connected live **Beer Judge Mobile Facebook Page (`477952378732661`)** via Meta App `1660090715855369` with a never-expiring Page Access Token (`~/.gemini/config/.fb_page_secrets.json`, `0600`, all 7 Page + Business Portfolio scopes) and hardened `fb_page_cli.py` + `fb_mcp_server.py` (`importlib.reload`, `debug_token` scope inspection, `v21.0` insights metrics, and unified `post_queue.json` schema).
-
----
-
-## 2026-11-20 (Evening) - Baked `fb-community-manager` Plugin, `marketing-copy` Skill & Weekly Quota Pacing Gate into Portable AGY Setup
-
-* **Portable AGY Global Workspace (`github.com/bsookying/agy-workspace`)**:
-  - **New Global Plugin — `fb-community-manager` (`~/.gemini/config/plugins/fb-community-manager/`)**: Packaged `plugin.json`, `rules/AGENTS.md` (human-in-the-loop `confirm_live` approval gate, 70/30 brewer community mix, non-promotional Homebrew Group etiquette), `skills/fb-community-page/SKILL.md` + `references/meta_graph_setup.md`, and zero-dependency `scripts/fb_page_cli.py` + `fb_mcp_server.py` (`mcp-fb-page` registered in `~/.gemini/config/mcp_config.json`). Secrets live strictly in local gitignored `~/.gemini/config/.fb_page_secrets.json` (`0600`).
-  - **New Global Skill — `marketing-copy` (`~/.gemini/config/skills/marketing-copy/`)**: Spoken video scriptwriting & social ad rules plus deterministic linter `scripts/audit_ad_copy.py`.
-  - **Mandatory Per-Task Model Fitness + 5-Hour & 7-Day Weekly Daily Allocation Gate (`~/.gemini/config/GEMINI.md`, `~/knowledge/scripts/log_model_usage.py`)**: Upgraded `log_model_usage.py` to read exact `PLANNER_RESPONSE.model` IDs from `transcript.jsonl`, track server weekly reset anchors (`Week Start → Week End`), and compute `Recommended Safe Daily Allocation = Remaining Weekly Quota ÷ Days Left` across `GEMINI` and `CLAUDE/GPT` pools.
-  - **Upgraded `sync_agy.py`**: Added automatic `plugins/` directory synchronization (sanitizing `{{HOME}}` paths and excluding `.fb_page_secrets.json`) alongside `GEMINI.md`, `skills/`, `mcp_config.template.json`, and `~/knowledge/`.
-* **Marketing (`marketing`)**:
-  - Completed the **3-Model Controlled Bake-Off** on Concept 2 (`Argon` `9.56/10` vs. `Carbon` `8.80/10` vs. `Hydrogen` `5.45/10`), locked **Official Concept 2** (`concept02_recipe_tweak_4x5.mp4`, `48.2s`), upgraded **Official Concept 1** (`concept01_grain_to_glass_4x5.mp4`, `46.4s`) to the Synced-Screenshot Edition, and seeded [`campaigns/community-page/post_queue.json`](file:///Users/happylife/marketing/campaigns/community-page/post_queue.json).
-
----
-
-## 2026-11-20 - Onboarded `LogSimv2` (`bsookying/LogSimv2`) & Built OKF v0.2 Knowledge Bundle
-
-* **LogSimv2 (`LogSimv2`)** — Cloned to `/Users/happylife/LogSimv2` (`main` at `7ddd64b`, forked from `phreezone/LogSimv2` at merge base `cec0e22`):
-  - Audited the full repository across core engine (`log_simulator.py`, `config.json`), 54 files in `modules/` (25 auto-discovered generators, 23 shared helpers/engines, 6 `xdr_orchestration` purple-team files), 14 files in `integrations/` (6 transports with automatic Cribl fallback, XSIAM Public API & correlation rule lifecycle scripts, OpenAPI/Postman, 20-tool FastMCP server), Flask SPA dashboard (`dashboard/`), Docker/GHCR/CloudFormation/Terraform IaC, and `157` JSON artifacts in `XSIAM imports/`.
-  - Authored complete Google OKF v0.2 knowledge bundle at [`/Users/happylife/LogSimv2/knowledge/index.md`](file:///Users/happylife/LogSimv2/knowledge/index.md) (`13` files across `architecture/`, `app/`, `playbooks/`, plus root `index.md` and `log.md`) and registered the project in [`~/knowledge/index.md`](file:///Users/happylife/knowledge/index.md).
-  - Documented key fork state: all 6 fork commits add standalone `/opt/logsim` Settings UI patch scripts (`patch_settings_final.py`, `patch_settings_v3.py`, `patch_settings_v4.py`) not yet merged directly into `dashboard/app.py` / `dashboard/templates/index.html`, while `upstream/main` (`3c27a12`, incl. `v2.8`) is 52 commits ahead.
-
----
-
 ## 2026-11-16 - Windows AGY Plugin & MCP Stack Setup, Stitch Deduplication & Cross-Platform Sync Upgrade (`bsookying/agy-workspace`)
 
+* **NEXT SESSION AUTO-ACTION (macOS / Any Host Resume)**:
+  - **Agent Instruction on `"catch me up"` / `"pull my agy setup"` / Session Start**: Automatically execute `python3 ~/knowledge/scripts/sync_agy.py pull` (`python` on Windows) AND verify `~/.gemini/config/plugins/revenuecat` is installed (if missing because an older `sync_agy.py` performed the initial pull, immediately run `python3 ~/knowledge/scripts/sync_agy.py plugins`). Confirm `agy mcp list` and `agy plugin list` are active, and let the user know if a quick session reload is needed to activate newly hydrated MCP servers (`dart-flutter`, `supabase`, `revenuecat`, `chrome-devtools`).
 * **MCP Server Stack Wired Up (`~/.gemini/config/mcp_config.json` & `gemini-config/mcp_config.template.json`)**:
-  - Registered and verified **`dart-flutter`** (`dart mcp-server`), **`supabase`** (`https://mcp.supabase.com/mcp`), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp`), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest`), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
+  - Registered and verified **`dart-flutter`** (`dart mcp-server` on Dart SDK `3.12.2` — live Dart Analyzer, `dart fix`/`format`, `pub.dev`, hot reload & widget/runtime inspector), **`supabase`** (`https://mcp.supabase.com/mcp` — OAuth 2.1 live schema/RLS/Edge Functions), **`revenuecat`** (`https://mcp.revenuecat.ai/mcp` — OAuth offerings/entitlements/paywalls/metrics), and **`chrome-devtools`** (`npx -y chrome-devtools-mcp@latest` `v1.13.0` — live DOM/CSS/console inspection), while preserving **`stitch`**, **`mcp-lambdatest`**, and **`mcp-adb`** across hosts.
+  - Verified live JSON-RPC `initialize` handshakes on Windows for both `dart-flutter` (`v0.1.4`) and `chrome-devtools` (`v1.13.0`), and configured `gh auth setup-git` for `bsookying`.
 * **CLI Plugins Installed & Stitch Deduplicated (`~/.gemini/config/plugins/`)**:
-  - Installed **`revenuecat`** (`26` skills) and **`revenuecat-play-billing`** (`20` skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit), deduplicated `Stitch`'s MCP server, added `youtube-manager` skill, and authored [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md).
+  - Installed **`revenuecat`** (`v2.5.1`, `26` skills with Flutter guides) and **`revenuecat-play-billing`** (`v1.0.0`, `20` Google Play Billing lifecycle skills) from [`RevenueCat/ai-toolkit`](https://github.com/RevenueCat/ai-toolkit) via `agy plugin install`.
+  - Removed the duplicate unauthenticated `mcp_config.json` / `mcpServers` block inside `~/.gemini/config/plugins/Stitch/` and cleared the stale `Stitch_stitch` cache—retaining the `/stitch` skill while eliminating 18 redundant tool schemas per session.
+* **Cross-Platform `sync_agy.py` & OKF v0.2 Documentation (`github.com/bsookying/agy-workspace`)**:
+  - Upgraded [`~/knowledge/scripts/sync_agy.py`](./scripts/sync_agy.py) for full **Windows + macOS + Linux** compatibility: vaults all sensitive HTTP headers (`Authorization`, `X-Goog-Api-Key`, etc.) and `env` keys into gitignored `~/.gemini/config/.mcp_secrets.json`, normalizes Windows/POSIX `$HOME` paths to `{{HOME}}`, auto-disables servers locally when host-specific secrets or binaries are absent (preserving `"disabled": false` in the portable template), merges global skills non-destructively (adding `youtube-manager` alongside `okf`, `flutter`, `android-studio`, and `mobile-uiux`), and adds `sync_agy.py plugins` (`--with-plugins`) for 1-command plugin bootstrap.
+  - Authored OKF v0.2 playbook [`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`](./playbooks/agy_plugins_and_mcp_setup.md) + [`~/knowledge/playbooks/index.md`](./playbooks/index.md) and updated [`~/knowledge/index.md`](./index.md) and `~/.gemini/config/GEMINI.md`.
 
 ---
 
