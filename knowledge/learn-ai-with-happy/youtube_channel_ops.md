@@ -15,10 +15,12 @@ timestamp: 2026-11-27T10:26:00-08:00
 * **Channel ID:** `UC7kfCsqqwIcAUk21EXi4j1w`
 * **Studio Customization URL:** `https://studio.youtube.com/channel/UC7kfCsqqwIcAUk21EXi4j1w/editing/profile`
 * **Personal Channel (separate, unused for brand):** `Ben Sookying` (`UC_gtuQokSMEbLftTsFqXPFw`)
-* **Google Cloud OAuth Project:** `yt-manager` (Project Number `25285982070`, Desktop OAuth client, `bensookying@gmail.com` added under *Audience → Test users*)
+* **Google Cloud OAuth Project:** `yt-manager` (Project Number `25285982070`, Desktop OAuth client, `bensookying@gmail.com` added under *Audience → Test users*, `$10/mo` billing budget set)
+* **Enabled APIs on `yt-manager`:** `YouTube Data API v3` + `Cloud Text-to-Speech API` (`Chirp 3: HD` — `1M chars/mo` free tier; requires OAuth, not plain API keys)
+* **TTS CLI (`~/knowledge/scripts/tts_cli.py`):** Default voice `en-US-Chirp3-HD-Charon` (swappable via `tts_cli.py voices` / `--voice <name>` when ready to audition other voices)
 * **Local Secret Paths (NEVER commit to Git):**
-  * Windows: `C:\Users\benso\.gemini\youtube_client_secret.json` & `youtube_token.json`
-  * macOS: `~/.gemini/youtube_client_secret.json` & `~/.gemini/youtube_token.json`
+  * Windows: `C:\Users\benso\.gemini\youtube_client_secret.json`, `youtube_token.json`, `tts_token.json`, `aistudio.env`
+  * macOS: `~/.gemini/youtube_client_secret.json`, `youtube_token.json`, `tts_token.json`, `aistudio.env`
 
 ## Uploaded Videos Registry
 | Video | ID | URL | Studio Edit | Notes |

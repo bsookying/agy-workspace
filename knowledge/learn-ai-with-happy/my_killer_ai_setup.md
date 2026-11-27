@@ -64,12 +64,20 @@ flowchart TD
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | **Podman Containers** | Rootful WSL2 (Win) / Apple Silicon (Mac) | Boots isolated cyber ranges (`caldera` + `caldera-victim` on `~120 MB RAM`) straight into Happy Studio Cockpit (`:8766/cockpit`). | Free, zero-VM, reproducible red/blue-team & AI security demos on any laptop. |
 | **2** | **OBS WebSocket v5 + Playwright + FFmpeg** | `obs_capture.py` (gitignored `.env`), `capture_cockpit_walkthrough.py`, `produce_episode.py` | Captures live Podman labs & Cockpit splits → remuxes `.mkv → .mp4` → renders final episodes & Shorts. | 1-click Cockpit recording, automated storyboarded walkthrough clips, and `-14 LUFS` 16:9 + 9:16 renders. |
-| **3** | **AI Studio Multimodal Video QA** | `aistudio_cli.py chapters --file <mp4>` | Takes finished `.mp4` renders from OBS/FFmpeg and outputs structured metadata for YouTube. | Auto-generate exact YouTube Chapters, top 3 Shorts clip timestamps + hooks, and visual/audio QA notes without burning Antigravity quota. |
-| **4** | **YouTube Data API v3** | `youtube_cli.py` (`~/.gemini/youtube_client_secret.json` + `youtube_token.json`) | Connected live to **`@learnaiwithhappy`** (`UC7kfCsqqwIcAUk21EXi4j1w`). | Direct CLI video uploads, titles/descriptions/tags, `2560×1440` banner updates, SEO keywords, and channel listing. |
-| **5** | **Design & Social MCPs (`stitch`, `mcp-fb-page`)** | Configured in Antigravity MCP | Extends content creation into UI screens & community distribution. | UI/screen design generation (`stitch`) and human-in-the-loop Facebook Page staging (`mcp-fb-page`). |
+| **3** | **Google Cloud TTS (`Chirp 3: HD`) + `edge-tts`** | `tts_cli.py` (`~/.gemini/tts_token.json` via `yt-manager` OAuth; `1M chars/mo` free tier) | `edge-tts` for `$0` Pass-1 timing drafts → `Chirp 3: HD` (`en-US-Chirp3-HD-Charon`, swappable) for verbatim Pass-2 voiceovers. | Verbatim word-for-word script narration at `$0/mo` within the 1M-char free tier (`~110` 10-min episodes/mo). |
+| **4** | **AI Studio Multimodal Video QA** | `aistudio_cli.py chapters --file <mp4>` | Takes finished `.mp4` renders from OBS/FFmpeg and outputs structured metadata for YouTube. | Auto-generate exact YouTube Chapters, top 3 Shorts clip timestamps + hooks, and visual/audio QA notes without burning Antigravity quota. |
+| **5** | **YouTube Data API v3** | `youtube_cli.py` (`~/.gemini/youtube_client_secret.json` + `youtube_token.json`) | Connected live to **`@learnaiwithhappy`** (`UC7kfCsqqwIcAUk21EXi4j1w`). | Direct CLI video uploads, titles/descriptions/tags, `2560×1440` banner updates, SEO keywords, and channel listing. |
+| **6** | **Design & Social MCPs (`stitch`, `mcp-fb-page`)** | Configured in Antigravity MCP | Extends content creation into UI screens & community distribution. | UI/screen design generation (`stitch`) and human-in-the-loop Facebook Page staging (`mcp-fb-page`). |
+
+---
+
+## Core Operating Principle: "Draft Cheap, Polish High-Quality"
+Never spend premium quota, voice credits, or recording time on an unverified draft:
+1. **Pass 1 — Cheap/Fast Draft (`$0`):** Use `edge-tts` + Pillow slides + `gemini-3.8-flash` / `Hydrogen` / `Carbon` to validate script pacing, visual timing, slide layout, and structure in ~25 seconds for **$0**.
+2. **Pass 2 — Final Studio Master:** Once the script and timing are 100% locked, swap in studio-grade voiceover (**Google NotebookLM**, **your own mic**, or **ElevenLabs/Gemini TTS**) + Playwright motion graphics + `-14 LUFS` FFmpeg master + `aistudio_cli.py chapters` QA before publishing via `youtube_cli.py`.
 
 ---
 
 ## Security & Portability Rule
-* **In Git (Portable):** Code, `AGENTS.md`, `CLAUDE.md`, OKF `docs/`, `.env.example`, and secret-free CLI scripts (`youtube_cli.py`, `aistudio_cli.py`, `obs_capture.py`).
-* **Strictly Local (NEVER in Git):** `~/.gemini/youtube_client_secret.json`, `~/.gemini/youtube_token.json`, `~/.gemini/aistudio.env`, `notebooklm/data/browser_state/state.json`, and repo-local `.env` files.
+* **In Git (Portable):** Code, `AGENTS.md`, `CLAUDE.md`, OKF `docs/`, `.env.example`, and secret-free CLI scripts (`youtube_cli.py`, `aistudio_cli.py`, `tts_cli.py`, `obs_capture.py`).
+* **Strictly Local (NEVER in Git):** `~/.gemini/youtube_client_secret.json`, `~/.gemini/youtube_token.json`, `~/.gemini/tts_token.json`, `~/.gemini/aistudio.env`, `notebooklm/data/browser_state/state.json`, and repo-local `.env` files.

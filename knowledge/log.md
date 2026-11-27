@@ -11,7 +11,8 @@
   - Generated & pushed live `2560×1440` warm-amber/charcoal banner (`Easy-to-follow labs. Build real AI skills. Build your Portfolio.` | `AI Agents` · `Antigravity + Claude Code` · `Applied Learning`), updated channel description (no "free" lock-in) & SEO keywords, and created circle-safe `800×800` avatar + `150×150` watermark (`docs/brand/`, `docs/youtube_channel_setup.md`, private `~/knowledge/learn-ai-with-happy/youtube_channel_ops.md`).
   - Connected & live-verified **Google NotebookLM skill** (patched `auth_manager.py` & `ask_question.py` for Google's `notebook.google.com` domain) and registered **`Faceless YouTube Production Workflows`** (`12085d44-2529-45f9-ac48-840623b23f35`).
   - Connected & live-verified **Google AI Studio** (`~/knowledge/scripts/aistudio_cli.py`, `gemini-3.8-flash`, key stored safely in `~/.gemini/aistudio.env`, Desktop file removed) with `test`, `ask`, and `chapters` (automated YouTube Chapters + Shorts timestamps + Video QA).
-  - Authored 2-layer **"My Killer AI Setup"** Master Ecosystem Blueprint (`~/knowledge/learn-ai-with-happy/my_killer_ai_setup.md`) separating **Layer 1 (Core Daily AI & Builder Stack)** and **Layer 2 (Content Creation & Studio Tooling)**.
+  - Connected & live-verified **Google Cloud Text-to-Speech (`Chirp 3: HD`)** (`~/knowledge/scripts/tts_cli.py`, OAuth via `yt-manager` `25285982070` -> `~/.gemini/tts_token.json`, `1M chars/mo` free tier, `$10/mo` budget cap, default `en-US-Chirp3-HD-Charon`, swappable anytime).
+  - Authored 2-layer **"My Killer AI Setup"** Master Ecosystem Blueprint (`~/knowledge/learn-ai-with-happy/my_killer_ai_setup.md`), **"Draft Cheap, Polish High-Quality"** two-pass production rule, and 3 full flagship YouTube scripts + 9 Shorts (`ep01`–`ep03`, exported to `G:\My Drive\Learn AI with Happy\My_Killer_AI_Setup_Scripts_Review.docx`).
 
 ---
 
