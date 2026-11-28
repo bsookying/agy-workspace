@@ -51,7 +51,17 @@ Read live from `.obsidian/community-plugins.json`:
 
 ---
 
-## 4. Quick Verification Commands (When Obsidian Is Running)
+## 4. Using Obsidian Excalidraw for YouTube Video Graphics & Concept Illustrations
+Excalidraw doubles as a **hand-drawn visual graphics studio** for `@learnaiwithhappy` episodes (warm whiteboard/sketch feel instead of sterile slide decks):
+
+1. **Generate Draft Diagrams Programmatically**: Antigravity writes a clean `.excalidraw.md` two-sided note (visual diagram JSON on the front + episode beat/OKF notes on the back) directly into your Obsidian vault via the `obsidian` MCP server (or via `ExcalidrawAutomate` scripts).
+2. **Human Polish in 10 Seconds**: Open the diagram in Obsidian Excalidraw to nudge boxes, add hand-drawn arrows, or drop in icons/stickers from your Excalidraw library.
+3. **Export for Video Production**: Export high-res `16:9` PNG/SVG frames (transparent or dark-studio background) into `media/` for `produce_track1.py` (with our zero-shake sub-pixel Pillow `AFFINE` zoom!), OR record a live Excalidraw **frame-by-frame / zoom-to-node walkthrough** directly on the canvas.
+4. **Dual Payoff**: Every graphic you build for a YouTube episode permanently enriches your Obsidian Visual PKM vault at the exact same time.
+
+---
+
+## 5. Quick Verification Commands (When Obsidian Is Running)
 ```powershell
 # Confirm Local REST API is alive (no auth required)
 curl.exe -k https://127.0.0.1:27124/

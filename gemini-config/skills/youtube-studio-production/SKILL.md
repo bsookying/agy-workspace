@@ -22,7 +22,10 @@ description: >-
 - **Never guess `highlight: [x_norm, y_norm, w_norm, h_norm]` coordinates** before the real `1920x1080` screenshots exist on disk.
 - Capture real PNGs first, visually inspect every captured PNG via `read_file` to (a) confirm zero PII/employer/API-key leaks and (b) measure exact pixel coordinates for any spotlight highlight boxes.
 
-## 4. Resilient Playwright + Real Studio Chrome CDP Capture
+## 4. Excalidraw Visual Concept Graphics (Obsidian MCP)
+- For hand-drawn concept illustrations, architecture diagrams, and whiteboard-style storyboards, generate `.excalidraw.md` two-sided notes directly into the user's Obsidian vault via the `obsidian` MCP server (or `ExcalidrawAutomate` scripts), let the user tweak visually in Obsidian, and export crisp `16:9` PNGs into `media/` for `visual_engine.py`.
+
+## 5. Resilient Playwright + Real Studio Chrome CDP Capture
 - Launch genuine Chrome (`chrome.exe`) with `--remote-debugging-port=9222` and an isolated studio profile (`~/.gemini/chrome_studio_profile`) so Google never bot-blocks sign-in and personal tabs stay isolated.
 - **Always open a fresh foreground tab** (`page = context.new_page(); page.bring_to_front()`) instead of reusing `context.pages[0]` (which may be a background/detached tab).
 - Enforce strict timeouts (`15000ms` default, `20000ms` navigation, `3000ms` `networkidle`), pass `animations="allow"` to `page.screenshot()`, and keep an instant CDP `Page.captureScreenshot` fallback for continuously animating SPAs (Gemini, AI Studio).
