@@ -59,6 +59,98 @@ Excalidraw doubles as a **hand-drawn visual graphics studio** for `@learnaiwithh
 3. **Export for Video Production**: Export high-res `16:9` PNG/SVG frames (transparent or dark-studio background) into `media/` for `produce_track1.py` (with our zero-shake sub-pixel Pillow `AFFINE` zoom!), OR record a live Excalidraw **frame-by-frame / zoom-to-node walkthrough** directly on the canvas.
 4. **Dual Payoff**: Every graphic you build for a YouTube episode permanently enriches your Obsidian Visual PKM vault at the exact same time.
 
+### Starter `ExcalidrawAutomate` Script (Two-Sided Architecture Map + `16:9` Video Frame)
+Grounded in `ExcalidrawAutomate.d.ts` — exposed globally as `ea` (`app.plugins.plugins["obsidian-excalidraw-plugin"].ea`), runnable via Templater, QuickAdd, or triggered via Obsidian MCP. Creates a hand-drawn 3-node workflow diagram inside a `16:9` export frame and appends structured OKF notes to the back of the `.excalidraw.md` note:
+
+```javascript
+// 1. Initialize ExcalidrawAutomate
+const ea = app.plugins.plugins["obsidian-excalidraw-plugin"].ea;
+ea.reset();
+
+// 2. Set Visual Canvas Styling (Hand-drawn aesthetic)
+ea.style.strokeColor = "#1e1e1e";
+ea.style.roughness = 1;              // 0 = architect/clean, 1 = hand-drawn, 2 = sketchy
+ea.style.fontFamily = 1;             // 1 = Virgil (hand-drawn), 2 = Helvetica, 3 = Cascadia
+ea.style.strokeWidth = 2;
+ea.style.roundness = { type: 3 };    // Smooth rounded corners
+
+// 3. Define Node Dimensions & Positions
+const boxWidth = 220;
+const boxHeight = 100;
+const startX = 100;
+const startY = 200;
+const gap = 140;
+
+// Node 1: Mobile Idea
+ea.style.backgroundColor = "#ffec99";
+ea.style.fillStyle = "solid";
+const node1 = ea.addRect(startX, startY, boxWidth, boxHeight);
+ea.addText(startX + 20, startY + 30, "📱 Mobile Idea\n(remotely-save)", {
+  textAlign: "center",
+  verticalAlign: "middle",
+  box: node1
+});
+
+// Node 2: Antigravity CLI
+ea.style.backgroundColor = "#b2f2bb";
+const x2 = startX + boxWidth + gap;
+const node2 = ea.addRect(x2, startY, boxWidth, boxHeight);
+ea.addText(x2 + 20, startY + 30, "⚡ Antigravity CLI\n(Build Engine)", {
+  textAlign: "center",
+  verticalAlign: "middle",
+  box: node2
+});
+
+// Node 3: Obsidian Vault (MCP)
+ea.style.backgroundColor = "#d0bfff";
+const x3 = x2 + boxWidth + gap;
+const node3 = ea.addRect(x3, startY, boxWidth, boxHeight);
+ea.addText(x3 + 20, startY + 30, "🧠 Obsidian MCP\n(:27124/mcp/)", {
+  textAlign: "center",
+  verticalAlign: "middle",
+  box: node3
+});
+
+// 4. Connect Nodes with Hand-Drawn Arrows
+ea.style.strokeColor = "#495057";
+ea.style.strokeWidth = 2;
+ea.style.roundness = { type: 2 };
+ea.connectObjects(node1, "right", node2, "left", { startArrowHead: null, endArrowHead: "arrow" });
+ea.connectObjects(node2, "right", node3, "left", { startArrowHead: null, endArrowHead: "arrow" });
+
+// 5. Create a 16:9 Frame for Video Export (produce_track1.py)
+ea.style.strokeColor = "#868e96";
+ea.style.strokeWidth = 1;
+ea.style.strokeStyle = "dashed";
+ea.style.fillStyle = "transparent";
+ea.addRect(startX - 60, startY - 80, 1100, 420);
+ea.addText(startX - 50, startY - 60, "Frame 1: Ecosystem Flow (16:9)", { fontSize: 16 });
+
+// 6. Define Structured Markdown for the "Back" of the Note (OKF docs)
+const backOfNoteMarkdown = `
+# Back: Structured Documentation
+
+## 📌 Architecture Reference
+- **Frontend / Capture**: Obsidian Mobile synced via \`remotely-save\`.
+- **Orchestration**: Antigravity CLI interacting via live native HTTP MCP.
+- **Backend / Store**: Obsidian Local REST API on \`https://127.0.0.1:27124/mcp/\`.
+
+## 🎬 Video Export Plan (\`produce_track1.py\`)
+- **Target Frame**: 16:9 PNG exported to \`media/frame_01.png\`.
+- **Motion**: Sub-pixel smooth pan across nodes.
+`;
+
+// 7. Generate the Two-Sided File in Obsidian
+const filename = "Visuals/Automated-Architecture-Map.excalidraw.md";
+await ea.create({ filename: filename, foldername: "/", onNewPaneType: "active-pane" });
+
+const file = app.vault.getAbstractFileByPath(filename);
+if (file) {
+  const currentContent = await app.vault.read(file);
+  await app.vault.modify(file, currentContent + "\n\n" + backOfNoteMarkdown);
+}
+```
+
 ---
 
 ## 5. Quick Verification Commands (When Obsidian Is Running)
