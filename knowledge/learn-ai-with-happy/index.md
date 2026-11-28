@@ -10,7 +10,7 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 
 * [1-Page Applied Lab Card Template](./lab_template.md) - Reusable 6-block OKF template (Problem, AGY Superpower, Exact Prompt & Mechanics, Verification Gate, 1-Line Sanitized Resume Bullet, YouTube Script Seed).
 * [YouTube Channel Private Ops (`@learnaiwithhappy`)](./youtube_channel_ops.md) - Private Channel ID (`UC7kfCsqqwIcAUk21EXi4j1w`), Google Cloud `yt-manager` OAuth setup, uploaded video registry, and macOS replication steps.
-* [My Killer AI Setup — Master Ecosystem Map](./my_killer_ai_setup.md) - Complete 9-tool inventory, Mermaid connection map, and capabilities of the portable Windows ↔ Mac AI operating system.
+* [My Killer AI Setup — Master Ecosystem Map](./my_killer_ai_setup.md) - Complete 11-tool, 2-layer inventory, Mermaid connection map, and capabilities of the portable Windows ↔ Mac AI operating system.
 
 ---
 
@@ -29,15 +29,15 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 ## Future Series Backlog (After Mastering Caldera Season 1)
 
 ### My Killer AI Setup — The Connected Portable Ecosystem (Mini-Series)
-* **Status**: Planned Flagship Mini-Series
-* **Core Concept**: Show how **GitHub + OKF (`docs/`) + Antigravity + Claude Code + Google NotebookLM + OBS + YouTube Data API v3** tie together into one portable Windows ↔ Mac personal AI operating system.
-* **NotebookLM Ecosystem Methodology**:
-  - **Phase A (Live Today — Read-Only Grounded Brain):** Curate heavy PDFs, research reports, and official docs inside NotebookLM notebooks (`Faceless YouTube Production Workflows` already live & registered). Antigravity queries NotebookLM via `notebooklm` skill (`ask_question.py`) to pull concise, source-grounded answers without burning context-window tokens.
-  - **Phase B (Future Upgrade — Studio Automation):** Extend the authenticated `patchright` Chromium profile with a helper script to auto-upload OKF `docs/` and trigger NotebookLM Studio actions (Mind Map, Audio Overview, Study Guide).
-* **Episode Seeds**:
-  1. *"My Killer AI Setup: Connecting Antigravity, Claude Code, NotebookLM & YouTube Into One Portable System"*
-  2. *"Stop Burning AI Tokens: Use Google NotebookLM as a Free Grounded Brain for Your Coding Agent"*
-  3. *"Switch From Windows to Mac in 3 Commands: Portable AI Rules & Open Knowledge Format (OKF)"*
+* **Status**: Active (2-Part Google AI Pro Mini-Series Drafted + `ep01`–`ep03`)
+* **Core Concept**: Show how **GitHub + OKF (`docs/`) + Dual-Pool Gemini + Claude 5.5 inside Antigravity + Gemini Notebook (formerly NotebookLM) + `nlm` MCP bridge + AI Studio CLI + Two-Pass Studio (`produce_track1.py` / `studio_viewer.py` `:8767`)** tie together into one portable Windows ↔ Mac personal AI operating system.
+* **Gemini Notebook & `nlm` MCP Methodology**:
+  - **Shipped Bridge (`notebooklm-mcp-cli` `v0.16.9`):** `nlm` CLI + `gemini-notebook-mcp` exposing `55` MCP tools across `16` groups (expanded from `37`), paired with `~/.gemini/antigravity-cli/skills/nlm-cli/SKILL.md` (distilled from the `1,068`-line `nlm --ai` manual) and one-time human `nlm login` auth.
+  - **Token-Saving Workflow:** Antigravity queries the `"AI Pro Ecosystem Reference"` notebook headlessly via `notebook_query` / `cross_notebook_query`, pushes sources with `nlm source add`, and generates Mind Maps & Audio Overviews without bloating context windows.
+* **Shipped Scripts & Specs (`applied-ai-engineering/my-killer-ai-setup/`):**
+  1. **Part 1 (Zero-Code):** `track1_up_your_ai_game_google_ecosystem.md` · `episode_track1.json` · `part1_master_checklist.md` (*"You're Only Using 10% of Google AI"*, `9:20` Pass 1 draft + 3 Shorts)
+  2. **Part 2 (Terminal & MCP):** `track1_part2_terminal_mcp_bridge.md` · `episode_part2.json` · `part2_master_checklist.md` (*"Wire Google AI Pro Into Your Terminal!"*, `10:07` Pass 1 draft + 3 Shorts)
+  3. **Original Blueprint Episodes:** `ep01`–`ep03` (`ep01_script_full.md`, `ep02_script_full.md`, `ep03_immersed_in_google_gemini_ecosystem.md`) + `scripts/export_scripts_docx.py` (`Google_AI_Pro_2Part_Scripts.docx`)
 
 ### GoCortex Broken Bank — Full Attack-to-Defense Series
 * **Status**: Backlog *(Deferred until Mastering Caldera Season 1 is complete)*

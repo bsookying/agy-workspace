@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
 
-⚠️ **QUOTA NOTICE (>=70%)**: Rolling usage is above 70%. Prefer **`flash` (`Carbon`)** and **`flash_lite` (`Hydrogen`)** for file searches, test runs, and UI edits.
+🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`15.45 cr`** (`229` turns · `154,479` tok) | `22 cr` | `6.58 cr` | `[████████░░░░] 70.1%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`22.29 cr`** (`277` turns · `222,899` tok) | `88 cr` | `65.83 cr` | `[███░░░░░░░░░] 25.3%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`251.53 cr`** (`2052` turns · `2,515,282` tok) | `634 cr` | `382.87 cr` | `[█████░░░░░░░] 39.6%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`56.47 cr`** (`400` turns · `564,686` tok) | `22 cr` | `0.00 cr` | `[████████████] 256.3%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`314.47 cr`** (`1731` turns · `3,144,673` tok) | `88 cr` | `0.00 cr` | `[████████████] 356.9%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`543.71 cr`** (`3506` turns · `5,437,056` tok) | `634 cr` | `90.69 cr` | `[██████████░░] 85.7%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
 
 ---
 
@@ -52,3 +52,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-24 23:26` | Mastering Caldera Content-Sharpening Sprint (EP01/EP02) + OBS WebSocket + Google Docs Export | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1118` | `1291` | `1,100,064` | **`110.01 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) |
 | `2026-11-27 11:27` | AI Bootcamp + YouTube API + NotebookLM + AI Studio Ecosystem | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1321` | `1524` | `1,258,696` | **`125.87 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) |
 | `2026-11-27 13:21` | Bootcamp Interactive Loop + Ep 01-03 Scripts + Chirp 3 HD TTS | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1401` | `1597` | `1,325,497` | **`132.55 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) |
+| `2026-11-27 23:49` | Builder Setup Episode Overhaul, Visual Engine & ADK Starter | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1693` | `1869` | `1,619,832` | **`161.98 cr`** | Content-Sharpening Swarm Team (teamwork:inherit), 2-Part Google AI Pro Production Swarm (teamwork:inherit), Hook Iceberg Illustrator (image-generator:inherit), Gemini Live Interview Illustrator (image-generator:inherit), Gemini Live Camera Illustrator (image-generator:inherit) |

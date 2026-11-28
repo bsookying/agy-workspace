@@ -7,7 +7,7 @@ tags: [master-catalog, okf, portfolio, workspace]
 status: stable
 generated:
   by: antigravity-cli
-  at: 2026-11-16T22:30:00-08:00
+  at: 2026-11-27T16:54:00-08:00
 ---
 
 # Master Workspace Portfolio Catalog
@@ -113,6 +113,7 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Repository**: [`github.com/bsookying/learn-ai-with-happy`](https://github.com/bsookying/learn-ai-with-happy) *(Public)*
 * **Active Branch**: [`main`](https://github.com/bsookying/learn-ai-with-happy/tree/main)
 * **Domain**: Public hands-on Applied AI Engineering & Agentic AI Security Labs companion repo for the **`@learnAIwithHappy`** YouTube channel — viewers clone or point Antigravity CLI / Cursor / Claude Code at `AGENTS.md` + labs to follow along live.
+* **Current Status**: Shipped Pass 1 drafts, `aistudio_cli.py chapters` QA, and Master Render & Upload Checklists (`part1_master_checklist.md`, `part2_master_checklist.md`) for the 2-Part Google AI Pro Mini-Series (`episode_track1.json` `9:20` + `episode_part2.json` `10:07`), parameterized `scripts/produce_track1.py`, dual-episode `scripts/studio_viewer.py` (`:8767`), reusable `scripts/export_scripts_docx.py`, and external `nlm-cli` Antigravity skill (`~/.gemini/antigravity-cli/skills/nlm-cli/SKILL.md`, `v0.16.9` `55` MCP tools).
 * **Private Planning Hub**: [~/knowledge/learn-ai-with-happy/index.md](file:///C:/Users/benso/knowledge/learn-ai-with-happy/index.md)
 
 ### 8. [Mastering Caldera](file:///C:/Users/benso/source/repos/mastering-caldera/docs/index.md)

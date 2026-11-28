@@ -81,29 +81,39 @@ def cmd_voices(_args):
         print(f"  - {v['name']} ({v.get('ssmlGender', '')})")
 
 
-def cmd_speak(args):
-    text = Path(args.file).read_text(encoding="utf-8") if args.file else args.text
-    if not text:
-        raise SystemExit("Provide --text or --file.")
-
+def synthesize_to_mp3(
+    text: str,
+    out_path: str | Path,
+    voice: str = DEFAULT_VOICE,
+    rate: float = 1.02,
+) -> Path:
+    """Synthesize speech to an MP3 file using Google Cloud TTS (Chirp 3: HD)."""
     url = "https://texttospeech.googleapis.com/v1/text:synthesize"
     payload = {
         "input": {"text": text},
         "voice": {
             "languageCode": "en-US",
-            "name": args.voice,
+            "name": voice,
         },
         "audioConfig": {
             "audioEncoding": "MP3",
-            "speakingRate": args.rate,
+            "speakingRate": rate,
         },
     }
     res = api_request(url, payload)
     audio_bytes = base64.b64decode(res["audioContent"])
-    out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_bytes(audio_bytes)
-    print(f"SUCCESS: {out_path} ({len(audio_bytes) / 1024:.1f} KB, voice={args.voice})")
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(audio_bytes)
+    return out
+
+
+def cmd_speak(args):
+    text = Path(args.file).read_text(encoding="utf-8") if args.file else args.text
+    if not text:
+        raise SystemExit("Provide --text or --file.")
+    out_path = synthesize_to_mp3(text, args.out, voice=args.voice, rate=args.rate)
+    print(f"SUCCESS: {out_path} ({out_path.stat().st_size / 1024:.1f} KB, voice={args.voice})")
 
 
 def main():
