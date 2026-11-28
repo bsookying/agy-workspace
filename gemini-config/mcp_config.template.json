@@ -52,6 +52,13 @@
         "{{HOME}}/.gemini\\config\\plugins\\fb-community-manager\\skills\\fb-community-page\\scripts\\fb_mcp_server.py"
       ],
       "disabled": false
+    },
+    "obsidian": {
+      "disabled": false,
+      "serverUrl": "https://127.0.0.1:27124/mcp/",
+      "headers": {
+        "Authorization": "{{MCP_AUTH_OBSIDIAN}}"
+      }
     }
   }
 }
