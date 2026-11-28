@@ -40,6 +40,10 @@ Read live from `.obsidian/community-plugins.json`:
 
 ## 3. Sketch Your Mind — Visual PKM & Obsidian Excalidraw Reference
 * **Canonical Community Wiki**: **[Sketch Your Mind Wiki](https://community.sketch-your-mind.com/Wiki)** *(by Zsolt Viczián, creator of Obsidian-Excalidraw & ExcaliBrain)*
+* **Official Excalidraw Plugin Developer Docs & Automation API**:
+  * **Plugin Docs**: `https://github.com/zsviczian/obsidian-excalidraw-plugin/tree/master/docs`
+  * **API Docs**: `https://github.com/zsviczian/obsidian-excalidraw-plugin/tree/master/docs/API`
+  * **`ExcalidrawAutomate` TypeScript API**: `https://github.com/zsviczian/obsidian-excalidraw-plugin/blob/master/docs/API/ExcalidrawAutomate.d.ts` *(programmatic diagram creation, custom scripts & element automation)*
 * **Core Visual PKM Concepts to Apply With Antigravity**:
   1. **Hybrid / Two-Sided Notes**: Combine a visual Excalidraw diagram on the front with structured OKF/Markdown notes on the back — ideal for agent architectures, YouTube episode storyboards, and cyber lab topologies.
   2. **Modular Visual Thinking ("LEGO-izing" Notes)**: Reuse visual components and link drawing elements directly to Markdown concept notes via `[[wikilinks]]`.
@@ -58,3 +62,6 @@ curl.exe -k https://127.0.0.1:27124/
 
 # Citations
 [1] [Sketch Your Mind Community Wiki](https://community.sketch-your-mind.com/Wiki)
+[2] [Obsidian Excalidraw Plugin Docs](https://github.com/zsviczian/obsidian-excalidraw-plugin/tree/master/docs)
+[3] [Obsidian Excalidraw API Docs](https://github.com/zsviczian/obsidian-excalidraw-plugin/tree/master/docs/API)
+[4] [ExcalidrawAutomate.d.ts TypeScript Definitions](https://github.com/zsviczian/obsidian-excalidraw-plugin/blob/master/docs/API/ExcalidrawAutomate.d.ts)
