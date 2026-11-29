@@ -1,11 +1,10 @@
 ---
-okf_version: "0.2"
 type: Playbook
 title: "Obsidian MCP Integration, Active Plugins & Sketch Your Mind Visual PKM Reference"
-description: "Canonical setup and workflow reference for connecting Antigravity (agy) to Obsidian via native Local REST API HTTP MCP, active community plugins, and Zsolt Viczián's Sketch Your Mind / Excalidraw Visual PKM Wiki."
+description: "Canonical setup and workflow reference for C:\\Users\\benso\\Obsidian\\Main, Official Obsidian Sync, live native Local REST API HTTP MCP, Templater OKF workflows, and Excalidraw 16:9 presentations."
 tags: [obsidian, mcp, local-rest-api, excalidraw, visual-pkm, sketch-your-mind, kanban, tasks, okf]
-status: active
-timestamp: 2026-11-28T00:21:00-08:00
+status: stable
+timestamp: 2026-11-28T22:10:00-08:00
 ---
 
 # Obsidian MCP Integration & Visual PKM Playbook
@@ -14,11 +13,25 @@ timestamp: 2026-11-28T00:21:00-08:00
 Antigravity connects directly to Obsidian over **native HTTP MCP** provided by the **Local REST API** plugin (no external Python/Node wrapper required):
 
 * **Config File**: `~/.gemini/config/mcp_config.json` (synced via `sync_agy.py push`; `Authorization` header vaulted locally in `.mcp_secrets.json` — never committed to GitHub).
+* **Local Vault Path (Windows)**: `C:\Users\benso\Obsidian\Main` *(migrated `2026-11-28` out of `G:\My Drive\Obsidian\Plaud Notes` so Official Obsidian Sync runs locally with zero Google Drive conflict duplicates; `remotely-save` disabled)*.
+* **Sync Engine**: **Official Obsidian Sync** (Windows PCs, Mac, Android — never double-sync with Google Drive).
 * **MCP Server Name**: `obsidian`
-* **Endpoint**: `https://127.0.0.1:27124/mcp/` *(requires Obsidian desktop running locally)*
+* **Endpoint**: `https://127.0.0.1:27124/mcp/` *(requires Obsidian desktop running locally with `Main` open)*
 * **Auth Header**: `Authorization: Bearer <local-rest-api-key>` *(key generated in Obsidian → Settings → Community plugins → Local REST API)*
 * **Fallback Note**: If any client rejects Obsidian's self-signed HTTPS cert on `27124`, enable Local REST API's non-encrypted localhost HTTP port (`27123`) and point `serverUrl` to `http://127.0.0.1:27123/mcp/` (or fall back to the installed `mcp-obsidian` Python wrapper).
-* **Verified Live**: `200 OK` on `https://127.0.0.1:27124/vault/` (`21` root vault items verified `2026-11-28`).
+
+---
+
+## 1.5 Canonical Vault Architecture & Workflows (`C:\Users\benso\Obsidian\Main`)
+* **Max 2–3 Levels Deep + Lightweight OKF Overlay** (YAML frontmatter renders natively as Obsidian Properties; `index.md` hubs act as both human MOCs and Antigravity progressive disclosure maps):
+  * `00 Inbox/Plaud/` — Zero-friction landing zone for all incoming Plaud recordings (Work, Business, or Personal) until weekly triage.
+  * `10 Work/` — `_General Meetings/` + project-root folders (`<Project>/{Meetings, Documentation, Presentations}`, e.g. `TS Labs/`).
+  * `20 Business/SS Solutions/` — `Beer Judge Mobile/{Business, Technology, Finance, Legal}` and `Learn AI with Happy/{Business, Technology, Finance, Legal, Presentations}`.
+  * `30 Personal/` — `Reviews/` (Weekly Notes Review with live `Tasks` rollups), `Learning/{Antigravity, AI Engineering, Excalidraw, Terraform}`, `Professional Portfolio/`, `Drawings/`.
+  * `90 System/` — `Templates/` (Templater auto-triggered OKF templates), `Attachments/` (`Reference PDFs/`), `Excalidraw Scripts/`.
+* **Excalidraw Presentations (`16:9` HD)**:
+  * Template: `90 System/Templates/Excalidraw Presentation Template.excalidraw.md` (3 pre-sized `960×540` frames that export at crisp `1920×1080` with `pngExportScale: 2`).
+  * Helper Script: `90 System/Excalidraw Scripts/Create 16x9 Slide Frame.md` + Excalidraw Script Store **`Slideshow`** runner.
 
 ---
 

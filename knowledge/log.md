@@ -1,5 +1,17 @@
 # Master Workspace Portfolio Log
 
+## 2026-11-28 - Obsidian Local Vault Migration (`C:\Users\benso\Obsidian\Main`), Official Sync, OKF Templates & Excalidraw Presentations
+
+* **Obsidian Vault Migration & Sync Architecture (`C:\Users\benso\Obsidian\Main`)**:
+  - Audited and safely copied Ben's Obsidian vault out of Google Drive (`G:\My Drive\Obsidian\Plaud Notes`, kept untouched as backup) into local SSD `C:\Users\benso\Obsidian\Main` (`105` real files migrated, `80` junk/`.gdoc`/`desktop.ini`/`Antigravity-x64.exe` excluded, `6` exact Drive duplicates skipped, `2` non-identical conflict copies safely preserved in `00 Inbox/` with `[REVIEW-DUP]` prefix).
+  - Disabled `remotely-save` to prevent double-sync conflicts with **Official Obsidian Sync** (Windows PCs, Mac, Android) and flattened the nested `Terraform Study` vault.
+  - Organized vault into a strict 2–3 level, OPSEC-separated OKF structure: `00 Inbox/Plaud/`, `10 Work/{_General Meetings, TS Labs/{Meetings, Documentation, Presentations}}`, `20 Business/SS Solutions/{Beer Judge Mobile/{Business, Technology, Finance, Legal}, Learn AI with Happy/{Business, Technology, Finance, Legal, Presentations}}`, `30 Personal/{Reviews, Learning/{Antigravity, AI Engineering, Excalidraw, Terraform}, Professional Portfolio, Drawings}`, and `90 System/{Templates, Attachments, Excalidraw Scripts}`.
+  - Fixed broken YAML frontmatter and table-trapped checkboxes in `Meeting Template.md`, `Plaud Meeting Notes.md`, and `Working Session Template.md`; added `Weekly Notes Review.md` with live `obsidian-tasks-plugin` rollups; wired `templater-obsidian` to `90 System/Templates` with 4 folder auto-triggers.
+  - Configured Excalidraw (`pngExportScale: 2`, `90 System/Excalidraw Scripts`) with a two-sided 3-slide `16:9` `Excalidraw Presentation Template.excalidraw.md` (`960×540` → `1920×1080` HD) and 1-click `Create 16x9 Slide Frame.md` automation script.
+  - Live-verified native Obsidian HTTP MCP (`https://127.0.0.1:27124/vault/` → `200 OK` serving `00 Inbox/`, `10 Work/`, `20 Business/`, `30 Personal/`, `90 System/`, `index.md`) and updated `~/knowledge/playbooks/obsidian_mcp_and_visual_pkm.md`.
+
+---
+
 ## 2026-11-27 - `ai-bootcamp` Template Repo, `@learnaiwithhappy` YouTube API & Branding, Live NotebookLM Skill, Google AI Studio CLI & "My Killer AI Setup" Blueprint
 
 * **5-Step Google AI Pro Builder Setup Episode, Silky Sub-Pixel Visual Engine, Reusable Skills & Runnable `google-adk` Starter (`learn-ai-with-happy`)**:
