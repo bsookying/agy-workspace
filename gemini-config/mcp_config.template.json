@@ -38,13 +38,14 @@
       "serverUrl": "https://mcp.lambdatest.com/mcp"
     },
     "mcp-adb": {
-      "disabled": false,
-      "command": "{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server",
+      "command": "{{HOME}}/.gemini\\mcp-venvs\\adb\\Scripts\\r-adb-mcp-server.exe",
       "args": [],
       "env": {
-        "ANDROID_HOME": "{{HOME}}/Library/Android/sdk",
-        "PATH": "{{HOME}}/Library/Android/sdk/platform-tools:{{HOME}}/Library/Android/sdk/emulator:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin"
-      }
+        "ANDROID_HOME": "{{HOME}}/AppData\\Local\\Android\\Sdk",
+        "ANDROID_SDK_ROOT": "{{HOME}}/AppData\\Local\\Android\\Sdk",
+        "PATH": "{{HOME}}/AppData\\Local\\Android\\Sdk\\platform-tools;{{HOME}}/AppData\\Local\\Android\\Sdk\\emulator;C:\\Windows\\System32"
+      },
+      "disabled": false
     },
     "mcp-fb-page": {
       "command": "{{HOME}}/AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",

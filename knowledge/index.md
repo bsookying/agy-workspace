@@ -7,7 +7,7 @@ tags: [master-catalog, okf, portfolio, workspace]
 status: stable
 generated:
   by: antigravity-cli
-  at: 2026-11-27T16:54:00-08:00
+  at: 2026-11-29T21:38:00-08:00
 ---
 
 # Master Workspace Portfolio Catalog
@@ -21,14 +21,14 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 ### 1. [Beer Judge Mobile v1](file:///Users/happylife/beerjudgemobilev1/knowledge/index.md)
 * **Path**: `/Users/happylife/beerjudgemobilev1`
 * **Repository**: [`github.com/beerjudgemobile/beerjudgemobilev1`](https://github.com/beerjudgemobile/beerjudgemobilev1)
-* **Active Branch**: [`main`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/main) (App Code + Supabase) & [`Automation-Testing/android-testing`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/Automation-Testing/android-testing) / [`Automation-Testing/ios-testing`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/Automation-Testing/ios-testing) (QA Automation Suites)
+* **Active Branch**: [`main`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/main) & [`release/v1.0.22-build-137`](https://github.com/beerjudgemobile/beerjudgemobilev1/tree/release/v1.0.22-build-137) (synced at `1.0.22+137`); QA suites live in [`beerjudgemobile/automation-testing`](https://github.com/beerjudgemobile/automation-testing)
 * **Domain**: Cross-platform mobile sensory evaluation app for BJCP homebrew and commercial beer judging.
 * **Tech Stack**: Flutter 3.47, Dart, Riverpod, Supabase (Auth, PostgreSQL, RLS/RPC, Realtime, Edge Functions), RevenueCat (Monthly/Annual Subscriptions & Consumable Credits), Google Mobile Ads (AdMob), Brewfather REST API, BeerSmith / BeerXML.
-* **Current Status**: Clean App Code + Supabase handover (`supabase/STEVE_SUPABASE_HANDOVER.md`) pushed to `origin/main` (`b30e120`); full QA automation suites pushed to `origin/Automation-Testing/android-testing` and `origin/Automation-Testing/ios-testing` (`159d8d1`). Completed visible `Batch #` capture + post-insert `batch_number` trigger preservation, `StyleSelectorCopyWidget` Classic/Free Style confirmation for imported recipes, context-aware History & Scoresheet navigation (`Back to Feedback` + `Back to History` + `Home`), BeerSmith sample fixtures + E2E suite (`beersmith_e2e_test.dart`, `history_navigation_e2e_test.dart`), batch-anchored 2-way Brewfather feedback sync (`for **Batch #1**`), 3-judge EZ bottle label E2E scenario (`brewfather_pro_e2e_test.dart`), `BeerSmith` button rename on `RequestEvaluationWidget`, 3-Tab Profile Settings (`Profile | Brewfather API | BeerSmith`), and 100% Unlocked History & Batch Reviews.
+* **Current Status**: Completed full 4-track pre-release code review, merged `release/v1.0.22-build-137` (`1.0.22+137`, `enable-swift-package-manager: false`, hardened `InlineBannerAdWidget`), shipped all app-side P0/P1 fixes (RevenueCat cold-start/Apple `appUserID` sync, cold-launch `purchasePackage()` & package alignment, fail-closed `credit_gate.dart`, Apple 3.1.2 `_AnnualUpsellSheet` disclosures, cross-account unlock isolation, `evalAnonymous!` & QR UUID crash fixes, Brewfather `try/catch` + 12s timeouts, iOS `PrivacyInfo.xcprivacy` & `NSUserTrackingUsageDescription`, strict zero-ad BJCP safe-zone compliance, reactive `isProNotifier`, and BJCP 2021 attribution card in Profile Settings). Verified `flutter analyze` (`0` errors), `83/83` offline unit/widget tests, `4/4` live API master scenarios, and confirmed Steve deployed `20261120_secure_credit_ledger.sql`, `user_unlocks`, and all 4 Edge Functions on live Supabase.
 * **Next Roadmap**:
-  1. Have Steve run `supabase/STEVE_SUPABASE_HANDOVER.md` in Cursor to apply the SQL migrations and deploy `sync-brewfather-feedback`, `consume-beer-credit`, and `admob-ssv-webhook`.
-  2. Add Anonymous Request (`Switch` ON) and Anonymous Judge Feedback (`Provide Anonymous Feedback: Yes`) test cases to `brewfather_pro_e2e_test.dart`.
-  3. Configure RevenueCat `monthly` (`$4.99/mo`) + `annual` (`$39.99/yr`) packages in App Store Connect & Google Play Console for TestFlight / Internal Track builds.
+  1. Have Steve apply the 2 remaining live Supabase SQL items (`batches.brewfather_batch_id` + `20261107_security_rls_and_judge_lookup.sql`) and verify server-side OTP on `/functions/v1/reset_password`, then re-run `live_rls_and_edge_security_test.dart`.
+  2. On macOS before TestFlight / Play Internal release: sync `ios/Podfile.lock` (`pod update PurchasesHybridCommon PurchasesHybridCommonUI RevenueCat`), build with `--dart-define-from-file=admob.release.json`, and run 1 sandbox IAP + 1 live rewarded-ad SSV check.
+  3. Email BJCP Communications Director with screenshots for formal permission; ship Universal Links / App Links & native Supabase Auth password recovery in `v1.0.23`.
 * **Project Knowledge Bundle**:
   * [Project Root Manifest](file:///Users/happylife/beerjudgemobilev1/knowledge/index.md)
   * [Mobile App Domain Index](file:///Users/happylife/beerjudgemobilev1/knowledge/app/index.md)

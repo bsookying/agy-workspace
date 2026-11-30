@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
 
-✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
+🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`1.63 cr`** (`14` turns · `16,316` tok) | `22 cr` | `20.40 cr` | `[█░░░░░░░░░░░] 7.4%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`30.76 cr`** (`241` turns · `307,603` tok) | `88 cr` | `57.36 cr` | `[████░░░░░░░░] 34.9%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`464.75 cr`** (`2900` turns · `4,647,523` tok) | `634 cr` | `169.65 cr` | `[█████████░░░] 73.3%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`67.95 cr`** (`272` turns · `679,516` tok) | `22 cr` | `0.00 cr` | `[████████████] 308.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`69.68 cr`** (`289` turns · `696,817` tok) | `88 cr` | `18.44 cr` | `[█████████░░░] 79.1%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`498.79 cr`** (`2826` turns · `4,987,886` tok) | `634 cr` | `135.61 cr` | `[█████████░░░] 78.6%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
 
 ---
 
@@ -54,3 +54,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-27 13:21` | Bootcamp Interactive Loop + Ep 01-03 Scripts + Chirp 3 HD TTS | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1401` | `1597` | `1,325,497` | **`132.55 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) |
 | `2026-11-27 23:49` | Builder Setup Episode Overhaul, Visual Engine & ADK Starter | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1693` | `1869` | `1,619,832` | **`161.98 cr`** | Content-Sharpening Swarm Team (teamwork:inherit), 2-Part Google AI Pro Production Swarm (teamwork:inherit), Hook Iceberg Illustrator (image-generator:inherit), Gemini Live Interview Illustrator (image-generator:inherit), Gemini Live Camera Illustrator (image-generator:inherit) |
 | `2026-11-28 22:12` | Obsidian Local Vault Migration, Sync, OKF Templates & Excalidraw Setup | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1784` | `1949` | `1,693,526` | **`169.35 cr`** | Content-Sharpening Swarm Team (teamwork:inherit), 2-Part Google AI Pro Production Swarm (teamwork:inherit), Hook Iceberg Illustrator (image-generator:inherit), Gemini Live Interview Illustrator (image-generator:inherit), Gemini Live Camera Illustrator (image-generator:inherit) |
+| `2026-11-29 21:42` | Beer Judge Mobile v1 Pre-Release Review, P0/P1 Fixes, Release Merge & BJCP Compliance | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `186` | `295` | `228,892` | **`22.89 cr`** | Monetization & Release Config Reviewer (research:flash), Security & Supabase Backend Reviewer (research:flash), Core Flows & Integrations Reviewer (research:flash) |
