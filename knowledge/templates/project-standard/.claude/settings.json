@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PY=\"\"; for c in python3 python \"$LOCALAPPDATA/Python/bin/python3.exe\" \"$LOCALAPPDATA/Python/bin/python.exe\" \"$HOME/AppData/Local/Python/bin/python3.exe\" \"$HOME/AppData/Local/Python/bin/python.exe\" /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do [ -n \"$c\" ] || continue; r=$(command -v \"$c\" 2>/dev/null || printf '%s' \"$c\"); case \"$r\" in *WindowsApps*) continue ;; esac; \"$r\" -c \"import sys; raise SystemExit(0 if sys.version_info[0]>=3 else 1)\" >/dev/null 2>&1 && PY=\"$r\" && break; done; if [ -z \"$PY\" ] && command -v py >/dev/null 2>&1 && py -3 -c \"import sys; raise SystemExit(0 if sys.version_info[0]>=3 else 1)\" >/dev/null 2>&1; then PY=$(py -3 -c \"import sys; print(sys.executable)\" 2>/dev/null | tr -d '\\r'); fi; [ -z \"$PY\" ] && exit 0; exec \"$PY\" -c 'import json,sys\ntry:\n d=json.load(sys.stdin)\nexcept Exception:\n sys.exit(0)\nif not isinstance(d,dict):\n sys.exit(0)\nti=d.get(\"tool_input\")\ns=ti if isinstance(ti,dict) else d\np=s.get(\"file_path\") or s.get(\"path\") or d.get(\"file_path\") or d.get(\"path\") or \"\"\nif not isinstance(p,str):\n sys.exit(0)\nb=p.replace(\"\\\\\",\"/\").rstrip(\"/\").rsplit(\"/\",1)[-1].lower()\nex=b in (\".env.example\",\".env.template\",\".env.sample\") or b.endswith((\".example\",\".template\",\".sample\"))\nbad=(not ex and (b==\".env\" or b.startswith(\".env.\") or b.endswith(\".env\"))) or b in (\".mcp_secrets.json\",\".qa_secrets.json\") or b.endswith((\".pem\",\".key\",\".p12\",\".pfx\",\".jks\"))\nif bad:\n sys.stderr.write(\"Blocked edit/write to sensitive file: \"+p+\"\\n\")\n sys.exit(2)\nsys.exit(0)'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

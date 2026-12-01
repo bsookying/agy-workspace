@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`72.79 cr`** (`304` turns · `727,940` tok) | `22 cr` | `0.00 cr` | `[████████████] 330.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`72.93 cr`** (`308` turns · `729,291` tok) | `88 cr` | `15.19 cr` | `[██████████░░] 82.8%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`503.63 cr`** (`2858` turns · `5,036,310` tok) | `634 cr` | `130.77 cr` | `[██████████░░] 79.4%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`513.90 cr`** (`1892` turns · `5,139,032` tok) | `22 cr` | `0.00 cr` | `[████████████] 999.0%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`1252.90 cr`** (`4465` turns · `12,529,024` tok) | `88 cr` | `0.00 cr` | `[████████████] 999.0%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`1741.07 cr`** (`7188` turns · `17,410,695` tok) | `634 cr` | `0.00 cr` | `[████████████] 274.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
 
 ---
 
@@ -56,3 +56,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-28 22:12` | Obsidian Local Vault Migration, Sync, OKF Templates & Excalidraw Setup | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1784` | `1949` | `1,693,526` | **`169.35 cr`** | Content-Sharpening Swarm Team (teamwork:inherit), 2-Part Google AI Pro Production Swarm (teamwork:inherit), Hook Iceberg Illustrator (image-generator:inherit), Gemini Live Interview Illustrator (image-generator:inherit), Gemini Live Camera Illustrator (image-generator:inherit) |
 | `2026-11-29 21:42` | Beer Judge Mobile v1 Pre-Release Review, P0/P1 Fixes, Release Merge & BJCP Compliance | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `186` | `295` | `228,892` | **`22.89 cr`** | Monetization & Release Config Reviewer (research:flash), Security & Supabase Backend Reviewer (research:flash), Core Flows & Integrations Reviewer (research:flash) |
 | `2026-11-29 22:11` | v1.0.23 Resources Hub + In-App Feedback Prototype, QA Suite & macOS E2E Handover | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `218` | `344` | `277,350` | **`27.73 cr`** | Monetization & Release Config Reviewer (research:flash), Security & Supabase Backend Reviewer (research:flash), Core Flows & Integrations Reviewer (research:flash) |
+| `2026-11-30 21:56` | YouTube OS Layer 1/2 + 3-Track Teamwork Run (Skill Audit, Secret Hooks, Ep01 Pack, B-Roll & EP05 Capstone) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `119` | `166` | `157,996` | **`15.80 cr`** | Multi-Agent Teamwork Lead (teamwork:inherit) |
