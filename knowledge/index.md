@@ -130,6 +130,19 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
   * [Lab Setup & Capture Specification](file:///C:/Users/benso/source/repos/mastering-caldera/docs/lab_setup_spec.md)
   * [Project Session Log](file:///C:/Users/benso/source/repos/mastering-caldera/docs/log.md)
 
+### 9. [AI Agent Builder Bootcamp + Claude Corps Sprint](file:///C:/Users/benso/source/repos/ai-bootcamp/docs/index.md)
+* **Path**: `C:\Users\benso\source\repos\ai-bootcamp`
+* **Repository**: [`github.com/bsookying/ai-bootcamp`](https://github.com/bsookying/ai-bootcamp) *(Public Template Repository)*
+* **Active Branch**: [`main`](https://github.com/bsookying/ai-bootcamp/tree/main) (`1260a30`)
+* **Domain**: Flagship AI-coached beginner bootcamp (`AGENTS.md` + `CLAUDE.md`, NotebookLM loop, Day-0 Glossary, OKF docs, `scripts/check_progress.py`) now consolidated with the **4-Week Claude Corps Fellowship Sprint** (`tracks/claude-corps/` — 6 nonprofit hands-on labs on *Harborlight Community Pantry*, `AGY_COACH_PROMPT.md`, `MENTOR_GUIDE.md`, `.github/ISSUE_TEMPLATE/4-week-progress-tracker.md`, `submissions/` `PROOF_OF_WORK.md`, and Cohort 3 Application/Interview Kit).
+* **Tech Stack**: Free-tier tools (Antigravity, Claude Free, Anthropic Academy, Google NotebookLM, SQLite / `sqliteonline.com`, Python 3 / Google Colab, HTML/CSS/JS + GitHub Pages, Google Forms/Sheets + Apps Script, GitHub Issues Template), Google OKF v0.2.
+* **Project Knowledge Bundle**:
+  * [Bootcamp Root Manifest](file:///C:/Users/benso/source/repos/ai-bootcamp/docs/index.md)
+  * [4-Week Claude Corps Curriculum](file:///C:/Users/benso/source/repos/ai-bootcamp/tracks/claude-corps/CURRICULUM.md)
+  * [AGY Coach Prompt](file:///C:/Users/benso/source/repos/ai-bootcamp/tracks/claude-corps/AGY_COACH_PROMPT.md)
+  * [Mentor Guide](file:///C:/Users/benso/source/repos/ai-bootcamp/tracks/claude-corps/MENTOR_GUIDE.md)
+  * [Bootcamp Session Log](file:///C:/Users/benso/source/repos/ai-bootcamp/docs/log.md)
+
 ---
 
 ## Federated Knowledge Guidelines

@@ -1,5 +1,22 @@
 # Master Workspace Portfolio Log
 
+## 2026-12-03 - 4-Week Claude Corps Fellowship Sprint, `ai-bootcamp` Consolidation, Gemini Notebook MCP Setup & Episode 0 Happy Cooper Trailer
+
+* **Consolidated `github.com/bsookying/ai-bootcamp` (`main` @ `404203a` — Public Template Repo, author `bsookying <bensookying@gmail.com>`)**:
+  - Built a 100% free-tier, beginner-friendly **4-Week Claude Corps Fellowship Sprint** (`tracks/claude-corps/`) mapped directly to the official **Anthropic × CodePath Claude Corps Cohort 3** checklist & job posting (rolling deadline Feb 28, 2027, $85K + benefits, 700 fellows, "utility player" responsibilities).
+  - Created unified realistic nonprofit datasets (*Harborlight Community Pantry*: `pantry_inbox_messages.csv`, `messy_volunteer_signups.csv`, `seed_database.py` -> verified `harborlight_pantry.db` `16,384` bytes), 6 zero-install hands-on labs (AI Fluency/HITL Audit, browser SQLite/SQL, Google Colab Python cleaner, live HTML/GitHub Pages dashboard, Google Forms/Sheets automation + 1-page Staff Runbook, timed 90-min Mock Take-Home + rubric), real-world *"Why You're Learning This"* context per week in `CURRICULUM.md`, Socratic `AGY_COACH_PROMPT.md`, and `application-kit/`.
+  - Implemented Option 1 **"Show Your Work"** mentor accountability: `.github/ISSUE_TEMPLATE/4-week-progress-tracker.md`, 6 `submissions/` `PROOF_OF_WORK.md` templates, `MENTOR_GUIDE.md` (5-min spot-check rubric), and `--claude-corps` scorecard support in `scripts/check_progress.py` (all 3 scripts verified `exit 0`). Deleted redundant standalone `claude-corps-launchpad` repo & local folder.
+  - Added optional 5-minute **Google Gemini Notebook (`nlm-cli` + `nlm setup add antigravity`)** read/write MCP bridge setup to `docs/06-notebooklm-and-proof-of-work.md`, `AGENTS.md`, and portable `scripts/nlm_login.bat`.
+* **Road to Claude Corps YouTube Series — Episode 0 (*Happy Cooper's First-Person Trailer*)**:
+  - Authored first-person 5-episode arc (`tracks/claude-corps/video-series/SERIES_SUMMARY.md`), rendered 6 crisp 1920×1080 Playwright studio plates + refreshed `assets/start-here-video-cover.png`, and produced the 1080p Master MP4 (`ep00_road_to_claude_corps_trailer_master_16x9.mp4`, `2:23`, `35.84 MB`, Google Cloud TTS Chirp 3 HD + `-14 LUFS`) + `1280×720` thumbnail.
+  - Uploaded Episode 0 to `@learnaiwithhappy` as `unlisted` (`https://youtu.be/ZfLDyhbuYAY`, Studio: `https://studio.youtube.com/video/ZfLDyhbuYAY/edit`), replaced `Build_AI_Agents_with_a_Terminal_Coach.m4a` with the fresh 2:23 audio track, and updated `ai-bootcamp/README.md`.
+* **Next Steps**:
+  1. Flip Episode 0 (`ZfLDyhbuYAY`) to **Public** in YouTube Studio (and attach `ep00_road_to_claude_corps_thumbnail_1280x720.png` once channel phone verification is complete).
+  2. Run `scripts\nlm_login.bat` once in Windows to authenticate `nlm-cli` and sync `ai-bootcamp` into Google Gemini Notebook.
+  3. Produce **Episode 1 (Week 1 — Happy Cooper: Earning the Certs & Catching AI's Mistakes)** when ready.
+
+---
+
 ## 2026-12-01 - Global 24-Prompt Workflow Ops Playbook
 
 * **Global OKF v0.2 Workflow Ops Playbook ([`~/knowledge/playbooks/workflow_ops_24_prompts.md`](./playbooks/workflow_ops_24_prompts.md))**:

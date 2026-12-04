@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.01 cr`** (`1` turns · `135` tok) | `22 cr` | `22.02 cr` | `[░░░░░░░░░░░░] 0.0%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`0.63 cr`** (`10` turns · `6,255` tok) | `88 cr` | `87.49 cr` | `[░░░░░░░░░░░░] 0.7%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`2388.05 cr`** (`9144` turns · `23,880,526` tok) | `634 cr` | `0.00 cr` | `[████████████] 376.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`14.27 cr`** (`128` turns · `142,671` tok) | `22 cr` | `7.76 cr` | `[████████░░░░] 64.8%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`14.88 cr`** (`137` turns · `148,791` tok) | `88 cr` | `73.24 cr` | `[██░░░░░░░░░░] 16.9%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`2402.31 cr`** (`9271` turns · `24,023,062` tok) | `634 cr` | `0.00 cr` | `[████████████] 378.7%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
 
 ---
 
@@ -58,3 +58,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-29 22:11` | v1.0.23 Resources Hub + In-App Feedback Prototype, QA Suite & macOS E2E Handover | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `218` | `344` | `277,350` | **`27.73 cr`** | Monetization & Release Config Reviewer (research:flash), Security & Supabase Backend Reviewer (research:flash), Core Flows & Integrations Reviewer (research:flash) |
 | `2026-11-30 21:56` | YouTube OS Layer 1/2 + 3-Track Teamwork Run (Skill Audit, Secret Hooks, Ep01 Pack, B-Roll & EP05 Capstone) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `119` | `166` | `157,996` | **`15.80 cr`** | Multi-Agent Teamwork Lead (teamwork:inherit) |
 | `2026-12-03 16:38` | 5-Phase YouTube OS Upgrade, TubeLab Audit, Live Pilots, 24-Prompt Playbook & Repo Push | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `210` | `220,757` | **`22.08 cr`** | Multi-Agent Teamwork Lead (teamwork:inherit), Multi-Agent Teamwork Lead (YouTube OS & Workflow Ops) (teamwork:inherit) |
+| `2026-12-03 20:16` | Claude Corps Sprint + ai-bootcamp Consolidation + Ep 0 Video | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `123` | `154` | `138,300` | **`13.83 cr`** | None (Direct) |
