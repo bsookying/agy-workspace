@@ -21,6 +21,7 @@
 - **`supabase` (`https://mcp.supabase.com/mcp`)**: Inspect live PostgreSQL schemas, RLS policies, SQL migrations, and Edge Functions directly.
 - **`revenuecat` (`https://mcp.revenuecat.ai/mcp`) + `revenuecat` / `revenuecat-play-billing` plugins (`46` skills)**: Use for entitlements, offerings, paywalls, App Store / Play Billing lifecycles, and subscription metrics.
 - **`chrome-devtools` (`npx -y chrome-devtools-mcp@latest`)**: Use for live DOM/CSS inspection, console diagnostics, and local HTML/web preview verification.
+- **`playwright` (`npx -y @playwright/mcp@latest`)**: Use for cross-browser E2E web automation, accessibility snapshots, and repeatable headless UI testing.
 - **`stitch` (`https://stitch.googleapis.com/mcp`)**: Single deduplicated UI generation MCP server (authenticated via `.mcp_secrets.json`), paired with the `Stitch` skill plugin.
 - **GitHub (`gh` CLI + `github` skill)**: Authenticated as `bsookying` for issues, PRs, CI workflow runs, and repository sync.
 

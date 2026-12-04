@@ -8,6 +8,14 @@
       "command": "npx",
       "disabled": false
     },
+    "playwright": {
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
     "dart-flutter": {
       "args": [
         "mcp-server"
