@@ -1,5 +1,13 @@
 # Master Workspace Portfolio Log
 
+## 2026-12-01 - Global 24-Prompt Workflow Ops Playbook
+
+* **Global OKF v0.2 Workflow Ops Playbook ([`~/knowledge/playbooks/workflow_ops_24_prompts.md`](./playbooks/workflow_ops_24_prompts.md))**:
+  - Authored portable, project-agnostic 6-stage × 4-prompt (`24`-prompt) lifecycle playbook (`Stage 1: Map the Work` `1–4`, `Stage 2: Spot the Friction` `5–8`, `Stage 3: Document the System` `9–12`, `Stage 4: Plan Automation` `13–16`, `Stage 5: Test & Protect` `17–20`, `Stage 6: Measure & Maintain` `21–24`) with a "Pick Your Stage" quick selector, 3 run modes, and `0` third-party skill bloat.
+  - Registered and linked the playbook in [`~/knowledge/playbooks/index.md`](./playbooks/index.md) and [`~/knowledge/index.md`](./index.md) under Section `#4 Portable AGY Global Workspace`.
+
+---
+
 ## 2026-11-30 / 2026-12-01 - `@learnaiwithhappy` 2-Layer YouTube OS, 4-Folder Series Engine & 3-Track `/teamwork` Sprint (`VICTORY CONFIRMED`)
 
 * **2-Layer YouTube Operating System & 4-Folder Series Engine (`learn-ai-with-happy` `7e308cd`, `mastering-caldera` `62fdc32`, `mastering-gemini-agents` `cd441d6` — pushed on `main`)**:

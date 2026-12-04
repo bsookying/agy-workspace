@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
 
-🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
+✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`513.90 cr`** (`1892` turns · `5,139,032` tok) | `22 cr` | `0.00 cr` | `[████████████] 999.0%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`1252.90 cr`** (`4465` turns · `12,529,024` tok) | `88 cr` | `0.00 cr` | `[████████████] 999.0%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`1741.07 cr`** (`7188` turns · `17,410,695` tok) | `634 cr` | `0.00 cr` | `[████████████] 274.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.01 cr`** (`1` turns · `135` tok) | `22 cr` | `22.02 cr` | `[░░░░░░░░░░░░] 0.0%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`0.63 cr`** (`10` turns · `6,255` tok) | `88 cr` | `87.49 cr` | `[░░░░░░░░░░░░] 0.7%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`2388.05 cr`** (`9144` turns · `23,880,526` tok) | `634 cr` | `0.00 cr` | `[████████████] 376.4%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
 
 ---
 
@@ -57,3 +57,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-11-29 21:42` | Beer Judge Mobile v1 Pre-Release Review, P0/P1 Fixes, Release Merge & BJCP Compliance | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `186` | `295` | `228,892` | **`22.89 cr`** | Monetization & Release Config Reviewer (research:flash), Security & Supabase Backend Reviewer (research:flash), Core Flows & Integrations Reviewer (research:flash) |
 | `2026-11-29 22:11` | v1.0.23 Resources Hub + In-App Feedback Prototype, QA Suite & macOS E2E Handover | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `218` | `344` | `277,350` | **`27.73 cr`** | Monetization & Release Config Reviewer (research:flash), Security & Supabase Backend Reviewer (research:flash), Core Flows & Integrations Reviewer (research:flash) |
 | `2026-11-30 21:56` | YouTube OS Layer 1/2 + 3-Track Teamwork Run (Skill Audit, Secret Hooks, Ep01 Pack, B-Roll & EP05 Capstone) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `119` | `166` | `157,996` | **`15.80 cr`** | Multi-Agent Teamwork Lead (teamwork:inherit) |
+| `2026-12-03 16:38` | 5-Phase YouTube OS Upgrade, TubeLab Audit, Live Pilots, 24-Prompt Playbook & Repo Push | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `210` | `220,757` | **`22.08 cr`** | Multi-Agent Teamwork Lead (teamwork:inherit), Multi-Agent Teamwork Lead (YouTube OS & Workflow Ops) (teamwork:inherit) |

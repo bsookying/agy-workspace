@@ -90,6 +90,7 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Global Workspace Playbooks**:
   * [Global Playbooks Index](./playbooks/index.md)
   * [AGY Plugins, MCP Servers & Cross-Platform Setup](./playbooks/agy_plugins_and_mcp_setup.md)
+  * [Workflow Ops 24-Prompt Lifecycle Playbook](./playbooks/workflow_ops_24_prompts.md)
 
 ### 5. Beer-IQ YouTube Manager & Beer Judge Mobile v2 (Windows Host)
 * **Paths**: `C:\Users\benso\source\repos\Youtube_Manager` & `C:\Users\benso\source\repos\beerjudgemobilev2`
