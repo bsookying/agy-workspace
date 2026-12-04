@@ -283,6 +283,27 @@ def get_latest_conv_id() -> str:
     return dirs[0] if dirs else ""
 
 
+def infer_recommended_model(task: str, stats: dict) -> str:
+    """Suggest the best-suited / most token-efficient model for a completed task."""
+    t = (task or "").lower()
+    tokens = stats.get("est_tokens", 0)
+    tier = stats.get("tier", "Argon (Pro)")
+
+    if any(k in t for k in ("video", "mp4", "audio", "storyboard", "thumbnail", "visual", "playwright", "b-roll", "ep0", "ep 0")):
+        if any(k in t for k in ("curriculum", "docs", "bootcamp", "sprint", "readme", "script", "consolidation")):
+            return "Gemini 4 Carbon (4x lighter for docs/scripts; Argon/Neon for visual checks)"
+        return "Gemini 4 Argon (optimal — multimodal video/visual review)"
+    if any(k in t for k in ("sync", "wrapup", "wrap-up", "log", "catch-up", "catch up")) and tokens < 45_000:
+        return "Gemini 4 Hydrogen (12x lighter — quick sync/ops)"
+    if any(k in t for k in ("flutter", "dart", "refactor", "e2e", "qa", "test", "rls", "sql", "security", "audit", "fix", "backend", "api")):
+        return "Claude Sonnet 5.5 (separate pool — pure coding/QA)"
+    if any(k in t for k in ("docs", "playbook", "curriculum", "guide", "template", "readme", "obsidian", "okf", "markdown")):
+        return "Gemini 4 Carbon (4x lighter — docs & scaffolding)"
+    if tier == "Argon (Pro)" and tokens > 80_000:
+        return "Gemini 4 Carbon or Claude Sonnet 5.5 (stretch 5h Gemini burst)"
+    return f"{stats.get('model_label', 'Active Model')} (good fit)"
+
+
 def progress_bar(used: float, limit: float, width: int = 12) -> tuple[str, float, str]:
     pct = min(999.0, round((used / max(0.01, limit)) * 100.0, 1))
     filled = min(width, max(0, int(round((min(100.0, pct) / 100.0) * width))))
@@ -319,7 +340,14 @@ def render_markdown_dashboard(qcfg: dict, active_model: str, rolling: dict):
             "while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents."
         )
 
-    rows_md = "\n".join(qcfg.get("history", [])[-30:])
+    normalized_rows = []
+    for r in qcfg.get("history", [])[-30:]:
+        # Ensure legacy 9-column rows align cleanly with the 10-column table
+        if r.count("|") == 10:
+            normalized_rows.append(r.rstrip() + " — |")
+        else:
+            normalized_rows.append(r)
+    rows_md = "\n".join(normalized_rows)
 
     md = f"""---
 okf_version: "0.2"
@@ -354,8 +382,8 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 2. Per-Task & Milestone Credit Log
 
-| Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 {rows_md}
 """
     os.makedirs(os.path.dirname(OUT_LOG_MD), exist_ok=True)
@@ -366,6 +394,7 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", default="", help="Task description to append to history")
+    ap.add_argument("--recommended-model", default="", help="Optional recommended model & efficiency note for this task")
     ap.add_argument("--conv-id", default="", help="Conversation UUID")
     ap.add_argument("--start-step", type=int, default=0, help="Optional starting step_index for delta logging")
     ap.add_argument("--set-5h-budget", type=float, default=None, help="Set rolling 5-hour credit quota")
@@ -407,10 +436,11 @@ def main():
             if stats["subagents"]
             else "None (Direct)"
         )
+        rec_model = args.recommended_model.strip() or infer_recommended_model(args.task, stats)
         row = (
             f"| `{now_str}` | {args.task} | `{stats['model_label']}` | **{stats['tier']}** | "
             f"`{stats['turns']}` | `{stats['tool_calls']}` | `{stats['est_tokens']:,}` | "
-            f"**`{stats['est_credits']:.2f} cr`** | {sub_summary} |"
+            f"**`{stats['est_credits']:.2f} cr`** | {sub_summary} | {rec_model} |"
         )
         qcfg.setdefault("history", []).append(row)
 
