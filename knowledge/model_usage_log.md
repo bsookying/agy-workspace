@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`10.38 cr`** (`162` turns · `103,848` tok) | `22 cr` | `11.65 cr` | `[██████░░░░░░] 47.1%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`12.77 cr`** (`174` turns · `127,697` tok) | `88 cr` | `75.35 cr` | `[██░░░░░░░░░░] 14.5%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`2095.21 cr`** (`7646` turns · `20,952,123` tok) | `634 cr` | `0.00 cr` | `[████████████] 330.3%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`11.01 cr`** (`96` turns · `110,143` tok) | `22 cr` | `11.02 cr` | `[██████░░░░░░] 50.0%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`34.99 cr`** (`373` turns · `349,910` tok) | `88 cr` | `53.13 cr` | `[█████░░░░░░░] 39.7%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`2117.43 cr`** (`7845` turns · `21,174,336` tok) | `634 cr` | `0.00 cr` | `[████████████] 333.8%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
 
 ---
 
@@ -60,3 +60,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-03 16:38` | 5-Phase YouTube OS Upgrade, TubeLab Audit, Live Pilots, 24-Prompt Playbook & Repo Push | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `210` | `220,757` | **`22.08 cr`** | Multi-Agent Teamwork Lead (teamwork:inherit), Multi-Agent Teamwork Lead (YouTube OS & Workflow Ops) (teamwork:inherit) | — |
 | `2026-12-03 20:16` | Claude Corps Sprint + ai-bootcamp Consolidation + Ep 0 Video | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `123` | `154` | `138,300` | **`13.83 cr`** | None (Direct) | Gemini 4 Carbon (4x lighter for docs/HTML/scripts; Argon/Neon for visual checks) |
 | `2026-12-05 23:14` | LearnAIwithHappy Lean Workflow, OBS/Resolve Setup & Video #1 Animated Explainer Prototype | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `174` | `102` | `127,831` | **`12.78 cr`** | None (Direct) | Gemini 4 Neon / Carbon — fast iterative HTML/SVG animation, OBS WebSocket & DaVinci FCPXML scripting |
+| `2026-12-06 15:06` | Video #1 OKF Master V10-V11 Viral Polish, Thumbnails, YouTube Staging & wrapup/okf-init Skills | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `373` | `360` | `350,264` | **`35.03 cr`** | None (Direct) | Gemini 4 Argon (multimodal frame/thumbnail QA) + Gemini 4 Carbon or Claude Sonnet 5.5 for pure Python/FFmpeg render scripts |
