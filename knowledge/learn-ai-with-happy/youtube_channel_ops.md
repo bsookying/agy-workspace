@@ -26,7 +26,7 @@ timestamp: 2026-11-27T10:26:00-08:00
 | Video | ID | URL | Studio Edit | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | AI Agent Builder Bootcamp — 2-Minute Start Here Overview | `lAUQLlpouUo` | `https://youtu.be/lAUQLlpouUo` | `https://studio.youtube.com/video/lAUQLlpouUo/edit` | Embedded in `bsookying/ai-bootcamp` `README.md` |
-| 3 Letters That Fixed My AI Memory & Token Problem (OKF Video #1) | `V-ffsSLvaPY` | `https://youtu.be/V-ffsSLvaPY` | `https://studio.youtube.com/video/V-ffsSLvaPY/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); Master V11 (`09:38`) |
+| 3 Letters That Fixed My AI Memory & Token Problem (OKF Video #1) | `P-s7OEQJZRg` | `https://youtu.be/P-s7OEQJZRg` | `https://studio.youtube.com/video/P-s7OEQJZRg/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); Master V12 (`09:44`, zero `bsookying`, `wrap up` skill) |
 
 ## Replicating on macOS
 1. Copy `youtube_client_secret.json` securely to `~/.gemini/youtube_client_secret.json`.
