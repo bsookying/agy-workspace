@@ -11,10 +11,10 @@ timestamp: 2026-11-27T10:26:00-08:00
 *Public brand assets & sanitized CLI live in [`learn-ai-with-happy/docs/youtube_channel_setup.md`](file:///C:/Users/benso/source/repos/learn-ai-with-happy/docs/youtube_channel_setup.md).*
 
 ## Account & API Identifiers (Private)
-* **Active Channel:** `Learning AI with Happy` (`@learningaiwithhappy`)
-* **Channel ID:** `UC_gtuQokSMEbLftTsFqXPFw`
-* **Studio URL:** `https://studio.youtube.com/channel/UC_gtuQokSMEbLftTsFqXPFw`
-* **Legacy Brand Channel (unused):** `LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`)
+* **Active Channel:** `LearnAIwithHappy` (`@learnaiwithhappy`)
+* **Channel ID:** `UC7kfCsqqwIcAUk21EXi4j1w`
+* **Studio URL:** `https://studio.youtube.com/channel/UC7kfCsqqwIcAUk21EXi4j1w`
+* **Personal Channel (separate, unused for brand):** `Learning AI with Happy` (`UC_gtuQokSMEbLftTsFqXPFw`)
 * **Google Cloud OAuth Project:** `yt-manager` (Project Number `25285982070`, Desktop OAuth client, `bensookying@gmail.com` added under *Audience → Test users*, `$10/mo` billing budget set)
 * **Enabled APIs on `yt-manager`:** `YouTube Data API v3` + `Cloud Text-to-Speech API` (`Chirp 3: HD` — `1M chars/mo` free tier; requires OAuth, not plain API keys)
 * **TTS CLI (`~/knowledge/scripts/tts_cli.py`):** Default voice `en-US-Chirp3-HD-Charon` (swappable via `tts_cli.py voices` / `--voice <name>` when ready to audition other voices)
@@ -26,7 +26,7 @@ timestamp: 2026-11-27T10:26:00-08:00
 | Video | ID | URL | Studio Edit | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | AI Agent Builder Bootcamp — 2-Minute Start Here Overview | `lAUQLlpouUo` | `https://youtu.be/lAUQLlpouUo` | `https://studio.youtube.com/video/lAUQLlpouUo/edit` | Embedded in `bsookying/ai-bootcamp` `README.md` |
-| 3 Letters That Fixed My AI Memory & Token Problem (OKF Video #1) | `VO0h8_wFGog` | `https://youtu.be/VO0h8_wFGog` | `https://studio.youtube.com/video/VO0h8_wFGog/edit` | Staged `unlisted` on `@learningaiwithhappy` (`UC_gtuQokSMEbLftTsFqXPFw`); Master V11 (`09:38`) + `? ? ?` Thumb A |
+| 3 Letters That Fixed My AI Memory & Token Problem (OKF Video #1) | `V-ffsSLvaPY` | `https://youtu.be/V-ffsSLvaPY` | `https://studio.youtube.com/video/V-ffsSLvaPY/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); Master V11 (`09:38`) |
 
 ## Replicating on macOS
 1. Copy `youtube_client_secret.json` securely to `~/.gemini/youtube_client_secret.json`.
