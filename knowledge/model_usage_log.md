@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
 
-⚠️ **QUOTA NOTICE (>=70%)**: Rolling usage is above 70%. Prefer **`flash` (`Carbon`)** and **`flash_lite` (`Hydrogen`)** for file searches, test runs, and UI edits.
+✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`16.04 cr`** (`174` turns · `160,428` tok) | `22 cr` | `5.99 cr` | `[█████████░░░] 72.8%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`20.14 cr`** (`210` turns · `201,380` tok) | `88 cr` | `67.98 cr` | `[███░░░░░░░░░] 22.9%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`53.56 cr`** (`541` turns · `535,607` tok) | `634 cr` | `580.84 cr` | `[█░░░░░░░░░░░] 8.4%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`11.01 cr`** (`96` turns · `110,143` tok) | `22 cr` | `11.02 cr` | `[██████░░░░░░] 50.0%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`34.99 cr`** (`373` turns · `349,910` tok) | `88 cr` | `53.13 cr` | `[█████░░░░░░░] 39.7%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`2117.43 cr`** (`7845` turns · `21,174,336` tok) | `634 cr` | `0.00 cr` | `[████████████] 333.8%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
 
 ---
 
@@ -61,4 +61,3 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-03 20:16` | Claude Corps Sprint + ai-bootcamp Consolidation + Ep 0 Video | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `123` | `154` | `138,300` | **`13.83 cr`** | None (Direct) | Gemini 4 Carbon (4x lighter for docs/HTML/scripts; Argon/Neon for visual checks) |
 | `2026-12-05 23:14` | LearnAIwithHappy Lean Workflow, OBS/Resolve Setup & Video #1 Animated Explainer Prototype | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `174` | `102` | `127,831` | **`12.78 cr`** | None (Direct) | Gemini 4 Neon / Carbon — fast iterative HTML/SVG animation, OBS WebSocket & DaVinci FCPXML scripting |
 | `2026-12-06 15:06` | Video #1 OKF Master V10-V11 Viral Polish, Thumbnails, YouTube Staging & wrapup/okf-init Skills | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `373` | `360` | `350,264` | **`35.03 cr`** | None (Direct) | Gemini 4 Argon (multimodal frame/thumbnail QA) + Gemini 4 Carbon or Claude Sonnet 5.5 for pure Python/FFmpeg render scripts |
-| `2026-12-08 20:53` | BJM v1.0.25+143 QA, FB Video Hold, Obsidian Native MCP & Season 1 Map | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `537` | `564` | `533,356` | **`53.34 cr`** | Cartoon Keyframe Illustrator (image-generator:inherit) | Gemini 4 Carbon (0.25x) — primarily CLI, docs & planning; Argon only needed for visual icon/screenshot QA |

@@ -1,21 +1,5 @@
 # Master Workspace Portfolio Log
 
-## 2026-12-08 - BJM `v1.0.25+143` Cross-Platform Verification, FB Launch Video Hold, Unified Free Obsidian + Native MCP & `@LearnAIwithHappy` Season 1 Map
-
-* **Beer Judge Mobile (`beerjudgemobilev1` `main` @ `6cf06a1`, tag `v1.0.25+143`):**
-  - Fast-forwarded local `main` to Steve's `v1.0.25+143` release (merged `feat/v1.0.23-resources-feedback` + refreshed Android/iOS/Web icons). Verified **Android (`Pixel_8_API_37`)** & **iOS (`iPhone 18 Pro`)** `smoke_test.dart` passing (`1/1` each) and probed production Supabase (`ekpozszoqxvhtvdrihww`): confirmed `public.app_feedback`, `submit-app-feedback` (`200 OK` live Bug Report + Feature Idea), and `20261107_security_rls_and_judge_lookup.sql` (`users_data` owner-only RLS + `lookup_judge_by_email`) are **LIVE**; flagged missing `batches.brewfather_batch_id` column.
-  - Saved plain-English pre-rollout sign-off note for Steve in Google Drive (`BJM_Steve_Release_Signoff_v1.0.25_2026-12-08.md`).
-* **BJM Marketing (`marketing` `feat/studio-and-drive-sync`):**
-  - Swapped the 2 remaining `"SOON"` badges in `concept4b_plugin.py` to **`NEW · RECIPE IMPORT`** & **`NEW · 2-WAY NOTES SYNC`**, re-rendered `concept04b_brewfather_teaser_uifirst_4x5.mp4` (`36.6s`), and staged the spoiler-free launch caption in `post_queue.json` (`status: "approved"` — cancelled 6 PM scheduled post & timer to hold until Steve confirms final store release).
-* **Unified Free Obsidian (`1.15.1`) + Native MCP + Clean 2-Folder Vault (`~/knowledge`):**
-  - Migrated all 9 plugins (`Excalidraw`, `Dataview`, `Templater`, `Local REST API with MCP` v5.6.0, `Tasks`, `Mind Map`, `PDF++`, `Git`, `Copilot`) into `~/knowledge/.obsidian/plugins/`, wired **native Streamable HTTP MCP** (`http://127.0.0.1:27123/mcp`) into `~/.gemini/config/mcp_config.json` (Bearer token isolated in `.mcp_secrets.json`), and verified `200 OK` live.
-  - Reorganized `~/knowledge` into **2 clean top-level folders** (`projects/` with all 5 repos + `toolkit/` with `playbooks/`, `scripts/`, `templates/`), built dark-mode `Dashboard.md` + `dashboard.css`, `Command_Center.canvas`, human-readable `bookmarks.json`, reusable Excalidraw deck generator (`generate_excalidraw_deck.py`), and systematic Project/Episode scaffolder (`new_obsidian_workspace.py`).
-* **`@LearnAIwithHappy` (`learn-ai-with-happy` `main` @ `5fc947e`):**
-  - Replicated Mac `.venv` + transferred `~/.gemini/` credentials (`chmod 600`, `youtube_cli.py auth` green), locked the 6-episode **Google AI Pro + Free Tools** Season 1 map (`docs/season1_episode_map.md`), and saved the exhaustive capabilities catalog + Episode 2 (5-Tool Hub) beat sheet & rough script draft.
-* **Next Step:** Wait for Steve's store-live confirmation on BJM `v1.0.25+143` (then fire the staged Facebook launch video in `marketing/campaigns/community-page/post_queue.json`), swap a fresh `GEMINI_API_KEY` into `~/.gemini/aistudio.env`, and commit/polish `learn-ai-with-happy` Season 1 Episode 2 (`ep01_google_ai_pro_5_tools_script_draft.md`).
-
----
-
 ## 2026-12-03 - 4-Week Claude Corps Fellowship Sprint, `ai-bootcamp` Consolidation, Gemini Notebook MCP Setup & Episode 0 Happy Cooper Trailer
 
 * **Consolidated `github.com/bsookying/ai-bootcamp` (`main` @ `404203a` — Public Template Repo, author `bsookying <bensookying@gmail.com>`)**:

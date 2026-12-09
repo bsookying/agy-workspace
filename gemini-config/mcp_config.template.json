@@ -5,11 +5,8 @@
         "-y",
         "chrome-devtools-mcp@latest"
       ],
-      "command": "/opt/homebrew/bin/npx",
-      "disabled": false,
-      "env": {
-        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
-      }
+      "command": "npx",
+      "disabled": false
     },
     "playwright": {
       "args": [
