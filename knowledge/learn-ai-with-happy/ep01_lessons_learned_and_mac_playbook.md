@@ -10,7 +10,7 @@ timestamp: 2026-12-08T18:50:00-08:00
 
 # Video #1 Lessons Learned & Mac Replication Playbook
 
-Distilled from building, auditing, and staging **Public Video #1** (`3 Letters That Fixed My AI Memory & Token Problem` — `P-s7OEQJZRg` on `@LearnAIwithHappy`, `UC7kfCsqqwIcAUk21EXi4j1w`) so **Windows and macOS** produce future episodes (`My Killer AI Setup — Part 1` onward) faster, cleaner, and with zero repeat bugs.
+Distilled from building, auditing, and staging **Public Video #1** (`3 Letters That Fixed My AI Memory & Token Problem` — `rYPmduvHs_k` on `@LearnAIwithHappy`, `UC7kfCsqqwIcAUk21EXi4j1w`) so **Windows and macOS** produce future episodes (**Google AI Workflow Masterclass** onward) faster, cleaner, and with zero repeat bugs.
 
 ---
 
@@ -39,7 +39,7 @@ Distilled from building, auditing, and staging **Public Video #1** (`3 Letters T
 | **GitHub Captures** | `wait_until="networkidle"` times out on GitHub; personal handle (`bsookying`) leaked in git commit author and in GitHub's bottom-right `Contributors` sidebar. | Use `wait_until="load"` + `wait_for_timeout(1800)`; author public repo commits as `Learn AI with Happy` (`learnaiwithhappy@users.noreply.github.com`); strip `Contributors` / personal-handle DOM blocks before screenshot; wrap in sleek dark browser bezel with calm `0.7s` FFmpeg `xfade` and **always inspect the PNG via `read_file`**. |
 | **FFmpeg Rendering** | Dynamic per-frame `w`/`h` in `crop` fails; overwriting an `.mp4` open in Chrome throws `Permission denied` on Windows; `amix` without `normalize=0` crushes the music bed. | Use `zoompan` (`100% → 106%`) for gentle slow camera pushes; increment master versions (`v10`, `v11`, `v12`); always pass `normalize=0` to `amix` before `loudnorm`. |
 | **TTS & Script Polish** | `Chirp 3: HD` mispronounced `YAML`, stuttered on `"A... I"`, read `~/knowledge/index.md` literally (`"tilde slash..."`), and called custom skills `/wrapup` slash commands. | Use phonetic `"Yammel"` in TTS text (keep `YAML` on screen); avoid em-dashes before `"AI"`; use plain English (`"your master knowledge index"`, `"our free OKF starter repository"`, `"wrap up"` skill); switch to **real mic voiceover** starting Video #2 for lowest YPP risk. |
-| **YouTube API & Brand Channel** | Passing `prompt="select_account consent"` triggers a Google OAuth bug that drops Brand Account selection and falls back to the personal channel (`UC_gtuQokSMEbLftTsFqXPFw`). Multi-account Chrome caused `youtube.com/verify` to loop `"already verified"`. | Always use `prompt="consent"` (never `select_account`); enforce a hard Channel ID safety guard (`UC7kfCsqqwIcAUk21EXi4j1w`) before uploading; use single-account Chrome Incognito for Brand Channel phone verification. |
+| **YouTube API & Brand Channel** | Passing `prompt="select_account consent"` triggers a Google OAuth bug that drops Brand Account selection back to the personal channel (`UC_gtuQokSMEbLftTsFqXPFw`). Multi-account Chrome caused `youtube.com/verify` to loop `"already verified"`. Raw `<` or `>` characters in descriptions trigger `invalidDescription` (`400`). | Always use `prompt="consent"` (never `select_account`); enforce a hard Channel ID safety guard (`UC7kfCsqqwIcAUk21EXi4j1w`); use single-account Chrome Incognito for Brand Channel phone verification; use Unicode `→` instead of `->` / `<>` in YouTube descriptions. |
 | **Thumbnails** | Spelling out `O · K · F` when the title says `"3 Letters"` closes the curiosity gap; flat text boxes look dull. | Test distinct visual hooks in YouTube **Test & Compare** (e.g., mystery `? · ? · ?`, neon `O · K · F` + `ZERO AI AMNESIA` + 3 files, visual `48K → 2K` bucket/folder, dizzy robot). |
 
 ---
@@ -61,18 +61,22 @@ cd ~/source/repos/learn-ai-with-happy && git pull origin main
 *(Or `git clone https://github.com/bsookying/learn-ai-with-happy.git ~/source/repos/learn-ai-with-happy` if not cloned yet.)*
 
 ### Step 3: Copy Local-Only Secrets (Never in Git)
-Securely transfer these 4 files from Windows `C:\Users\benso\.gemini\` into macOS `~/.gemini/` (via AirDrop, encrypted drive, or password manager):
+Securely transfer these 5 files from Windows into macOS (via `scp` over local LAN):
 * `~/.gemini/youtube_client_secret.json`
 * `~/.gemini/youtube_token.json` *(already bound to `@LearnAIwithHappy` `UC7kfCsqqwIcAUk21EXi4j1w`!)*
 * `~/.gemini/tts_token.json`
 * `~/.gemini/aistudio.env`
+* `~/.gemini/config/.mcp_secrets.json` *(then re-run `python3 ~/knowledge/scripts/sync_agy.py pull` to hydrate `mcp_config.json`)*
 
-### Step 4: One-Time Mac Python & Browser Dependencies
-Ensure **Google Chrome** is installed in `/Applications/Google Chrome.app`, then run:
+### Step 4: One-Time Mac Python `.venv` & Browser Dependencies
+Ensure **Google Chrome** is installed in `/Applications/Google Chrome.app`, then create a project `.venv` (macOS blocks global `pip3`):
 ```bash
-pip3 install playwright imageio-ffmpeg google-api-python-client google-auth-oauthlib google-genai
+cd ~/source/repos/learn-ai-with-happy
+python3 -m venv .venv
+source .venv/bin/activate
+pip install playwright imageio-ffmpeg google-api-python-client google-auth-oauthlib google-genai
 ```
-*(No need to run `playwright install chromium` — our scripts use `channel="chrome"`, which drives your installed Mac Chrome directly!)*
+*(No need to run `playwright install chromium` — `scripts/excalidraw_episode_kit.py` uses `channel="chrome"`, which drives your installed Mac Chrome directly!)*
 
 ### Step 5: Verify Everything Works on Mac (30-Second Smoke Test)
 ```bash
