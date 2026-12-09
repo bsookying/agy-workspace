@@ -1,0 +1,112 @@
+{
+  "dataset": "Dataset A",
+  "version": "1.0",
+  "description": "Canonical test fixtures for Beer Judge Mobile (Ben & Czech Trail Boss & Steve Sarkisian)",
+  "user": {
+    "id": "fc7645e7-e8ab-4c93-bba3-a13ced7af08d",
+    "name": "Ben",
+    "email": "bensookying@gmail.com",
+    "test_login": "ben+tester2@beerjudgemobile.com",
+    "plan": "free",
+    "beer_credits": 0,
+    "recipe_import_count": 0,
+    "pro_request_count": 0
+  },
+  "flagship_beers": [
+    {
+      "id": "4c8fd49b-752e-44c9-9c89-14aa5dd96925",
+      "name": "Czech Trail Boss",
+      "style": "Czech Pale Lager",
+      "style_category": "3A",
+      "evaluation_style": "EZ",
+      "batch_number": 1,
+      "total_evaluations": 18,
+      "published_community_reviews": 11,
+      "private_drafts": 7,
+      "sample_reviews": [
+        {
+          "reviewer_id": "2c990fbd-c632-44f2-95f2-938ab4c93144",
+          "rating": 5,
+          "comment": "Over all great beer! Style is on point!",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "ccc5f9a5-11bb-4572-8822-774026da6e60",
+          "rating": 5,
+          "comment": "wonderful beer!",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "dedf2a31-7788-4221-a441-998971cbdd21",
+          "rating": 5,
+          "comment": "Great example of the style!",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "010bfae9-5566-4112-9900-334455667788",
+          "rating": 5,
+          "comment": "Amazing",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "6bbb08e9-2233-4455-6677-8899aabbccdd",
+          "rating": 4,
+          "comment": "nice",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "79afc06f-3344-5566-7788-99aabbccddee",
+          "rating": 4,
+          "comment": "good beer",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "3e0aeb0b-4455-6677-8899-aabbccddeeff",
+          "rating": 3,
+          "comment": "Overall excellent beer can't wait to try the dark",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "b210f461-5566-7788-99aa-bbccddeeff00",
+          "rating": 3,
+          "comment": "good easy drinking beer",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "1d94b683-6677-8899-aabb-ccddeeff0011",
+          "rating": 3,
+          "comment": "",
+          "evaluation_style": "EZ"
+        },
+        {
+          "reviewer_id": "bd13e293-7788-99aa-bbcc-ddeeff001122",
+          "rating": 1,
+          "comment": "good",
+          "evaluation_style": "EZ"
+        }
+      ]
+    },
+    {
+      "id": "e1f7dd87-1755-4a24-ae9e-1d68a2bf6cb8",
+      "name": "Steve Sarkisian Pro Evaluation",
+      "style": "German Festbier",
+      "style_category": "4B",
+      "evaluation_style": "PRO",
+      "judge": {
+        "name": "Steve Sarkisian",
+        "rank": "Certified",
+        "bjcp_id": "E1234"
+      },
+      "rubric_scores": {
+        "total": 46,
+        "aroma": 12,
+        "appearance": 3,
+        "flavor": 18,
+        "mouthfeel": 4,
+        "overall": 9
+      },
+      "rank_badge": "World-Class",
+      "faults_detected": ["None"]
+    }
+  ]
+}

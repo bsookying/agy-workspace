@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plate S4 — .env & API Key Security</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .eyebrow { color: var(--amber); border-color: rgba(245, 158, 11, 0.42); }
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+    .env-body {
+      padding: 30px 34px;
+      font-size: 23px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .key-box {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1.5px solid rgba(245, 158, 11, 0.42);
+      margin-top: 12px;
+      word-break: break-all;
+    }
+    .sec-cleanup {
+      padding: 26px 32px;
+      border-radius: 24px;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.12), rgba(15, 23, 42, 0.88), rgba(34, 197, 94, 0.12));
+      border: 1.5px solid rgba(244, 63, 94, 0.36);
+      margin-bottom: 20px;
+    }
+    .sc-head {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FDA4AF;
+      margin-bottom: 16px;
+    }
+    .sc-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .sc-item {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid var(--bd);
+    }
+    .sc-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--c);
+      margin-bottom: 6px;
+    }
+    .sc-desc {
+      font-size: 18px;
+      color: #CBD5E1;
+      line-height: 1.38;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span>STEP 4 • GOOGLE AI STUDIO API KEY &amp; SECRET HYGIENE</div>
+      <div class="title">Lock Your API Key Inside <span class="mono accent-amber">.env</span> &amp; Verify Git</div>
+    </div>
+
+    <div class="top-grid">
+      <!-- TOP LEFT: .env -->
+      <div class="term-window">
+        <div class="term-bar">
+          <div class="term-dots">
+            <span class="term-dot td-red"></span>
+            <span class="term-dot td-amber"></span>
+            <span class="term-dot td-green"></span>
+          </div>
+          <span class="term-title">my_agent/.env</span>
+          <span class="term-badge" style="color:#FBBF24;border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.14);">LOCAL ONLY</span>
+        </div>
+        <div class="term-body env-body">
+          <div class="cmt"># Never commit this file to GitHub</div>
+          <div class="key-box">
+            <span class="fn">GEMINI_API_KEY</span>=<span class="str">"paste_your_api_key_here"</span>
+          </div>
+          <div class="out" style="margin-top:16px;font-family:'Segoe UI',sans-serif;font-size:19px;">
+            Google ADK loads <span class="mono accent-amber">.env</span> automatically at startup.
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP RIGHT: !git status -->
+      <div class="term-window">
+        <div class="term-bar">
+          <div class="term-dots">
+            <span class="term-dot td-red"></span>
+            <span class="term-dot td-amber"></span>
+            <span class="term-dot td-green"></span>
+          </div>
+          <span class="term-title">agy — Verify .env Is Ignored</span>
+          <span class="term-badge" style="color:#4ADE80;border-color:rgba(34,197,94,0.45);background:rgba(34,197,94,0.14);">SAFE</span>
+        </div>
+        <div class="term-body env-body">
+          <div><span class="prompt">agy &gt; </span><span class="cmd">!git status</span></div>
+          <div class="out" style="margin-top:10px;">On branch main</div>
+          <div class="out">Untracked files:</div>
+          <div style="margin-left:20px;color:#38BDF8;">docs/index.md</div>
+          <div style="margin-left:20px;color:#38BDF8;">AGENTS.md</div>
+          <div style="margin-left:20px;color:#38BDF8;">.env.example</div>
+          <div class="ok" style="margin-top:14px;">✓ .env is NOT listed — blocked by .gitignore!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM: SECURITY CLEAN-UP CARD -->
+    <div class="sec-cleanup">
+      <div class="sc-head">SECURITY CLEAN-UP CHECKLIST</div>
+      <div class="sc-cards">
+        <div class="sc-item" style="--c:#38BDF8;--bd:rgba(56,189,248,0.36);">
+          <div class="sc-title">Commit <span class="mono">.env.example</span> Only</div>
+          <div class="sc-desc">Share placeholder variable names so teammates know what to fill in.</div>
+        </div>
+        <div class="sc-item" style="--c:#FB7185;--bd:rgba(244,63,94,0.38);">
+          <div class="sc-title">Delete &amp; Rotate If Leaked</div>
+          <div class="sc-desc">Exposed on screen or in a commit? Revoke immediately in AI Studio and create a new key.</div>
+        </div>
+        <div class="sc-item" style="--c:#4ADE80;--bd:rgba(34,197,94,0.38);">
+          <div class="sc-title">Secret Manager for Prod</div>
+          <div class="sc-desc">Graduate from local <span class="mono">.env</span> to Google Cloud Secret Manager when deploying.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>STEP 4 • ZERO-LEAK API KEY WORKFLOW</span>
+      <span style="color:#FBBF24;">CHECK GIT STATUS BEFORE EVERY PUSH</span>
+    </div>
+  </div>
+</body>
+</html>

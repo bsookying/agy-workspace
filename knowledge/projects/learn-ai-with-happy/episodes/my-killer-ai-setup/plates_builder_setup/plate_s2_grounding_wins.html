@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plate S2 — Grounding Your Notebook: 3 Real Wins</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .canvas {
+      background:
+        radial-gradient(ellipse 850px 550px at 20% 20%, rgba(34, 197, 94, 0.14), transparent 70%),
+        radial-gradient(ellipse 850px 550px at 82% 85%, rgba(56, 189, 248, 0.12), transparent 70%),
+        linear-gradient(160deg, #050811 0%, #09121F 55%, #050811 100%);
+    }
+    .eyebrow { color: var(--emerald); border-color: rgba(34, 197, 94, 0.42); }
+    .wins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+    .win-card {
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .win-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--c);
+      box-shadow: 0 0 28px var(--c);
+    }
+    .w-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      font-size: 30px;
+      font-weight: 900;
+      background: var(--bg);
+      border: 1.5px solid var(--bd);
+      color: var(--c);
+      margin-bottom: 24px;
+    }
+    .w-title {
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .w-desc {
+      font-size: 21px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 26px;
+    }
+    .proof-box {
+      margin-top: auto;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: #070B14;
+      border: 1px solid var(--bd);
+      font-size: 19px;
+      line-height: 1.45;
+      color: #E2E8F0;
+    }
+    .cite-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #4ADE80;
+      font-weight: 800;
+      font-size: 16px;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span>STEP 2 • GEMINI NOTEBOOK (EX-NOTEBOOKLM)</div>
+      <div class="title">Grounding Your Notebook: 3 Real Wins</div>
+      <div class="subtitle">Load your Agent Spec + Official Google ADK Docs before writing a single line of Python</div>
+    </div>
+
+    <div class="wins-grid">
+      <!-- WIN 1 -->
+      <div class="glass-card win-card" style="--c:#22C55E;--bg:rgba(34,197,94,0.14);--bd:rgba(34,197,94,0.38);">
+        <div class="w-num">1</div>
+        <div class="w-title">Stops Guessing</div>
+        <div class="w-desc">AI stops inventing outdated ADK imports or deprecated flags from old training data.</div>
+        <div class="proof-box mono">
+          <span class="cmt"># Grounded in YOUR sources</span><br/>
+          <span class="ok">✓</span> google.adk.agents.Agent<br/>
+          <span class="err">✕</span> <span style="text-decoration:line-through;color:#64748B;">hallucinated_v0_import</span>
+        </div>
+      </div>
+
+      <!-- WIN 2 -->
+      <div class="glass-card win-card" style="--c:#38BDF8;--bg:rgba(56,189,248,0.14);--bd:rgba(56,189,248,0.38);">
+        <div class="w-num">2</div>
+        <div class="w-title">Exact Line Citations</div>
+        <div class="w-desc">Every answer links straight back to the exact paragraph in your spec or official docs.</div>
+        <div class="proof-box">
+          "Run <span class="mono accent-cyan">adk web</span> from the parent directory of your agent package."
+          <span class="cite-pill">[1] ADK Quickstart</span>
+        </div>
+      </div>
+
+      <!-- WIN 3 -->
+      <div class="glass-card win-card" style="--c:#A855F7;--bg:rgba(168,85,247,0.14);--bd:rgba(168,85,247,0.38);">
+        <div class="w-num">3</div>
+        <div class="w-title">Catch Gaps Early</div>
+        <div class="w-desc">Ask Notebook to audit your spec against ADK rules — find missing guardrails in 30 seconds.</div>
+        <div class="proof-box">
+          <span class="warn">⚠ Gap Found:</span> Spec defines URL input, but lacks timeout &amp; fallback handling for 404 pages.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>STEP 2 • SOURCE-GROUNDED KNOWLEDGE</span>
+      <span style="color:#4ADE80;">NEXT: CONNECT THIS NOTEBOOK DIRECTLY TO YOUR TERMINAL</span>
+    </div>
+  </div>
+</body>
+</html>

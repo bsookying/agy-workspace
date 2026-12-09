@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plate H1 — File Chaos</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .canvas {
+      background:
+        radial-gradient(ellipse 800px 500px at 20% 25%, rgba(244, 63, 94, 0.14), transparent 70%),
+        radial-gradient(ellipse 800px 500px at 82% 80%, rgba(245, 158, 11, 0.12), transparent 70%),
+        linear-gradient(160deg, #050811 0%, #0D111E 55%, #050811 100%);
+    }
+    .eyebrow { color: var(--rose); border-color: rgba(244, 63, 94, 0.4); box-shadow: 0 0 24px rgba(244, 63, 94, 0.18); }
+    .chaos-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      margin-bottom: 22px;
+      min-height: 0;
+    }
+    .window-card {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(244, 63, 94, 0.32);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+    .win-bar {
+      height: 52px;
+      background: rgba(30, 41, 59, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+    .win-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .warn-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #FDA4AF;
+    }
+    .file-list {
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+      align-content: center;
+    }
+    .messy-file {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      position: relative;
+    }
+    .messy-file.bad {
+      border-color: rgba(244, 63, 94, 0.42);
+      background: rgba(244, 63, 94, 0.08);
+    }
+    .messy-file.warn-f {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .file-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .ico-py { background: rgba(56, 189, 248, 0.16); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .ico-txt { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .ico-doc { background: rgba(168, 85, 247, 0.16); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .ico-key { background: rgba(244, 63, 94, 0.18); color: #FB7185; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .fname {
+      font-size: 19px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.25;
+      word-break: break-all;
+    }
+    .fmeta {
+      font-size: 15px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .tabs-card {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      border-radius: 24px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 22px 24px;
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .btab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 17px;
+      font-weight: 600;
+      color: #CBD5E1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btab .x { color: #64748B; font-size: 14px; }
+    .btab.hot { border-color: rgba(245, 158, 11, 0.5); color: #FDE68A; }
+    .symptom-card {
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+    .sym-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FDA4AF;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .sym-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .sym-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #FB7185;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span>WHY MOST AI AGENT PROJECTS STALL</div>
+      <div class="title">The Prompt-and-Folder Chaos Trap</div>
+      <div class="subtitle">Without a repeatable workspace, every new agent starts from scratch and breaks on day two</div>
+    </div>
+
+    <div class="chaos-stage">
+      <!-- LEFT: MESSY DESKTOP / DOWNLOADS -->
+      <div class="window-card">
+        <div class="win-bar">
+          <div class="term-dots">
+            <span class="term-dot td-red"></span>
+            <span class="term-dot td-amber"></span>
+            <span class="term-dot td-green"></span>
+            <span class="win-label" style="margin-left:14px;">C:\Users\you\Desktop &amp; Downloads</span>
+          </div>
+          <span class="warn-pill">NO STRUCTURE</span>
+        </div>
+
+        <div class="file-list">
+          <div class="messy-file bad">
+            <div class="file-ico ico-py mono">.PY</div>
+            <div>
+              <div class="fname mono">agent_test_v2_final.py</div>
+              <div class="fmeta">Which version actually worked?</div>
+            </div>
+          </div>
+
+          <div class="messy-file warn-f">
+            <div class="file-ico ico-txt mono">.TXT</div>
+            <div>
+              <div class="fname mono">notes.txt</div>
+              <div class="fmeta">Random prompts + old errors</div>
+            </div>
+          </div>
+
+          <div class="messy-file warn-f">
+            <div class="file-ico ico-doc mono">.DOC</div>
+            <div>
+              <div class="fname mono">prompt_copy.docx</div>
+              <div class="fmeta">Copy-pasted from 4 different chats</div>
+            </div>
+          </div>
+
+          <div class="messy-file bad">
+            <div class="file-ico ico-key mono">KEY</div>
+            <div>
+              <div class="fname mono">api_key_TEMP.txt</div>
+              <div class="fmeta">Plaintext secret on Desktop!</div>
+            </div>
+          </div>
+
+          <div class="messy-file">
+            <div class="file-ico ico-py mono">.PY</div>
+            <div>
+              <div class="fname mono">agent_FINAL_REAL.py</div>
+              <div class="fmeta">Modified 2 weeks ago • broken</div>
+            </div>
+          </div>
+
+          <div class="messy-file">
+            <div class="file-ico ico-txt mono">.ZIP</div>
+            <div>
+              <div class="fname mono">tutorial_files (3).zip</div>
+              <div class="fmeta">No Git • No docs • No tests</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MESSY BROWSER TABS + SYMPTOMS -->
+      <div class="right-col">
+        <div class="tabs-card">
+          <div class="win-bar">
+            <div class="term-dots">
+              <span class="term-dot td-red"></span>
+              <span class="term-dot td-amber"></span>
+              <span class="term-dot td-green"></span>
+              <span class="win-label" style="margin-left:14px;">Browser — 37 Open Tabs</span>
+            </div>
+            <span class="warn-pill" style="color:#FDE68A;border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.14);">CONTEXT LOST</span>
+          </div>
+          <div class="tab-strip">
+            <div class="btab hot">Gemini (Untitled Chat 14) <span class="x">×</span></div>
+            <div class="btab">AI Studio — Copy of Test <span class="x">×</span></div>
+            <div class="btab hot">StackOverflow — pip error <span class="x">×</span></div>
+            <div class="btab">ADK Docs (old tab) <span class="x">×</span></div>
+            <div class="btab">Gemini (Untitled Chat 19) <span class="x">×</span></div>
+            <div class="btab hot">YouTube — Agent Tutorial <span class="x">×</span></div>
+            <div class="btab">Google Drive — Resume_v4 <span class="x">×</span></div>
+            <div class="btab">+ 30 more tabs...</div>
+          </div>
+        </div>
+
+        <div class="glass-card symptom-card">
+          <div class="sym-title">What Happens Every Time</div>
+          <div class="sym-row"><span class="sym-x">✕</span>You re-explain your project to AI from zero</div>
+          <div class="sym-row"><span class="sym-x">✕</span>API keys &amp; broken scripts get mixed together</div>
+          <div class="sym-row"><span class="sym-x">✕</span>Impossible to hand off, test, or scale to Agent #2</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>PART 2 • BUILDER SETUP</span>
+      <span style="color:#FDA4AF;">FIX THE WORKSPACE BEFORE WRITING LINE 1</span>
+    </div>
+  </div>
+</body>
+</html>

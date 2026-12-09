@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plate S5 — Run ADK CLI & Dev Web UI</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .eyebrow { color: var(--emerald); border-color: rgba(34, 197, 94, 0.42); }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .tb-split {
+      padding: 30px 32px;
+      font-size: 22px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+    }
+    .url-box {
+      margin-top: 18px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1.5px solid rgba(34, 197, 94, 0.48);
+      text-align: center;
+      font-size: 27px;
+      font-weight: 800;
+      color: #4ADE80;
+      letter-spacing: 0.01em;
+    }
+    .stop-note {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kbd {
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #0F172A;
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      font-family: 'Cascadia Code', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FBBF24;
+    }
+    .cli-note {
+      margin-top: auto;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #E0F2FE;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span>STEP 5 • TEST LOCALLY IN CLI &amp; BROWSER</div>
+      <div class="title">Run Your Agent: Terminal Check + Live ADK Dev UI</div>
+    </div>
+
+    <div class="split">
+      <!-- LEFT: adk run -->
+      <div class="term-window">
+        <div class="term-bar">
+          <div class="term-dots">
+            <span class="term-dot td-red"></span>
+            <span class="term-dot td-amber"></span>
+            <span class="term-dot td-green"></span>
+          </div>
+          <span class="term-title">1. Quick CLI Sanity Check</span>
+          <span class="term-badge">TERMINAL</span>
+        </div>
+        <div class="term-body tb-split">
+          <div><span class="prompt">agy &gt; </span><span class="cmd">!.venv\Scripts\adk run</span> <span class="arg">my_agent</span></div>
+          <div class="out" style="margin-top:12px;">Running agent my_agent (exit to quit)...</div>
+          <div style="margin-top:14px;"><span class="accent-cyan">[user]:</span> What time is it in Tokyo?</div>
+          <div class="out">[tool] → get_current_time(city="Tokyo")</div>
+          <div class="ok" style="margin-top:8px;">[my_agent]: It is currently 10:30 AM in Tokyo.</div>
+
+          <div class="cli-note">
+            <strong class="accent-cyan">Fast smoke test:</strong> Verifies your <span class="mono">.env</span> key, model call, and tool execution in seconds.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: adk web -->
+      <div class="term-window" style="border-color:rgba(34,197,94,0.45);">
+        <div class="term-bar">
+          <div class="term-dots">
+            <span class="term-dot td-red"></span>
+            <span class="term-dot td-amber"></span>
+            <span class="term-dot td-green"></span>
+          </div>
+          <span class="term-title">2. Visual Dev UI &amp; Trace Inspector</span>
+          <span class="term-badge" style="color:#4ADE80;border-color:rgba(34,197,94,0.45);background:rgba(34,197,94,0.14);">LIVE UI</span>
+        </div>
+        <div class="term-body tb-split">
+          <div><span class="prompt">agy &gt; </span><span class="cmd">!.venv\Scripts\adk web</span></div>
+          <div class="out" style="margin-top:12px;">INFO: Started ADK Web Server</div>
+          <div class="out">INFO: Open the dev UI in your browser:</div>
+
+          <div class="url-box mono">http://127.0.0.1:8000</div>
+
+          <div class="out" style="margin-top:16px;font-family:'Segoe UI',sans-serif;font-size:19px;">
+            Inspect live tool calls, token traces, events &amp; chat history visually.
+          </div>
+
+          <div class="stop-note">
+            <span>Done testing? Stop the local server anytime:</span>
+            <span class="kbd">Ctrl + C</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>STEP 5 • LIVE LOCAL VERIFICATION</span>
+      <span style="color:#4ADE80;">YOUR FIRST GOOGLE ADK AGENT IS LIVE!</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "propertiesInDocument": "visible",
+  "showLineNumber": true,
+  "strictLineBreaks": false,
+  "readableLineLength": true,
+  "userIgnoreFilters": [
+    "scripts/",
+    "toolkit/scripts/",
+    "toolkit/templates/",
+    "model_study.jsonl"
+  ]
+}

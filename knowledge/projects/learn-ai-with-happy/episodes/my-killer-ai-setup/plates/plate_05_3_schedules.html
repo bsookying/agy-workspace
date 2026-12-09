@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plate 05 — 3 Weekly Scheduled Actions</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .url-pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      color: #7DD3FC;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .cap-pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1.5px solid rgba(34, 197, 94, 0.4);
+      color: #86EFAC;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .calendar-card {
+      flex: 1;
+      padding: 34px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cal-header {
+      display: grid;
+      grid-template-columns: 160px repeat(7, 1fr);
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .day-col {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #94A3B8;
+    }
+    .cal-row {
+      display: grid;
+      grid-template-columns: 160px repeat(7, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .cal-row:last-child { border-bottom: none; }
+    .time-cell {
+      font-size: 24px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+    .time-sub {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .slot-empty {
+      height: 112px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+    .slot-active {
+      height: 112px;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg);
+      border: 1.5px solid var(--bd);
+      box-shadow: 0 0 32px var(--glow);
+    }
+    .slot-span-all {
+      grid-column: 2 / span 7;
+      height: 112px;
+      border-radius: 18px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.22), rgba(16, 185, 129, 0.14), rgba(34, 197, 94, 0.22));
+      border: 1.5px solid rgba(34, 197, 94, 0.55);
+      box-shadow: 0 0 36px rgba(34, 197, 94, 0.16);
+    }
+    .slot-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #F8FAFC;
+      line-height: 1.15;
+    }
+    .slot-desc {
+      font-size: 16px;
+      color: #CBD5E1;
+      margin-top: 5px;
+    }
+    .daily-dots {
+      display: flex;
+      gap: 12px;
+    }
+    .daily-dot {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86EFAC;
+      font-size: 15px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header" style="margin-bottom:26px;">
+      <div class="eyebrow"><span class="dot"></span>PILLAR 1 • GEMINI SCHEDULED ACTIONS</div>
+      <div class="title">3 Schedules That Run on Autopilot</div>
+    </div>
+
+    <div class="top-meta">
+      <div class="url-pill mono">gemini.google.com/scheduled</div>
+      <div class="cap-pill">UP TO 10 ACTIVE SCHEDULES ON PRO</div>
+    </div>
+
+    <div class="glass-card calendar-card">
+      <div class="cal-header">
+        <div class="day-col" style="text-align:left;">TIME</div>
+        <div class="day-col" style="color:#38BDF8;">MON</div>
+        <div class="day-col">TUE</div>
+        <div class="day-col">WED</div>
+        <div class="day-col" style="color:#38BDF8;">THU</div>
+        <div class="day-col" style="color:#F59E0B;">FRI</div>
+        <div class="day-col">SAT</div>
+        <div class="day-col">SUN</div>
+      </div>
+
+      <!-- ROW 1: MON & THU 8:00 AM -->
+      <div class="cal-row">
+        <div>
+          <div class="time-cell mono">8:00 AM</div>
+          <div class="time-sub accent-cyan">MON &amp; THU</div>
+        </div>
+        <div class="slot-active" style="--bg:rgba(56,189,248,0.18);--bd:rgba(56,189,248,0.55);--glow:rgba(56,189,248,0.2);">
+          <div class="slot-title">AI Job Scout</div>
+          <div class="slot-desc">Top roles &amp; skills</div>
+        </div>
+        <div class="slot-empty"></div>
+        <div class="slot-empty"></div>
+        <div class="slot-active" style="--bg:rgba(56,189,248,0.18);--bd:rgba(56,189,248,0.55);--glow:rgba(56,189,248,0.2);">
+          <div class="slot-title">AI Job Scout</div>
+          <div class="slot-desc">Fresh hiring pulse</div>
+        </div>
+        <div class="slot-empty"></div>
+        <div class="slot-empty"></div>
+        <div class="slot-empty"></div>
+      </div>
+
+      <!-- ROW 2: DAILY 8:30 AM -->
+      <div class="cal-row">
+        <div>
+          <div class="time-cell mono">8:30 AM</div>
+          <div class="time-sub accent-emerald">EVERY DAY</div>
+        </div>
+        <div class="slot-span-all">
+          <div>
+            <div class="slot-title" style="font-size:28px;">2-Minute Morning Recap</div>
+            <div class="slot-desc" style="font-size:20px;">Quick daily quiz on yesterday's notes so new concepts actually stick</div>
+          </div>
+          <div class="daily-dots">
+            <span class="daily-dot">7 DAYS / WK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: FRI 5:00 PM -->
+      <div class="cal-row">
+        <div>
+          <div class="time-cell mono">5:00 PM</div>
+          <div class="time-sub accent-amber">FRIDAY</div>
+        </div>
+        <div class="slot-empty"></div>
+        <div class="slot-empty"></div>
+        <div class="slot-empty"></div>
+        <div class="slot-empty"></div>
+        <div class="slot-active" style="grid-column: 6 / span 3; --bg:rgba(245,158,11,0.18);--bd:rgba(245,158,11,0.6);--glow:rgba(245,158,11,0.2); padding: 18px 28px;">
+          <div class="slot-title" style="font-size:26px;">Weekly Win Summary</div>
+          <div class="slot-desc" style="font-size:19px;">Auto-recaps your momentum, completed tasks &amp; next week's focus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

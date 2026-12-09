@@ -1,0 +1,1011 @@
+{
+  "episode_id": "builder_setup_google_ai_pro_adk",
+  "title": "5 Steps to Set Up Google AI Pro for Building AI Agents",
+  "channel": "Learn AI with Happy (@learnaiwithhappy)",
+  "default_voice": "en-US-Chirp3-HD-Puck",
+  "stepper": [
+    "1. Gemini Skill",
+    "2. Gemini Notebook",
+    "3. OKF + nlm + Skill",
+    "4. AI Studio",
+    "5. Google ADK"
+  ],
+  "beats": [
+    {
+      "id": "01_hook_chaos",
+      "step_idx": -1,
+      "badge": "THE CHAOS TRAP  •  START HERE",
+      "title": "Most AI Folders Turn Into Chaos.",
+      "subtitle": "Random test files, lost prompts, and messy folders break your AI.",
+      "bullets": [
+        "Scattered agent_test_v2_final.py and notes.txt on the Desktop",
+        "Half-finished prompts lost across old browser tabs",
+        "Messy folders that even your AI coding tool cannot understand"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_h1_file_chaos.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Look at most people's computer after a few weeks of messing around with AI. Random test files all over the Desktop, half-finished prompts lost in old browser tabs, and messy folders that nobody—not even your AI coding tool—can make sense of."
+    },
+    {
+      "id": "02_hook_okf",
+      "step_idx": -1,
+      "badge": "THE MISSING PIECE  •  OKF",
+      "title": "Keep Your AI in Order With OKF.",
+      "subtitle": "Clean project folders + plain Markdown files ready for GitHub.",
+      "bullets": [
+        "Open Knowledge Format (OKF) keeps AI context structured",
+        "One clean agents/ folder holding each project's docs/ and code",
+        "Turn chaos into portfolio-ready GitHub agent projects"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_h2_messy_vs_okf.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "The missing piece that keeps your AI in order is a simple documentation format called Open Knowledge Format—or OKF—and in a minute I'll show you how pairing clean project folders with just a couple of plain Markdown files turns that chaos into organized agent projects you can actually put on GitHub to show off your skills."
+    },
+    {
+      "id": "03_hook_five_steps",
+      "step_idx": -1,
+      "badge": "GOOGLE AI PRO  •  5-STEP SETUP",
+      "title": "Five Steps From Idea to Live Agent.",
+      "subtitle": "Your exact repeatable setup before Lab 1 begins.",
+      "bullets": [
+        "Use your Google AI Pro subscription to build real AI agents from scratch",
+        "From rough idea and build plan to a live traced agent on your machine",
+        "Repeatable 5-step workflow for every upcoming lab"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_h3_five_steps_map.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "In this series, we're taking your Google AI Pro subscription and using it to build real, working AI agents from scratch. Before we build our first agent in Lab 1, I'm going to walk you through the exact five-step setup we'll use for every lab—from turning a rough idea into a real plan, all the way to running your first live agent on your own computer."
+    },
+    {
+      "id": "04_hook_prereq_s1_intro",
+      "step_idx": 0,
+      "badge": "STEP 1 OF 5  •  GEMINI SKILL",
+      "title": "Plan Your Agent With a Gemini Skill.",
+      "subtitle": "Prereq: GitHub + Antigravity CLI, then start with a solid plan.",
+      "bullets": [
+        "Prereq: watch the GitHub + Antigravity CLI install video linked below",
+        "Create a reusable Skill inside Gemini at gemini.google.com",
+        "Google recently renamed Gemini Gems to Skills"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_h3_five_steps_map.png",
+          "focus": [0.22, 0.5, 1.05],
+          "weight": 0.6
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_s1_gemini_skills.png",
+          "kicker": "STEP 1 • GEMINI.GOOGLE.COM",
+          "caption": "Gemini Skills (Formerly Gems)",
+          "focus": [0.5, 0.48, 1.08],
+          "weight": 1.4
+        }
+      ],
+      "narration": "Quick heads up: if you haven't set up GitHub or installed the Antigravity CLI yet, watch my quick install video linked in the description first, then come right back here. Every working agent starts with a solid plan—not guessing at code. In this step, we're creating a reusable Skill inside Gemini at gemini.google.com—formerly called Gems—that asks focused questions to build your Agent Build Plan."
+    },
+    {
+      "id": "05_s1_three_build_methods",
+      "step_idx": 0,
+      "badge": "STEP 1  •  THREE BUILD PATHS",
+      "title": "One Clear Plan. Three Ways to Build.",
+      "subtitle": "Command line, Antigravity IDE, or Google AI Studio—same plan.",
+      "bullets": [
+        "Built on Google AI Studio and Google's Agent Development Kit",
+        "Upcoming episodes cover CLI, Antigravity IDE, and AI Studio builds",
+        "Starting with the same clear plan keeps every build on track"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s1_three_build_methods.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "There are plenty of ways to build an AI agent. In this series, we're focused on leveraging Google AI Studio and Google's Agent Development Kit—and across the upcoming episodes, we'll show you how to build agents from the command line, inside the Antigravity IDE, and right from Google AI Studio itself. No matter which method you choose, starting with the same clear plan is what keeps your build on track."
+    },
+    {
+      "id": "06_s1_planner_problem",
+      "step_idx": 0,
+      "badge": "STEP 1  •  QUESTION 1 OF 6",
+      "title": "Interview Like an Experienced Engineer.",
+      "subtitle": "Start with the real problem, the user, and what a win looks like.",
+      "bullets": [
+        "Copy-paste Agent Planner Skill prompt is in the GitHub repo",
+        "Asks 2-3 focused questions at a time across 6 simple areas",
+        "Q1: Who is it for, what manual task hurts, and what is a real win?"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "clip",
+          "src": "media/clip_s1_planner_skill_qa.mp4",
+          "kicker": "AGENT PLANNER SKILL",
+          "caption": "2-3 Focused Questions at a Time",
+          "weight": 1.0
+        }
+      ],
+      "narration": "I put the exact copy-paste prompt for our Agent Planner Skill in the repo linked below. Whenever you have an idea for an agent, you open this Skill and it interviews you like an experienced engineer—two or three questions at a time—across six simple things. First, the problem and the user: who is this agent actually for, what annoying manual task are they doing today, and what does a real win look like?"
+    },
+    {
+      "id": "07_s1_inputs_outputs",
+      "step_idx": 0,
+      "badge": "STEP 1  •  QUESTION 2 OF 6",
+      "title": "Define Exact Inputs & Outputs.",
+      "subtitle": "A clean one-page result beats a random wall of text.",
+      "bullets": [
+        "Specify exact inputs (e.g., job posting link + resume PDF)",
+        "Define the exact structured output you expect back",
+        "Example: clean one-page interview prep sheet vs. wall of text"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s1_inputs_outputs.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Second, inputs and outputs: what goes into the agent—for example, a job posting link and your resume PDF—and what exact result comes back—like a clean one-page interview prep sheet instead of a random wall of text?"
+    },
+    {
+      "id": "08_s1_data_vs_tools",
+      "step_idx": 0,
+      "badge": "STEP 1  •  QUESTION 3 OF 6",
+      "title": "Data Sources vs. Python Tools.",
+      "subtitle": "Separate what the agent reads from what the agent runs.",
+      "bullets": [
+        "Data sources: PDFs, Google Docs, or spreadsheets the agent reads",
+        "Tools: Python functions the agent runs (web fetch, DB, API)",
+        "Keeping them separate makes your architecture crystal clear"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s1_data_vs_tools.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Third, what the agent reads versus what the agent does. People mix these up all the time. Data sources are things your agent reads, like PDFs, Google Docs, or a spreadsheet. Tools are actual Python functions your agent runs, like grabbing a webpage, looking up a database, or calling an API."
+    },
+    {
+      "id": "09_s1_single_vs_multi",
+      "step_idx": 0,
+      "badge": "STEP 1  •  QUESTION 4 OF 6",
+      "title": "Start With One Simple Agent.",
+      "subtitle": "90% of great v1 agents need 1 agent and 2-4 focused tools.",
+      "bullets": [
+        "Faster, cheaper, and way easier to debug than multi-agent graphs",
+        "Give one focused agent 2 to 4 clean tools first",
+        "Split into multiple agents only when rules or permissions differ"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "clip",
+          "src": "media/clip_s1_planner_skill_qa.mp4",
+          "start_sec": 3.0,
+          "kicker": "QUESTION 4 • ARCHITECTURE",
+          "caption": "1 Agent + 2-4 Focused Tools",
+          "weight": 1.2
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_s1_three_build_methods.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 0.8
+        }
+      ],
+      "narration": "Fourth, one agent or multiple agents: ninety percent of great first versions should start as one simple agent with two to four focused tools—it's faster, cheaper, and way easier to debug. You only split into multiple agents when different jobs genuinely need different rules or permissions."
+    },
+    {
+      "id": "10_s1_guardrails",
+      "step_idx": 0,
+      "badge": "STEP 1  •  QUESTION 5 OF 6",
+      "title": "Plan Guardrails & Failure Modes.",
+      "subtitle": "Think ahead about how agents actually break in the real world.",
+      "bullets": [
+        "Bad tool arguments or confident wrong answers on tool errors",
+        "Prompt injection from hidden text inside a webpage",
+        "Retry loops + human approval before risky actions"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s1_guardrails_dod.png",
+          "focus": [0.35, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Fifth, guardrails and failure modes: thinking ahead about how agents actually break—like making up bad arguments, returning a confident wrong answer when a tool fails, getting tricked by hidden text inside a webpage, or getting stuck in a retry loop—and adding simple safety rules so a human approves risky actions."
+    },
+    {
+      "id": "11_s1_dod_export",
+      "step_idx": 0,
+      "badge": "STEP 1  •  QUESTION 6 & EXPORT",
+      "title": "3 Test Prompts & Export to Drive.",
+      "subtitle": "Prove it works, then save your Build Plan straight to Google Drive.",
+      "bullets": [
+        "Write 3 exact test prompts: normal, messy edge case, polite refusal",
+        "Skill outputs your complete, structured Agent Build Plan",
+        "Click Export to Docs to save straight to Google Drive"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s1_guardrails_dod.png",
+          "focus": [0.68, 0.5, 1.05],
+          "weight": 0.9
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_s1_export_drive.png",
+          "kicker": "SAVE TO GOOGLE DRIVE",
+          "caption": "Click Export to Docs",
+          "focus": [0.5, 0.5, 1.08],
+          "weight": 1.2
+        }
+      ],
+      "narration": "And sixth, how you know it's done: writing down three exact test prompts—one normal test, one messy edge-case test, and one test where the agent should politely say no—so you can prove it actually works. When the interview finishes, the Skill writes out a clean Agent Build Plan. Click Export to Docs, and it saves straight to your Google Drive."
+    },
+    {
+      "id": "12_s2_notebook_grounding",
+      "step_idx": 1,
+      "badge": "STEP 2 OF 5  •  GEMINI NOTEBOOK",
+      "title": "Ground Your Plan in Gemini Notebook.",
+      "subtitle": "Lock the AI onto trusted sources before writing a line of code.",
+      "bullets": [
+        "Open Gemini Notebook (formerly NotebookLM) at notebook.google.com",
+        "Grounding locks the AI to your exact trusted sources",
+        "Stops the AI from guessing from random internet posts"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s2_grounding_wins.png",
+          "focus": [0.5, 0.45, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Next, open Gemini Notebook—you probably know it by its older name, NotebookLM. Before we write any code, we want to ground our notebook—which just means locking the AI onto our own trusted sources instead of letting it guess from random internet posts."
+    },
+    {
+      "id": "13_s2_grounding_wins",
+      "step_idx": 1,
+      "badge": "STEP 2  •  THREE REAL WINS",
+      "title": "Why Source Grounding Saves Hours.",
+      "subtitle": "Zero outdated blog posts, direct citations, and early gap checks.",
+      "bullets": [
+        "Stops outdated blog posts from breaking your agent code",
+        "Every answer links back to the exact line in your sources",
+        "Catch missing pieces in minutes instead of hours of debugging"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s2_grounding_wins.png",
+          "focus": [0.5, 0.55, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "That gives us three real wins: First, it stops the AI from guessing or mixing in outdated blog posts that break your code. Second, every answer comes with direct citations back to the exact line in your sources. And third, it lets you catch missing pieces in your plan in minutes instead of hours of debugging later."
+    },
+    {
+      "id": "14_s2_source_drive",
+      "step_idx": 1,
+      "badge": "STEP 2  •  DATA SOURCE 1",
+      "title": "Add Your Build Plan From Drive.",
+      "subtitle": "Pull your Step 1 Agent Build Plan straight into the notebook.",
+      "bullets": [
+        "Create a new notebook for your agent",
+        "Click + Add sources on the left and choose Google Drive",
+        "Select your Agent Build Plan document from Step 1"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_s2_add_sources_drive.png",
+          "kicker": "DATA SOURCE 1 • GOOGLE DRIVE",
+          "caption": "Add Your Agent Build Plan",
+          "focus": [0.48, 0.48, 1.08],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Create a new notebook for your agent, and let's add two exact data sources. Data Source One is your Agent Build Plan, sitting right in your Google Drive from Step 1. Click plus Add sources on the left, choose Google Drive, and select your Build Plan document."
+    },
+    {
+      "id": "15_s2_source_web",
+      "step_idx": 1,
+      "badge": "STEP 2  •  DATA SOURCE 2",
+      "title": "Add Official ADK & Gemini Docs.",
+      "subtitle": "Ground your notebook in adk.dev and ai.google.dev/gemini-api/docs.",
+      "bullets": [
+        "Official Agent Development Kit docs at adk.dev",
+        "Official Gemini API docs at ai.google.dev/gemini-api/docs",
+        "Click + Add sources -> Website and paste both URLs"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_s2_add_sources_web.png",
+          "kicker": "DATA SOURCE 2 • WEBSITE",
+          "caption": "Paste Official ADK & Gemini URLs",
+          "focus": [0.5, 0.48, 1.08],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Data Source Two is Google's official documentation—specifically the Agent Development Kit docs at adk.dev and the Gemini API docs at ai.google.dev/gemini-api/docs, both linked in the description below. Click plus Add sources, choose Website, and paste those URLs right in."
+    },
+    {
+      "id": "16_s2_mindmap_activity",
+      "step_idx": 1,
+      "badge": "STEP 2  •  ACTIVITY 1: MIND MAP",
+      "title": "Mind Map & Branch Drill-Down.",
+      "subtitle": "Turn your Build Plan + ADK docs into a clickable visual tree.",
+      "bullets": [
+        "Run 3 quick hands-on activities in the Studio panel on the right",
+        "Click Mind Map instead of reading 100 pages top to bottom",
+        "Turns your Build Plan and official ADK docs into a clickable tree"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "clip",
+          "src": "media/clip_s2_mindmap_activity.mp4",
+          "kicker": "STUDIO • ACTIVITY 1",
+          "caption": "Interactive Visual Mind Map",
+          "weight": 1.0
+        }
+      ],
+      "narration": "Once both sources are loaded, don't just stare at them—run these three quick hands-on activities in the Studio panel on the right. Activity One—Mind Map and Branch Drill-Down: instead of reading a hundred pages top to bottom, click Mind Map. It turns your Build Plan and the official ADK docs into a clickable visual tree."
+    },
+    {
+      "id": "16b_s2_mindmap_drilldown",
+      "step_idx": 1,
+      "badge": "STEP 2  •  PIN CITED PATTERNS",
+      "title": "Click a Node & Save to Note.",
+      "subtitle": "Ask for exact ADK patterns and edge cases with direct citations.",
+      "bullets": [
+        "Click a node like Tools or Guardrails in the Mind Map",
+        "Ask for exact ADK patterns and missing edge cases in chat",
+        "Click Save to note to pin your cited architecture answers"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "clip",
+          "src": "media/clip_s2_mindmap_activity.mp4",
+          "start_sec": 4.0,
+          "kicker": "BRANCH DRILL-DOWN",
+          "caption": "Ask Chat & Save to Note",
+          "weight": 1.0
+        }
+      ],
+      "narration": "Click on one node—like Tools or Guardrails—and ask in the chat: Based on my Build Plan and the official ADK docs, what exact pattern should I use here, and am I missing any edge cases? When you get a cited answer, click Save to note to pin it."
+    },
+    {
+      "id": "17_s2_reports_audio",
+      "step_idx": 1,
+      "badge": "STEP 2  •  ACTIVITIES 2 & 3",
+      "title": "Technical Reports & Audio Overview.",
+      "subtitle": "Generate a clean briefing and a 5-minute walkthrough to go.",
+      "bullets": [
+        "Activity 2: Reports merges your Build Plan with official ADK refs",
+        "Activity 3: Audio Overview turns your design into a 5-min listen",
+        "Lock the architecture into your head for coding and interviews"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_s2_studio_reports_audio.png",
+          "kicker": "STUDIO • ACTIVITIES 2 & 3",
+          "caption": "Reports & Audio Overview",
+          "focus": [0.55, 0.48, 1.08],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Activity Two—Technical Briefing with Reports: click Reports to generate a clean technical summary merging your Build Plan with exact official ADK references. And Activity Three—Learn on the Move with Audio Overview: click Audio Overview to turn your own agent design into a five-minute walkthrough you can listen to away from your desk—awesome for locking the architecture into your head and explaining it in interviews."
+    },
+    {
+      "id": "18_s3_okf_intro",
+      "step_idx": 2,
+      "badge": "STEP 3 OF 5  •  OKF FOLDER STRUCTURE",
+      "title": "Organize Your Folder With OKF.",
+      "subtitle": "Keep your coding AI fast and stop burning through your quota.",
+      "bullets": [
+        "OKF is a simple Markdown format: headers + index.md + log.md",
+        "Coding AI finds exact context fast without scanning everything",
+        "Every agent gets its own clean folder with 4 small files"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_okf_folder.png",
+          "focus": [0.5, 0.46, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Now let's set up your computer so your coding AI stays fast, organized, and stops burning through your quota. First, clean project folders paired with Open Knowledge Format—or OKF. Don't let the name sound fancy; OKF is just a simple Markdown documentation format—structured headers plus an index.md map and a log.md journal—so your coding AI can find exact context fast without digging through every file."
+    },
+    {
+      "id": "19_s3_docs_index_log",
+      "step_idx": 2,
+      "badge": "STEP 3  •  DOCS MAP & JOURNAL",
+      "title": "docs/index.md & docs/log.md",
+      "subtitle": "Give your AI a table of contents and a running session journal.",
+      "bullets": [
+        "docs/index.md: short table of contents so AI reads only what it needs",
+        "docs/log.md: running journal of what you built today",
+        "Tomorrow your AI reads the top of log.md and resumes instantly"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_okf_folder.png",
+          "focus": [0.42, 0.52, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Each agent gets its own clean folder with four small files: docs/index.md—a short table of contents so your coding AI reads only the files it needs instead of digging through your whole computer. And docs/log.md—a simple running journal of what you built today so when you come back tomorrow, your AI reads the top of that file and knows exactly where you left off."
+    },
+    {
+      "id": "20_s3_agents_gitignore",
+      "step_idx": 2,
+      "badge": "STEP 3  •  PROJECT RULES & .GITIGNORE",
+      "title": "AGENTS.md & Day-One .gitignore.",
+      "subtitle": "Separate project rules from global rules and block .env immediately.",
+      "bullets": [
+        "AGENTS.md holds project-specific rules like how to run tests",
+        "Kept separate from personal global settings in ~/.gemini/GEMINI.md",
+        ".gitignore blocks .env on day one so keys never hit GitHub"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_okf_folder.png",
+          "focus": [0.58, 0.58, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "AGENTS.md—rules for just this project, like how to run tests, kept separate from your personal global settings in ~/.gemini/GEMINI.md. And .gitignore blocking your .env file on day one—so your private API keys never get uploaded to GitHub by mistake."
+    },
+    {
+      "id": "21_s3_nlm_install",
+      "step_idx": 2,
+      "badge": "STEP 3  •  CONNECT NLM MCP",
+      "title": "Wire Gemini Notebook Into Antigravity.",
+      "subtitle": "Use ! commands inside agy to install and configure nlm.",
+      "bullets": [
+        "Community tool: nlm (notebooklm-mcp-cli) — zero copy-pasting",
+        "!pip install notebooklm-mcp-cli installs the CLI",
+        "!nlm setup add antigravity wires it into Antigravity automatically"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_nlm_install.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Second, let's connect your Gemini Notebook straight to Antigravity CLI so you never have to copy and paste from the browser. We use a free community tool called nlm—notebooklm-mcp-cli. You don't even have to leave Antigravity to set it up—just type an exclamation mark in your agy prompt to run shell commands directly, one step at a time: !pip install notebooklm-mcp-cli installs the tool, and !nlm setup add antigravity wires it into your Antigravity configuration automatically."
+    },
+    {
+      "id": "22_s3_nlm_login_verify",
+      "step_idx": 2,
+      "badge": "STEP 3  •  NLM LOGIN & VERIFY",
+      "title": "Sign In Once & Verify Your Notebooks.",
+      "subtitle": "Run !nlm login, !nlm login --check, and !nlm notebook list.",
+      "bullets": [
+        "!nlm login opens Chrome — sign in and wait for terminal confirmation",
+        "Don't close the Chrome window early while session saves",
+        "!nlm login --check and !nlm notebook list confirm live connection"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_nlm_auth_check.png",
+          "focus": [0.5, 0.48, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "!nlm login is the one interactive step—a Chrome browser window will pop open automatically. Sign into your Google account just like normal and wait a few seconds; don't close the window early. Once it saves your session, you'll see a confirmation back in your terminal. Finally, run !nlm login --check and !nlm notebook list. When you see your actual Gemini Notebooks listed right there in the terminal, you know the connection is live."
+    },
+    {
+      "id": "23_s3_nlm_ai_safety",
+      "step_idx": 2,
+      "badge": "STEP 3  •  NLM SYNTAX & SAFETY",
+      "title": "!nlm --ai & Consumer Notebook Hygiene.",
+      "subtitle": "Teach Antigravity exact syntax and keep company secrets out.",
+      "bullets": [
+        "!nlm --ai prints the full command guide so agy never guesses",
+        "Community-built tool using browser login — not enterprise API",
+        "Never upload private company secrets; keep --confirm checks on"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_nlm_auth_check.png",
+          "focus": [0.5, 0.56, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "You can also run !nlm --ai to print the full command guide so Antigravity knows the exact syntax without guessing. One quick note: nlm is a community-built tool that uses your browser login, not an official Google enterprise API—so never upload private company secrets to consumer notebooks, and keep the --confirm safety checks on."
+    },
+    {
+      "id": "24_s3_skill_anatomy",
+      "step_idx": 2,
+      "badge": "STEP 3  •  ANTIGRAVITY SKILL",
+      "title": "Build Your First Antigravity Skill.",
+      "subtitle": "One plain Markdown file with a header, safety rules, and checklist.",
+      "bullets": [
+        "Save at ~/.gemini/antigravity-cli/skills/adk-agent-bootstrap/SKILL.md",
+        "Part 1: Short header with name & description for auto-triggering",
+        "Part 2: Safety rules — never commit .env, verify ADK docs first"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_skill_anatomy.png",
+          "focus": [0.5, 0.44, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Third—instead of typing the same long setup instructions every time you start a new agent—let's build your first reusable Antigravity Skill at ~/.gemini/antigravity-cli/skills/adk-agent-bootstrap/SKILL.md. An Antigravity Skill is just a plain Markdown file with three parts: a short header at the top with a name and description, so Antigravity automatically knows when to use it."
+    },
+    {
+      "id": "24b_s3_skill_rules_checklist",
+      "step_idx": 2,
+      "badge": "STEP 3  •  RULES & CHECKLIST",
+      "title": "Safety Rules & Repeatable Checklist.",
+      "subtitle": "Ground every build in Gemini Notebook and verify before finishing.",
+      "bullets": [
+        "Never commit .env and show the plan before editing files",
+        "Check your Gemini Notebook for real ADK code instead of guessing",
+        "Repeatable checklist: pull Build Plan, create docs/, setup & test"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_skill_anatomy.png",
+          "focus": [0.5, 0.58, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Next, safety rules: never commit .env, always check your Gemini Notebook for real ADK code instead of guessing, and show you the plan before editing files. And third, your repeatable checklist: pull your Build Plan from Gemini Notebook, create the docs files, set up the agent folder and tests, and walk you through verifying it works."
+    },
+    {
+      "id": "25_s3_skill_symmetry",
+      "step_idx": 2,
+      "badge": "STEP 3  •  BROWSER + TERMINAL SYMMETRY",
+      "title": "Plan in Gemini. Build in Antigravity.",
+      "subtitle": "Dual-pool Gemini + Claude models and built-in slash commands.",
+      "bullets": [
+        "Gemini Skill plans every agent consistently in the browser",
+        "Antigravity Skill builds every agent consistently in the terminal",
+        "Google AI Pro unlocks Gemini + Claude pools + /antigravity-guide, /context, /compact"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s3_skill_symmetry.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Look how clean that is: your Gemini Skill in the browser helps you plan every agent consistently, and your Antigravity Skill in the terminal helps you build every agent consistently. Open agy in any empty folder, name your notebook in one sentence, and remember—your Google AI Pro plan gives you both Gemini and Claude models inside Antigravity on separate quota pools, plus /antigravity-guide, /context, and /compact whenever you need them."
+    },
+    {
+      "id": "26_s4_aistudio_sandbox",
+      "step_idx": 3,
+      "badge": "STEP 4 OF 5  •  GOOGLE AI STUDIO",
+      "title": "Test Prompts First in AI Studio.",
+      "subtitle": "Your fast browser sandbox at aistudio.google.com.",
+      "bullets": [
+        "Pick a Gemini model on the right before writing Python",
+        "Open System instructions to test how your agent should behave",
+        "Iterate on prompts in seconds right in the browser"
+      ],
+      "accent": "#F97316",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_s4_aistudio_sys_inst.png",
+          "kicker": "STEP 4 • AISTUDIO.GOOGLE.COM",
+          "caption": "Test System Instructions Live",
+          "focus": [0.5, 0.48, 1.08],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Next, open Google AI Studio at aistudio.google.com. AI Studio is your quick testing sandbox in the browser. Before writing Python, you can pick a Gemini model on the right, open System instructions to test how you want your agent to behave, and try out prompts right away."
+    },
+    {
+      "id": "27_s4_apikey_create",
+      "step_idx": 3,
+      "badge": "STEP 4  •  GET YOUR API KEY",
+      "title": "Generate Your Key & Paste Into .env.",
+      "subtitle": "Click Get API key bottom-left, create a key, and save it locally.",
+      "bullets": [
+        "Click Get API key in the bottom-left corner of Google AI Studio",
+        "Click Create API key (select or create a Google Cloud project)",
+        "Paste GEMINI_API_KEY=\"paste_your_api_key_here\" into local .env"
+      ],
+      "accent": "#F97316",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_s4_aistudio_apikey.png",
+          "kicker": "GOOGLE AI STUDIO",
+          "caption": "Get API Key -> Create API Key",
+          "focus": [0.5, 0.5, 1.08],
+          "weight": 1.0
+        }
+      ],
+      "narration": "When you're ready to connect your local code to Google AI Studio, follow these exact steps: click the Get API key icon in the bottom-left corner of Google AI Studio, click Create API key, select or create a Google Cloud project if it prompts you, and copy the key it generates. Open the .env file inside your project folder and paste GEMINI_API_KEY with your real key."
+    },
+    {
+      "id": "28_s4_git_status_hygiene",
+      "step_idx": 3,
+      "badge": "STEP 4  •  HONEST SECURITY NOTE",
+      "title": "Verify .gitignore & Local Key Hygiene.",
+      "subtitle": "Fast for local labs—never commit or screenshot a real key.",
+      "bullets": [
+        "Run !git status in agy and verify .env is NOT tracked",
+        "Local .env is fast for learning, not best practice for production",
+        "Only commit a blank .env.example template to GitHub"
+      ],
+      "accent": "#F97316",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s4_env_security.png",
+          "focus": [0.5, 0.45, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Back in your agy terminal, run !git status and verify that .env does NOT show up as a tracked file—meaning .gitignore is doing its job. Now, one honest security note: pasting an API key straight into a local .env file is the fastest way to get learning on your own machine, but it is not best security practice for real production apps. Never screenshot or paste your real key into a chat or commit—only commit a blank .env.example template to GitHub."
+    },
+    {
+      "id": "28b_s4_rotate_prod",
+      "step_idx": 3,
+      "badge": "STEP 4  •  ROTATE & PRODUCTION",
+      "title": "Rotate Leaked Keys & Use Secret Managers.",
+      "subtitle": "Graduate from plaintext .env to OS keychain or cloud secrets.",
+      "bullets": [
+        "Accidentally leaked a key? Delete and rotate it immediately",
+        "Go right back to Get API key in Google AI Studio",
+        "Production apps: use OS keychain or a cloud secret manager"
+      ],
+      "accent": "#F97316",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s4_env_security.png",
+          "focus": [0.5, 0.58, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "If you ever accidentally leak a key, go right back to Get API key in Google AI Studio and delete and rotate it immediately. And when you graduate from local labs to real production deployments, move keys out of plaintext .env files and into your OS keychain or a cloud secret manager."
+    },
+    {
+      "id": "29_s5_adk_overview",
+      "step_idx": 4,
+      "badge": "STEP 5 OF 5  •  GOOGLE ADK",
+      "title": "Prove Your Setup Works End to End.",
+      "subtitle": "Install google-adk, wire your Step 4 key, and run a live test.",
+      "bullets": [
+        "Install Google's free, open-source Agent Development Kit (google-adk)",
+        "Generate a real starter agent and wire in your Step 4 API key",
+        "Lock in a 100% verified foundation with live tool-call traces"
+      ],
+      "accent": "#06B6D4",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s5_adk_install.png",
+          "focus": [0.5, 0.44, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "In this final step, we're not just installing a library—we are proving that your entire agent development setup works end to end. We'll install Google's free, open-source Agent Development Kit, generate a real starter agent, wire in your Google AI Studio API key from Step 4, and run a live test with a local browser dashboard so you're 100% verified and ready for Lab 1."
+    },
+    {
+      "id": "30_s5_adk_install",
+      "step_idx": 4,
+      "badge": "STEP 5  •  3 TERMINAL COMMANDS",
+      "title": "Create venv, Install ADK & Scaffold.",
+      "subtitle": "Run these three ! commands right inside your agy terminal.",
+      "bullets": [
+        "!python -m venv .venv — isolated Python environment",
+        "!.venv\\Scripts\\pip install google-adk — installs Google ADK",
+        "!.venv\\Scripts\\adk create my_agent — creates agent.py, __init__.py, .env"
+      ],
+      "accent": "#06B6D4",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s5_adk_install.png",
+          "focus": [0.5, 0.56, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Stay right inside your agy terminal and run these ! commands one step at a time: !python -m venv .venv creates a clean, isolated Python environment inside your project folder so packages never clash. !.venv\\Scripts\\pip install google-adk installs Google's Agent Development Kit directly into that environment. And !.venv\\Scripts\\adk create my_agent scaffolds your starter agent folder with agent.py, __init__.py, and .env."
+    },
+    {
+      "id": "31_s5_agent_py_run",
+      "step_idx": 4,
+      "badge": "STEP 5  •  AGENT.PY & ADK RUN",
+      "title": "Inspect agent.py & Run Terminal Check.",
+      "subtitle": "Plain Python tool + root_agent verified with adk run.",
+      "bullets": [
+        "Verify GEMINI_API_KEY is in my_agent\\.env (hidden by .gitignore)",
+        "Normal Python function tool + plain-English docstring -> root_agent",
+        "Run !.venv\\Scripts\\adk run my_agent for a quick terminal chat check"
+      ],
+      "accent": "#06B6D4",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_s5_agent_py.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.1
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_s5_adk_run.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 0.9
+        }
+      ],
+      "narration": "Make sure your GEMINI_API_KEY from Step 4 is inside my_agent\\.env and hidden by .gitignore, then open my_agent\\agent.py. You write a normal Python function as a tool, describe what it does in plain English, and hand it to your main root_agent. Next, run !.venv\\Scripts\\adk run my_agent to chat with your agent right inside the terminal and confirm your API key connects cleanly."
+    },
+    {
+      "id": "32_s5_adk_web_trace",
+      "step_idx": 4,
+      "badge": "STEP 5  •  ADK WEB TRACE PANEL",
+      "title": "Inspect Live Tool Calls in adk web.",
+      "subtitle": "Open http://127.0.0.1:8000 and watch the Trace Panel light up.",
+      "bullets": [
+        "Run !.venv\\Scripts\\adk web -> open http://127.0.0.1:8000",
+        "Pick my_agent and send a prompt that triggers your Python tool",
+        "Watch the Trace Panel light up live (Ctrl+C in terminal to stop)"
+      ],
+      "accent": "#06B6D4",
+      "shots": [
+        {
+          "type": "clip",
+          "src": "media/clip_s5_adk_web_trace.mp4",
+          "kicker": "LOCAL ADK WEB • 127.0.0.1:8000",
+          "caption": "Live Tool-Call Trace Panel",
+          "weight": 1.0
+        }
+      ],
+      "narration": "Now for the full visual trace check: run !.venv\\Scripts\\adk web and open http://127.0.0.1:8000 in your browser. Pick my_agent from the dropdown and send a prompt that triggers your tool. Watch the Trace Panel light up with the exact tool call, inputs, and response in real time—press Ctrl+C to stop the server. Congratulations—your entire Google AI Pro agent development setup is officially live and verified."
+    },
+    {
+      "id": "33_wrapup_engineering",
+      "step_idx": 5,
+      "badge": "WRAP-UP  •  REAL ENGINEERING HABITS",
+      "title": "Your CI/CD Pipeline for AI Agents.",
+      "subtitle": "Why local engineering ownership beats a browser-only sandbox.",
+      "bullets": [
+        "AI Studio is great for browser prototyping (covered in a future episode)",
+        "Local setup gives you GitHub code, unit-tested tools, and live traces",
+        "Reusable Skills act like a repeatable CI/CD pipeline for every agent"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_w1_studio_vs_pipeline.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Now you might be asking: can't I just build an agent directly inside Google AI Studio? Yes—and we'll show you that in an upcoming episode. We set up this five-step method first because building locally with real engineering habits makes you a dramatically stronger builder: version-controlled GitHub code, unit-tested Python tools, API-key hygiene, live execution traces, and reusable Skills that act like your own repeatable CI/CD pipeline for agent development."
+    },
+    {
+      "id": "34_wrapup_recap",
+      "step_idx": 5,
+      "badge": "WRAP-UP  •  5-STEP RECAP",
+      "title": "Your Complete 5-Step Builder Stack.",
+      "subtitle": "Gemini Skill -> Gemini Notebook -> OKF + nlm -> AI Studio -> ADK.",
+      "bullets": [
+        "1. Gemini Skill (Build Plan) -> 2. Gemini Notebook (Official Docs)",
+        "3. OKF Folder + nlm + Antigravity Skill (Consistent Builds)",
+        "4. Google AI Studio (API Key) -> 5. Google ADK (Live Trace)"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_w2_five_step_recap.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Look at the complete five-step setup ready on your machine: your Gemini Skill turns ideas into Build Plans in Google Drive; Gemini Notebook combines your plan with official docs; your organized folder, nlm tool, and Antigravity Skill keep every build grounded; Google AI Studio gives you fast testing and your GEMINI_API_KEY; and Google's Agent Development Kit runs and traces your live agent."
+    },
+    {
+      "id": "35_wrapup_lab1",
+      "step_idx": 5,
+      "badge": "NEXT UP  •  LAB 1",
+      "title": "Push Clean Code & Join Lab 1!",
+      "subtitle": "Both Skill templates + all 6 official links are in the GitHub repo.",
+      "bullets": [
+        "Grab both Skill templates, folder guide & official links below",
+        "Push your clean setup to GitHub without .env",
+        "Next up: Lab 1 — build your first real portfolio agent from scratch"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_w2_five_step_recap.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 0.9
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_h3_five_steps_map.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Everything from today—both Skill templates, the folder guide, and all official Google doc links—is in the GitHub repo linked below. Push your clean setup to GitHub without .env, and I'll see you in Lab 1, where we build our first real portfolio agent from scratch. Grab a drink, and let's build!"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "bs_short_01_five_step_setup",
+      "badge": "GOOGLE AI PRO SETUP",
+      "title": "5 Steps to Build\nReal AI Agents.",
+      "bullets": [
+        "1. Gemini Skill -> Build Plan in Drive",
+        "2. Gemini Notebook -> Official ADK Docs",
+        "3. OKF Folder + nlm + Antigravity Skill",
+        "4-5. AI Studio Key -> Live ADK Trace"
+      ],
+      "accent": "#F59E0B",
+      "narration": "Stop letting AI experiments turn your Desktop into chaos. Here is the exact five-step Google AI Pro setup for building real AI agents from scratch: plan with a reusable Gemini Skill, ground your plan in Gemini Notebook with official ADK docs, organize with OKF plus the nlm bridge and an Antigravity Skill, grab your key in AI Studio, and verify a live tool trace with Google ADK. Full walkthrough and free templates on Learn AI with Happy."
+    },
+    {
+      "id": "bs_short_02_data_vs_tools",
+      "badge": "AI AGENT ARCHITECTURE",
+      "title": "Data Sources vs.\nAgent Tools.",
+      "bullets": [
+        "Data Sources: PDFs, Docs, Sheets (READ)",
+        "Tools: Python functions (RUN)",
+        "Start v1 with 1 agent + 2-4 focused tools",
+        "Write 3 exact test prompts before coding"
+      ],
+      "accent": "#38BDF8",
+      "narration": "Most new AI agent builders mix up two things on day one: what the agent reads versus what the agent does. Data sources are files your agent reads, like PDFs, Google Docs, or spreadsheets. Tools are actual Python functions your agent runs, like fetching a webpage or calling an API. Keep v1 simple: one focused agent, two to four tools, and three exact test prompts before you write a single line of code. Full five-step setup linked below."
+    },
+    {
+      "id": "bs_short_03_nlm_adk_trace",
+      "badge": "TERMINAL TO TRACE",
+      "title": "Verify Your First\nADK Agent Live.",
+      "bullets": [
+        "!nlm setup add antigravity -> live docs",
+        "!python -m venv .venv -> isolated env",
+        "!.venv\\Scripts\\adk create my_agent",
+        "!.venv\\Scripts\\adk web -> Trace Panel"
+      ],
+      "accent": "#06B6D4",
+      "narration": "Want to prove your AI agent setup actually works end to end in sixty seconds? Stay inside Antigravity CLI, create an isolated Python virtual environment, install google-adk, scaffold your starter agent, and run adk web. Open localhost port eight thousand, trigger your Python tool, and watch the Trace Panel light up with every input and output in real time. Full five-step Google AI Pro setup on Learn AI with Happy."
+    }
+  ],
+  "thumbnail": {
+    "filename": "builder_setup_google_ai_pro_adk_thumbnail_1280x720.png",
+    "accent": "#F59E0B",
+    "badge_big": "5 STEPS",
+    "kicker": "GOOGLE AI PRO",
+    "headline": "AGENT BUILDER SETUP",
+    "cards": [
+      {
+        "label": "Gemini Skill",
+        "accent": "#38BDF8"
+      },
+      {
+        "label": "Gemini Notebook",
+        "accent": "#22C55E"
+      },
+      {
+        "label": "OKF + nlm",
+        "accent": "#A855F7"
+      },
+      {
+        "label": "AI Studio",
+        "accent": "#F97316"
+      },
+      {
+        "label": "Google ADK",
+        "accent": "#06B6D4"
+      }
+    ],
+    "footer": "GOOGLE AGENT DEV FROM SCRATCH  •  @learnaiwithhappy"
+  },
+  "metadata": {
+    "youtube_title": "5 Steps to Set Up Google AI Pro for Building AI Agents (OKF + Gemini Notebook + ADK)",
+    "description": "Most people's computer turns into chaos after a few weeks of experimenting with AI—random test files on the Desktop, lost prompts in old browser tabs, and messy folders even your coding AI can't understand.\n\nIn this Setup Episode launching our Google Agent Development from Scratch lab series, I walk you through the exact 5-step Google AI Pro setup we'll use for every lab—from turning a rough idea into a clean Agent Build Plan all the way to verifying a live, traced Google ADK agent on your own computer:\n\n1. Plan Your Agent With a Reusable Gemini Skill (formerly Gems) & Export to Google Drive\n2. Ground Your Plan in Gemini Notebook (formerly NotebookLM) With Official ADK & Gemini Docs\n3. Organize With Open Knowledge Format (OKF), Connect nlm MCP Bridge & Build Your First Antigravity Skill\n4. Test System Instructions & Grab Your API Key in Google AI Studio (Plus Honest Key Hygiene)\n5. Install Google ADK, Build Your Starter Agent & Verify Live Tool Traces in adk web\n\nPrerequisite: If you haven't set up GitHub or installed the Antigravity CLI yet, watch the quick install video first, then come right back here!\n\n--- OFFICIAL DOCUMENTATION LINKS & STARTER RESOURCES ---\n1. Starter Repo (Gemini Agent Planner Skill + Antigravity Bootstrap Skill + Guides): https://github.com/bsookying/learn-ai-with-happy\n2. Google Agent Development Kit (ADK) Docs: https://google.github.io/adk-docs/ · https://adk.dev\n3. Google AI Studio & Gemini API Docs: https://ai.google.dev/gemini-api/docs\n4. Google Antigravity Docs & Skills Lab: https://antigravity.google/docs/projects/ · https://www.skills.google/focuses/163036\n5. Gemini Notebook (formerly NotebookLM) Help Center: https://support.google.com/gemininotebook/\n6. Community nlm Gemini Notebook CLI & MCP Bridge: https://github.com/jacob-bd/gemini-notebook-mcp-cli\n\n--- CHAPTERS (Verify against final Master render) ---\n00:00 Stop AI Folder Chaos With OKF\n00:35 Step 1: Plan Your Agent With a Reusable Gemini Skill\n02:15 Step 2: Ground Your Plan in Gemini Notebook (NotebookLM)\n03:55 Step 3: OKF Folders, nlm MCP Bridge & Antigravity Skill\n06:30 Step 4: Google AI Studio, API Key & Security Hygiene\n07:45 Step 5: Install Google ADK & Verify Live Tool Traces\n09:25 Wrap-Up: Your CI/CD Pipeline for AI Agents & Next Up Lab 1\n\nGrab a drink, and let's build!",
+    "tags": [
+      "Google AI Pro",
+      "Google ADK",
+      "Agent Development Kit",
+      "AI Agents",
+      "Build AI Agents from Scratch",
+      "Gemini Skills",
+      "Gemini Notebook",
+      "NotebookLM",
+      "Google Antigravity",
+      "Antigravity CLI",
+      "Antigravity Skills",
+      "Open Knowledge Format",
+      "OKF",
+      "nlm MCP",
+      "Google AI Studio",
+      "Learn AI with Happy"
+    ],
+    "chapters": [
+      "00:00 Stop AI Folder Chaos With OKF",
+      "00:35 Step 1: Plan Your Agent With a Reusable Gemini Skill",
+      "02:15 Step 2: Ground Your Plan in Gemini Notebook (NotebookLM)",
+      "03:55 Step 3: OKF Folders, nlm MCP Bridge & Antigravity Skill",
+      "06:30 Step 4: Google AI Studio, API Key & Security Hygiene",
+      "07:45 Step 5: Install Google ADK & Verify Live Tool Traces",
+      "09:25 Wrap-Up: Your CI/CD Pipeline for AI Agents & Next Up Lab 1"
+    ],
+    "pinned_comment": "All 6 official links plus both copy-paste Skill templates (Gemini Agent Planner Skill + Antigravity Bootstrap Skill) are in the GitHub repo linked in the description! Once your adk web Trace Panel lights up cleanly, push your clean folder to GitHub (without .env!) and drop a comment with what agent you want to build first in Lab 1.",
+    "shorts_descriptions": {
+      "bs_short_01_five_step_setup": "Stop letting AI experiments turn your Desktop into chaos. Here's the exact 5-step Google AI Pro setup (Gemini Skill -> Gemini Notebook -> OKF + nlm + Antigravity Skill -> AI Studio -> Google ADK). Full walkthrough & free templates on @learnaiwithhappy! #GoogleAIPro #GoogleADK #AIAgents #Antigravity #LearnAIwithHappy",
+      "bs_short_02_data_vs_tools": "Data Sources (what your agent reads) vs. Tools (Python functions your agent runs). Keep v1 simple with 1 agent, 2-4 focused tools, and 3 exact test prompts. Full 5-step setup on @learnaiwithhappy! #AIAgents #GoogleADK #AgentArchitecture #LearnAIwithHappy",
+      "bs_short_03_nlm_adk_trace": "Prove your AI agent setup works end to end in 60 seconds with Google ADK + adk web live tool traces! Full 5-step Google AI Pro builder setup on @learnaiwithhappy. #GoogleADK #Python #AIAgents #Antigravity #LearnAIwithHappy"
+    },
+    "end_screen_bridge": "Next Up: Lab 1 — Build Your First Real Portfolio AI Agent From Scratch (Google ADK + Antigravity)"
+  }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plate H3 — 5-Step Setup Roadmap</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    .eyebrow { color: var(--cyan); border-color: rgba(56, 189, 248, 0.4); }
+    .roadmap {
+      display: grid;
+      grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;
+      align-items: stretch;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+    .step-card {
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--c);
+      box-shadow: 0 0 24px var(--c);
+    }
+    .s-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      font-size: 26px;
+      font-weight: 900;
+      background: var(--bg);
+      border: 1.5px solid var(--bd);
+      color: var(--c);
+      margin-bottom: 18px;
+    }
+    .s-phase {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c);
+      margin-bottom: 8px;
+    }
+    .s-title {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: #F8FAFC;
+    }
+    .s-desc {
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .s-out {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid var(--bd);
+      font-size: 17px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prereq-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 30px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1.5px solid rgba(245, 158, 11, 0.38);
+      margin-bottom: 20px;
+    }
+    .prereq-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .prereq-tag {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #FDE68A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .prereq-right {
+      font-size: 19px;
+      font-weight: 700;
+      color: #38BDF8;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span>THE 5-STEP BUILDER ROADMAP</div>
+      <div class="title">5 Steps to Set Up Google AI Pro for AI Agents</div>
+    </div>
+
+    <div class="roadmap">
+      <!-- STEP 1 -->
+      <div class="glass-card step-card" style="--c:#38BDF8;--bg:rgba(56,189,248,0.14);--bd:rgba(56,189,248,0.36);">
+        <div class="s-num">1</div>
+        <div class="s-phase">PLAN</div>
+        <div class="s-title">Gemini Skill</div>
+        <div class="s-desc">Design your agent spec, inputs, outputs, tools &amp; guardrails in the browser.</div>
+        <div class="s-out">Output: Agent Spec Doc</div>
+      </div>
+
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <!-- STEP 2 -->
+      <div class="glass-card step-card" style="--c:#22C55E;--bg:rgba(34,197,94,0.14);--bd:rgba(34,197,94,0.36);">
+        <div class="s-num">2</div>
+        <div class="s-phase">GROUND</div>
+        <div class="s-title">Gemini Notebook</div>
+        <div class="s-desc">Load official ADK docs + your spec for citation-backed, zero-guesswork answers.</div>
+        <div class="s-out">Output: Grounded Brain</div>
+      </div>
+
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <!-- STEP 3 -->
+      <div class="glass-card step-card" style="--c:#A855F7;--bg:rgba(168,85,247,0.14);--bd:rgba(168,85,247,0.36);">
+        <div class="s-num">3</div>
+        <div class="s-phase">STRUCTURE</div>
+        <div class="s-title">OKF + nlm + Agy Skill</div>
+        <div class="s-desc">Create clean OKF folders, connect NotebookLM CLI, and add an Antigravity build skill.</div>
+        <div class="s-out">Output: Builder Workspace</div>
+      </div>
+
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <!-- STEP 4 -->
+      <div class="glass-card step-card" style="--c:#F59E0B;--bg:rgba(245,158,11,0.14);--bd:rgba(245,158,11,0.36);">
+        <div class="s-num">4</div>
+        <div class="s-phase">CONNECT</div>
+        <div class="s-title">Google AI Studio</div>
+        <div class="s-desc">Generate your Gemini API key and lock it safely inside a git-ignored <span class="mono">.env</span> file.</div>
+        <div class="s-out">Output: Secured API Key</div>
+      </div>
+
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+      <!-- STEP 5 -->
+      <div class="glass-card step-card" style="--c:#F43F5E;--bg:rgba(244,63,94,0.14);--bd:rgba(244,63,94,0.36);">
+        <div class="s-num">5</div>
+        <div class="s-phase">LAUNCH</div>
+        <div class="s-title">Google ADK</div>
+        <div class="s-desc">Install ADK in a Python <span class="mono">.venv</span>, scaffold <span class="mono">my_agent</span>, and launch the live dev UI.</div>
+        <div class="s-out">Output: Live Local Agent</div>
+      </div>
+    </div>
+
+    <div class="prereq-banner">
+      <div class="prereq-left">
+        <span class="prereq-tag">SEPARATE SETUP VIDEO</span>
+        <span>Need GitHub, Python, or <span class="mono accent-cyan">agy</span> CLI installed first? Watch the dedicated install walkthrough linked below.</span>
+      </div>
+      <div class="prereq-right">LINK IN DESCRIPTION →</div>
+    </div>
+
+    <div class="footer-bar">
+      <span>GOOGLE AI PRO • BUILDER EDITION</span>
+      <span style="color:#38BDF8;">PLAN → GROUND → STRUCTURE → CONNECT → LAUNCH</span>
+    </div>
+  </div>
+</body>
+</html>

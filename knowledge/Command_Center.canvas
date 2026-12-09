@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"hdr_node","type":"text","x":-480,"y":-440,"width":1240,"height":110,"color":"6","text":"# Unified OKF Command Center — AGY CLI + Free Obsidian ($0)\nDrag, zoom, and click any card below. Every repo card opens live Markdown synced directly with Git."},
+		{"id":"excalidraw_node","type":"file","file":"learn-ai-with-happy/diagrams/agy_obsidian_okf_architecture.excalidraw.md","x":140,"y":-290,"width":620,"height":470,"color":"4"},
+		{"id":"series_node","type":"file","file":"learn-ai-with-happy/obsidian_killer_setup_series.md","x":-480,"y":-290,"width":580,"height":470,"color":"3"},
+		{"id":"repo_app","type":"file","file":"projects/beerjudgemobilev1/index.md","x":-480,"y":230,"width":290,"height":230,"color":"1"},
+		{"id":"repo_mkt","type":"file","file":"projects/marketing/index.md","x":-165,"y":230,"width":290,"height":230,"color":"5"},
+		{"id":"repo_web","type":"file","file":"projects/website/index.md","x":150,"y":230,"width":290,"height":230,"color":"6"},
+		{"id":"repo_qa","type":"file","file":"projects/automation-testing/index.md","x":465,"y":230,"width":295,"height":230,"color":"4"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"excalidraw_node","fromSide":"bottom","toNode":"repo_app","toSide":"top","color":"1"},
+		{"id":"e2","fromNode":"excalidraw_node","fromSide":"bottom","toNode":"repo_mkt","toSide":"top","color":"5"},
+		{"id":"e3","fromNode":"excalidraw_node","fromSide":"bottom","toNode":"repo_web","toSide":"top","color":"6"},
+		{"id":"e4","fromNode":"excalidraw_node","fromSide":"bottom","toNode":"repo_qa","toSide":"top","color":"4"}
+	]
+}

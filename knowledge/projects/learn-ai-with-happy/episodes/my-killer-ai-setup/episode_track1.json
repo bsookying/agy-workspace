@@ -1,0 +1,978 @@
+{
+  "episode_id": "track1_google_ai_ecosystem",
+  "title": "You're Only Using 10% of Google AI (Master Google AI Pro — Part 1, Zero Code!)",
+  "channel": "Learn AI with Happy (@learnaiwithhappy)",
+  "default_voice": "en-US-Chirp3-HD-Puck",
+  "stepper": [
+    "1. Gemini Web Hub",
+    "2. Gemini Notebook",
+    "3. AI Studio",
+    "4. Gemini Live"
+  ],
+  "beats": [
+    {
+      "id": "01_hook_iceberg",
+      "step_idx": -1,
+      "badge": "THE 10% TRAP  •  START HERE",
+      "title": "You're Only Using 10% of Google AI.",
+      "subtitle": "Most people stay stuck in the tiny chat box above the waterline.",
+      "bullets": [
+        "One chat box -> one quick question -> close the tab",
+        "90% of your Google AI Pro ecosystem sits beneath the surface",
+        "Zero code required to unlock the entire stack today"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "image",
+          "src": "media/illus_hook_iceberg.png",
+          "kicker": "THE 10% TRAP",
+          "caption": "Only 10% Above Water",
+          "focus": [0.5, 0.45, 1.08],
+          "weight": 1.1
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_01_10_vs_100.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.0
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_home.png",
+          "kicker": "GEMINI WEB",
+          "caption": "More Than a Chat Box",
+          "focus": [0.5, 0.48, 1.16],
+          "highlight": [0.22, 0.42, 0.56, 0.16],
+          "weight": 0.9
+        }
+      ],
+      "narration": "Look at this iceberg. If you only open Gemini to type a quick question and close the tab, you're using ten percent of Google AI—while ninety percent of your subscription sits untouched beneath the surface."
+    },
+    {
+      "id": "02_hook_four_pillars",
+      "step_idx": -1,
+      "badge": "PART 1 OF 2  •  ZERO CODE REQUIRED",
+      "title": "Four Pillars. Zero Code.",
+      "subtitle": "Daily Brief, 10 Schedules, Gemini Notebook, AI Studio & Live.",
+      "bullets": [
+        "Pillar 1: Gemini Web Hub (Canvas, Daily Brief & 10 Schedules)",
+        "Pillar 2: Gemini Notebook (Mind Maps & Audio Overviews)",
+        "Pillar 3 & 4: Google AI Studio + Gemini Live Voice"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_02_four_pillars.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 1.2
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_daily_brief.png",
+          "kicker": "AUTOPILOT BRIEFING",
+          "caption": "Morning Brief on Autopilot",
+          "focus": [0.48, 0.42, 1.14],
+          "weight": 0.9
+        },
+        {
+          "type": "clip",
+          "src": "media/clip_gemini_notebook_mindmap.mp4",
+          "kicker": "GEMINI NOTEBOOK",
+          "caption": "Interactive Visual Mind Maps",
+          "weight": 1.0
+        }
+      ],
+      "narration": "Today in Part One, I'll walk you through all four everyday pillars—from morning briefings on autopilot to interactive Mind Maps—with zero code. Wait until Pillar Two when we drop seven official Google docs into one notebook."
+    },
+    {
+      "id": "03_web_intro_formula",
+      "step_idx": 0,
+      "badge": "PILLAR 1 OF 4  •  GEMINI WEB HUB",
+      "title": "Turn Gemini Into Your Daily OS.",
+      "subtitle": "Start with the 3-Part Prompt Formula: Context + Goal + Constraints.",
+      "bullets": [
+        "Context: Who you are and what you're working on",
+        "Goal: Exact output format (table, checklist, 2 drafts)",
+        "Constraints: Plain English + ask 2 clarifying questions first"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_home.png",
+          "kicker": "PILLAR 1 • GEMINI WEB",
+          "caption": "Your Daily AI Hub",
+          "focus": [0.5, 0.45, 1.14],
+          "highlight": [0.22, 0.42, 0.56, 0.16],
+          "weight": 0.9
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_03_prompt_formula.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.3
+        }
+      ],
+      "narration": "Pillar One starts right here at gemini dot google dot com. Before touching a single advanced toggle, upgrade what you type into this box with the three-part formula on screen: give it Context on who you are, the exact Goal like a comparison table or two email drafts, and Constraints—plain English, ask me two clarifying questions first. That one habit delivers ten-x sharper answers overnight."
+    },
+    {
+      "id": "04_web_deep_research",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  DEEP RESEARCH",
+      "title": "Stop Opening 30 Browser Tabs.",
+      "subtitle": "Deep Research fans out across dozens of live sites for you.",
+      "bullets": [
+        "Plans a multi-step research strategy before searching",
+        "Reads dozens of live web pages and cross-checks facts",
+        "Exports a structured, cited report straight to Google Docs"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_home.png",
+          "kicker": "PILLAR 1 • DEEP RESEARCH",
+          "caption": "Select Deep Research Tool",
+          "focus": [0.42, 0.56, 1.22],
+          "highlight": [0.28, 0.50, 0.24, 0.10],
+          "weight": 0.8
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_deep_research.png",
+          "kicker": "DEEP RESEARCH",
+          "caption": "Multi-Page Cited Report",
+          "focus": [0.52, 0.44, 1.15],
+          "highlight": [0.18, 0.18, 0.64, 0.58],
+          "weight": 1.4
+        }
+      ],
+      "narration": "Next, stop doing heavy research inside a tiny chat bubble. Click Deep Research right beneath the prompt bar. Instead of juggling thirty browser tabs to compare career paths, software tools, or a big purchase, watch Gemini map a multi-step plan, scan dozens of live sites, cross-check the facts, and hand you a cited report ready to export straight to Google Docs."
+    },
+    {
+      "id": "05_web_canvas",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  CANVAS",
+      "title": "Edit Side-by-Side Inside Canvas.",
+      "subtitle": "Isolate and rewrite one paragraph without blowing up the draft.",
+      "bullets": [
+        "Clean split-screen document editor right next to chat",
+        "Highlight ONE paragraph of a resume, email, or proposal",
+        "Tighten tone, length, or clarity on the fly in real time"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_canvas.png",
+          "kicker": "PILLAR 1 • CANVAS",
+          "caption": "Split-Screen Document Workspace",
+          "focus": [0.62, 0.42, 1.14],
+          "highlight": [0.45, 0.15, 0.50, 0.72],
+          "weight": 0.9
+        },
+        {
+          "type": "clip",
+          "src": "media/clip_gemini_canvas.mp4",
+          "kicker": "LIVE CANVAS EDIT",
+          "caption": "Isolate One Paragraph Live",
+          "weight": 1.4
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_canvas.png",
+          "kicker": "PRECISION CONTROL",
+          "caption": "Refine Without Full Rewrites",
+          "focus": [0.65, 0.36, 1.22],
+          "highlight": [0.48, 0.26, 0.44, 0.22],
+          "weight": 0.8
+        }
+      ],
+      "narration": "Right next to Deep Research sits Canvas—turn this on for every resume, proposal, or tricky email. Look how Canvas splits the screen into a clean live document editor. Watch as we highlight just this one paragraph and ask Gemini to tighten the punch—it rewrites that exact section in place without blowing away the rest of your draft or forcing a full regenerate."
+    },
+    {
+      "id": "06_web_connected_apps",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  CONNECTED APPS",
+      "title": "Connect Your Google Workspace.",
+      "subtitle": "Stop copy-pasting between Gmail, Drive, Docs, and Calendar.",
+      "bullets": [
+        "Flip on Connected Apps in Gemini settings in two clicks",
+        "Summarize messy Gmail threads or Drive folders directly",
+        "Cross-check Calendar dates and Docs in one sentence"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_connected_apps.png",
+          "kicker": "PILLAR 1 • CONNECTED APPS",
+          "caption": "Connect Google Workspace",
+          "focus": [0.5, 0.42, 1.14],
+          "highlight": [0.20, 0.22, 0.60, 0.42],
+          "weight": 1.1
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_connected_apps.png",
+          "kicker": "TWO-CLICK SETUP",
+          "caption": "Gmail, Drive, Docs & Calendar",
+          "focus": [0.55, 0.55, 1.20],
+          "highlight": [0.22, 0.45, 0.56, 0.28],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Now open Settings and flip on Connected Apps right here. Stop wasting ten minutes copying emails and Google Docs into chat. With these switches enabled, Gemini pulls live context straight from Gmail, Drive, Docs, and Calendar—so you can summarize a chaotic thread or check next week's schedule in one sentence."
+    },
+    {
+      "id": "07_web_gems",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  REUSABLE GEMS",
+      "title": "Build Reusable Gems (Rule of Three).",
+      "subtitle": "Repeat a prompt 3x a week? Save it as a 1-click Gem.",
+      "bullets": [
+        "Rule of Three: repeat 3x/week -> save as a reusable Gem",
+        "Voice-Note Cleaner -> messy thoughts to priority action list",
+        "Interview Coach -> 1 question at a time + honest critique"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_04_rule_of_three_gems.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.1
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_gems.png",
+          "kicker": "PILLAR 1 • GEMS",
+          "caption": "1-Click Reusable AI Personas",
+          "focus": [0.50, 0.44, 1.16],
+          "highlight": [0.20, 0.24, 0.60, 0.46],
+          "weight": 1.1
+        }
+      ],
+      "narration": "Pair Connected Apps with Gems using the Rule of Three. Whenever you repeat the same instructions three times a week—like turning messy voice notes into a priority list, or rehearsing tough interview questions—save it inside the Gem Manager right here. One click gives you the exact same persona and rules every time."
+    },
+    {
+      "id": "08_web_daily_brief",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  GEMINI DAILY BRIEF",
+      "title": "Meet Gemini Daily Brief.",
+      "subtitle": "An executive assistant briefing you before your first coffee.",
+      "bullets": [
+        "Enable Personal Intelligence + Memory + Workspace Apps",
+        "Splits your morning into 'Top of mind' & 'Looking ahead'",
+        "Surfaces urgent follow-ups and deadlines automatically"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_daily_brief.png",
+          "kicker": "PILLAR 1 • DAILY BRIEF",
+          "caption": "Top of Mind & Looking Ahead",
+          "focus": [0.50, 0.38, 1.14],
+          "highlight": [0.20, 0.18, 0.60, 0.34],
+          "weight": 1.1
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_daily_brief.png",
+          "kicker": "PERSONAL INTELLIGENCE",
+          "caption": "Executive Morning Triage",
+          "focus": [0.50, 0.62, 1.20],
+          "highlight": [0.20, 0.52, 0.60, 0.32],
+          "weight": 1.1
+        }
+      ],
+      "narration": "Here is the feature almost nobody has turned on yet: Gemini Daily Brief. Once Personal Intelligence, Memory, and your Workspace apps are linked, look at what greets you before your first coffee. Gemini splits your morning into Top of Mind—urgent items needing action right now—and Looking Ahead—upcoming deadlines and meetings—like an executive assistant triaging your entire day."
+    },
+    {
+      "id": "09_web_scheduled_actions",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  SCHEDULED ACTIONS",
+      "title": "10 Recurring Prompts on Autopilot.",
+      "subtitle": "Manage every schedule at gemini.google.com/scheduled.",
+      "bullets": [
+        "Google AI Pro runs up to 10 active recurring schedules",
+        "Write a great prompt once -> runs daily or weekly automatically",
+        "Pause, edit, or inspect runs from one clean dashboard"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_scheduled.png",
+          "kicker": "PILLAR 1 • SCHEDULED ACTIONS",
+          "caption": "Up to 10 Active Schedules",
+          "focus": [0.50, 0.38, 1.15],
+          "highlight": [0.18, 0.18, 0.64, 0.36],
+          "weight": 1.1
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_scheduled.png",
+          "kicker": "AUTOPILOT DASHBOARD",
+          "caption": "gemini.google.com/scheduled",
+          "focus": [0.50, 0.58, 1.18],
+          "highlight": [0.18, 0.48, 0.64, 0.30],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Right alongside Daily Brief is Gemini Scheduled Actions—bookmark this dashboard at gemini dot google dot com slash scheduled. On Google AI Pro, you can run up to ten active recurring schedules at once. Write a strong prompt once, pick the days and times, and Gemini runs it on autopilot even on your busiest workdays."
+    },
+    {
+      "id": "10_web_schedule_ideas",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  3 SCHEDULES TO SET UP TODAY",
+      "title": "Build Effortless Daily AI Habits.",
+      "subtitle": "Stop relying on willpower—let Gemini nudge you automatically.",
+      "bullets": [
+        "Mon & Thu 8 AM: AI Job Scout -> top roles & hiring skills",
+        "Daily 8:30 AM: 2-Minute Recap -> quick quiz on yesterday",
+        "Friday 5 PM: Weekly Win Summary -> tracks real momentum"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_05_3_schedules.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.3
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_scheduled.png",
+          "kicker": "SET ONCE, RUN WEEKLY",
+          "caption": "Habits Without Willpower",
+          "focus": [0.48, 0.45, 1.14],
+          "weight": 0.9
+        }
+      ],
+      "narration": "Steal these three schedules straight from this weekly timeline today. Monday and Thursday at eight AM: an AI Job Scout tracking the exact skills hiring managers want. Every morning at eight-thirty: a two-minute quiz on yesterday's notes so concepts actually stick. And Friday at five PM: a Weekly Win Summary showing your real momentum compounding without relying on willpower."
+    },
+    {
+      "id": "11_web_pro_bonus",
+      "step_idx": 0,
+      "badge": "PILLAR 1  •  GOOGLE AI PRO HIDDEN BONUS",
+      "title": "One Subscription, Way More Power.",
+      "subtitle": "$19.99/mo unlocks Gemini + Claude 5.5 inside Antigravity.",
+      "bullets": [
+        "Higher limits across Gemini Web, Deep Research & Notebook",
+        "Unlocks Google Antigravity with BOTH Gemini and Claude models",
+        "Runs inside Google Antigravity (not standalone Claude Code CLI)"
+      ],
+      "accent": "#38BDF8",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_06_pro_dual_pool.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.3
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_09_part2_bridge.png",
+          "focus": [0.5, 0.5, 1.05],
+          "weight": 0.8
+        }
+      ],
+      "narration": "Quick hidden bonus before Pillar Two: your nineteen-ninety-nine-a-month Google AI Pro plan also unlocks Google Antigravity—giving you both Gemini and Claude Sonnet and Opus five-point-five inside Google Antigravity, though not the standalone Claude Code CLI, under that same subscription. Remember that, because we wire that terminal layer in Part Two."
+    },
+    {
+      "id": "12_nb_intro_sources",
+      "step_idx": 1,
+      "badge": "PILLAR 2 OF 4  •  GEMINI NOTEBOOK (EX-NOTEBOOKLM)",
+      "title": "Learn Anything 3x Faster.",
+      "subtitle": "Source-grounded answers + 2-click Google Workspace imports.",
+      "bullets": [
+        "Gemini Notebook (formerly NotebookLM) cites exact passages",
+        "Grounded strictly in YOUR PDFs, links, videos & Google Docs",
+        "Connected Apps pull Docs & Slides without re-uploading"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_02_four_pillars.png",
+          "kicker": "FORMERLY NOTEBOOKLM",
+          "caption": "Pillar 2: Gemini Notebook",
+          "focus": [0.38, 0.52, 1.12],
+          "weight": 0.8
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_sources.png",
+          "kicker": "PILLAR 2 • SOURCES",
+          "caption": "100% Grounded in Your Sources",
+          "focus": [0.24, 0.45, 1.18],
+          "highlight": [0.03, 0.14, 0.30, 0.72],
+          "weight": 1.2
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_sources.png",
+          "kicker": "CONNECTED APPS",
+          "caption": "Pull Google Docs in 2 Clicks",
+          "focus": [0.58, 0.48, 1.14],
+          "highlight": [0.35, 0.16, 0.60, 0.68],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Pillar Two is my favorite tool for mastering any complex subject three times faster: Gemini Notebook, formerly NotebookLM. Look at the Sources panel on the left. Unlike a normal chatbot guessing from the messy web, it answers strictly from the exact PDFs, links, and YouTube videos you drop in—and Connected Apps pull your Google Docs and Slides straight from Drive in two clicks with near-zero hallucinations."
+    },
+    {
+      "id": "13_nb_mindmap",
+      "step_idx": 1,
+      "badge": "PILLAR 2  •  THE 3-MINUTE MIND MAP TRICK",
+      "title": "See the Whole Subject in One Map.",
+      "subtitle": "Never stare at a 50-page PDF from page one again.",
+      "bullets": [
+        "Drop your core docs or URLs into a fresh notebook",
+        "Click Mind Map in Studio to see the full landscape",
+        "Click ANY branch to zoom in and chat strictly on that topic"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_mindmap.png",
+          "kicker": "PILLAR 2 • MIND MAP",
+          "caption": "See the Entire Subject Map",
+          "focus": [0.52, 0.48, 1.14],
+          "highlight": [0.20, 0.18, 0.62, 0.64],
+          "weight": 0.9
+        },
+        {
+          "type": "clip",
+          "src": "media/clip_gemini_notebook_mindmap.mp4",
+          "kicker": "INTERACTIVE MIND MAP",
+          "caption": "Click Any Branch to Zoom",
+          "weight": 1.4
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_mindmap.png",
+          "kicker": "ZERO HALLUCINATIONS",
+          "caption": "Chat Strictly on One Branch",
+          "focus": [0.65, 0.44, 1.22],
+          "weight": 0.8
+        }
+      ],
+      "narration": "Here is my three-minute mastery routine for anything brand new. Drop your sources in, then click Mind Map right here. Watch a fifty-page subject unfold visually in ten seconds—showing where you start, where you're headed, and how every piece connects. Click any branch to zoom in and chat strictly about that concept."
+    },
+    {
+      "id": "14_nb_studio_overviews",
+      "step_idx": 1,
+      "badge": "PILLAR 2  •  LEARN AWAY FROM YOUR DESK",
+      "title": "Audio Overviews & Video Overviews.",
+      "subtitle": "Turn dry reading lists into tailored commute podcasts.",
+      "bullets": [
+        "Audio Overview -> conversational podcast for drives or walks",
+        "Video Overview -> quick visual explainer from your sources",
+        "Always use Customize to steer tone, length & exact focus"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_studio.png",
+          "kicker": "PILLAR 2 • STUDIO PANEL",
+          "caption": "Audio & Video Overviews",
+          "focus": [0.78, 0.42, 1.18],
+          "highlight": [0.66, 0.14, 0.31, 0.70],
+          "weight": 1.2
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_studio.png",
+          "kicker": "COMMUTE PODCASTS",
+          "caption": "Customize Focus & Length",
+          "focus": [0.78, 0.60, 1.22],
+          "highlight": [0.68, 0.45, 0.28, 0.26],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Next, glance at the Studio panel on the right. Hit Audio Overview to turn dry reading into a natural ten-minute podcast for your commute or walk—or click Video Overview for a quick visual explainer. Pro tip: always click Customize first to steer the exact angle and cut the fluff."
+    },
+    {
+      "id": "15_nb_meta_trick",
+      "step_idx": 1,
+      "badge": "PILLAR 2  •  THE META POWER MOVE",
+      "title": "Build Your 'AI Pro Reference' Notebook.",
+      "subtitle": "Ground Gemini in Google's own 7 official Help Center docs.",
+      "bullets": [
+        "Grab all 7 official doc URLs from the description below",
+        "Drop them into one notebook: 'AI Pro Ecosystem Reference'",
+        "Instant, zero-hallucination tech support for every tool"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_07_meta_reference_nb.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.3
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_notebook_sources.png",
+          "kicker": "AI PRO REFERENCE",
+          "caption": "7 Official Docs -> 1 Notebook",
+          "focus": [0.25, 0.46, 1.16],
+          "highlight": [0.04, 0.16, 0.28, 0.68],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Now for the meta move I promised in the hook. Copy all seven official Google Help Center URLs from the description—covering Gemini Web, Daily Brief, Scheduled Actions, Gemini Notebook, AI Studio, and Antigravity—and drop them into one AI Pro Ecosystem Reference notebook. Anytime you forget a setting, ask it for instant, zero-hallucination tech support."
+    },
+    {
+      "id": "16_studio_intro",
+      "step_idx": 2,
+      "badge": "PILLAR 3 OF 4  •  GOOGLE AI STUDIO",
+      "title": "Your Power-User File Workbench.",
+      "subtitle": "Don't let the word 'Studio' scare you—zero code required.",
+      "bullets": [
+        "Free web workbench at aistudio.google.com",
+        "Built for massive files that choke standard chat windows",
+        "Precision control over system instructions & output format"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_02_four_pillars.png",
+          "kicker": "ZERO CODE REQUIRED",
+          "caption": "Pillar 3: Google AI Studio",
+          "focus": [0.62, 0.52, 1.12],
+          "weight": 0.8
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_aistudio_home.png",
+          "kicker": "AISTUDIO.GOOGLE.COM",
+          "caption": "Power-User File Workbench",
+          "focus": [0.50, 0.45, 1.14],
+          "highlight": [0.18, 0.14, 0.64, 0.72],
+          "weight": 1.3
+        }
+      ],
+      "narration": "Pillar Three is Google AI Studio at aistudio dot google dot com—and don't let the word Studio scare you. Zero code required. Think of this workbench as your heavy-duty upgrade whenever standard chat windows choke on giant files or start drifting off your instructions."
+    },
+    {
+      "id": "17_studio_multimodal",
+      "step_idx": 2,
+      "badge": "PILLAR 3  •  MASSIVE VIDEO, AUDIO & PDF UPLOADS",
+      "title": "Drop In Full Videos & Giant PDFs.",
+      "subtitle": "Let Gemini watch, listen, and pull structured tables natively.",
+      "bullets": [
+        "Upload a full 20-minute video or hour-long meeting recording",
+        "Extract exact timestamps, action items & comparison tables",
+        "Analyze 200-page contracts, manuals, or textbooks in seconds"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_aistudio_home.png",
+          "kicker": "PILLAR 3 • MULTIMODAL",
+          "caption": "Drop In Full Videos & PDFs",
+          "focus": [0.50, 0.72, 1.20],
+          "highlight": [0.22, 0.66, 0.56, 0.20],
+          "weight": 0.8
+        },
+        {
+          "type": "clip",
+          "src": "media/clip_ai_studio_upload.mp4",
+          "kicker": "LIVE FILE UPLOAD",
+          "caption": "Native Video & Audio Analysis",
+          "weight": 1.5
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_aistudio_home.png",
+          "kicker": "200-PAGE PDFs",
+          "caption": "Extract Timestamps & Tables",
+          "focus": [0.52, 0.40, 1.18],
+          "weight": 0.8
+        }
+      ],
+      "narration": "Watch what happens when you drag a heavy file straight into this prompt box. Drop in a full twenty-minute video, an hour-long meeting recording, or a two-hundred-page PDF and ask Gemini to pull exact timestamps, missed action items, or a clean comparison table. It watches the video and listens to the audio natively—zero third-party transcription hacks needed."
+    },
+    {
+      "id": "18_studio_controls",
+      "step_idx": 2,
+      "badge": "PILLAR 3  •  SYSTEM INSTRUCTIONS & $0 BRIDGE",
+      "title": "Lock In Personas & Future-Proof Skills.",
+      "subtitle": "Precision control today—free starter API key tomorrow.",
+      "bullets": [
+        "System Instructions box locks in tone so chats never drift",
+        "Structured outputs for clean spreadsheets and trackers",
+        "Ready to build later? 2-click free API key in the sidebar"
+      ],
+      "accent": "#A855F7",
+      "shots": [
+        {
+          "type": "screenshot",
+          "src": "media/shot_aistudio_sys_inst.png",
+          "kicker": "PILLAR 3 • PRECISION",
+          "caption": "Lock In System Instructions",
+          "focus": [0.50, 0.24, 1.18],
+          "highlight": [0.18, 0.10, 0.62, 0.24],
+          "weight": 1.2
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_aistudio_sys_inst.png",
+          "kicker": "FUTURE-PROOF SKILLS",
+          "caption": "2-Click Free Starter API Key",
+          "focus": [0.16, 0.35, 1.22],
+          "highlight": [0.02, 0.14, 0.20, 0.45],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Look right at the top: that System Instructions box locks in an exact persona—like a blunt negotiation coach who skips generic fluff—so long sessions never drift. And if you ever build your own agents later, that Get API Key button in the sidebar gives you a free starter key in two clicks."
+    },
+    {
+      "id": "19_live_intro",
+      "step_idx": 3,
+      "badge": "PILLAR 4 OF 4  •  GEMINI LIVE",
+      "title": "Real-Time Voice, Camera & Screen Help.",
+      "subtitle": "The pillar that makes AI genuinely feel like the future.",
+      "bullets": [
+        "Natural back-and-forth spoken conversation—interrupt anytime",
+        "Share your phone camera OR your computer screen live",
+        "Zero typing required—works hands-free while moving"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_02_four_pillars.png",
+          "kicker": "VOICE, CAMERA & SCREEN",
+          "caption": "Pillar 4: Gemini Live",
+          "focus": [0.82, 0.52, 1.12],
+          "weight": 0.8
+        },
+        {
+          "type": "image",
+          "src": "media/illus_gemini_live_interview.png",
+          "kicker": "INTERRUPT ANYTIME",
+          "caption": "Natural Real-Time Voice AI",
+          "focus": [0.50, 0.46, 1.08],
+          "weight": 1.3
+        }
+      ],
+      "narration": "Pillar Four is what makes AI feel like science fiction: Gemini Live. Typing prompts works at a desk, but Gemini Live gives you a natural voice conversation where you can interrupt mid-sentence, pivot topics, and share your phone camera or computer screen in real time."
+    },
+    {
+      "id": "20_live_interviews",
+      "step_idx": 3,
+      "badge": "PILLAR 4  •  MOCK INTERVIEWS",
+      "title": "A Free Interview Coach in Your Pocket.",
+      "subtitle": "10 minutes out loud beats 2 hours staring at written notes.",
+      "bullets": [
+        "Pop in your earbuds and pace around your living room",
+        "Ask for one question at a time + honest, blunt critiques",
+        "Rehearse salary negotiations or tough client calls stress-free"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "image",
+          "src": "media/illus_gemini_live_interview.png",
+          "kicker": "PILLAR 4 • MOCK INTERVIEWS",
+          "caption": "Pocket Mock Interview Coach",
+          "focus": [0.46, 0.42, 1.12],
+          "weight": 1.2
+        },
+        {
+          "type": "image",
+          "src": "media/illus_gemini_live_interview.png",
+          "kicker": "HONEST CRITIQUES",
+          "caption": "10 Min Out Loud > 2 Hrs Notes",
+          "focus": [0.58, 0.48, 1.14],
+          "weight": 1.0
+        }
+      ],
+      "narration": "My favorite use for Gemini Live is mock interviews. Pop in your earbuds, pace your living room, and say: Interview me for an Operations role, one question at a time, and tell me honestly what sounded sharp or vague. Ten minutes speaking out loud beats two hours silently staring at notes."
+    },
+    {
+      "id": "21_live_walk_camera",
+      "step_idx": 3,
+      "badge": "PILLAR 4  •  WALKS, CAMERA & SCREEN",
+      "title": "Brainstorm on Walks & Troubleshoot Live.",
+      "subtitle": "Point your camera or share your screen whenever you get stuck.",
+      "bullets": [
+        "Walking brainstorms -> stress-test big decisions & blind spots",
+        "Live camera -> point at gear, cables, or projects for help",
+        "Live screen share -> untangle tricky spreadsheets step by step"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "image",
+          "src": "media/illus_gemini_live_walk_camera.png",
+          "kicker": "PILLAR 4 • REAL-TIME VISION",
+          "caption": "Live Camera & Screen Help",
+          "focus": [0.50, 0.46, 1.08],
+          "weight": 1.2
+        },
+        {
+          "type": "image",
+          "src": "media/illus_gemini_live_walk_camera.png",
+          "kicker": "HANDS-FREE BRAINSTORMS",
+          "caption": "Point & Troubleshoot Anything",
+          "focus": [0.56, 0.44, 1.14],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Try two more moves this week. Take Gemini Live on a walk to stress-test a career pivot or tough email and ask it to challenge your blind spots. Or flip on live camera or screen sharing whenever you're stuck on a confusing spreadsheet, a messy desk setup, or an unfamiliar app—it sees exactly what you see and walks you through it live."
+    },
+    {
+      "id": "22_put_it_together",
+      "step_idx": 4,
+      "badge": "HOW ALL 4 PILLARS CLICK TOGETHER",
+      "title": "From 10% User to 100% Ecosystem.",
+      "subtitle": "Each Google AI tool owns one clear job in your week.",
+      "bullets": [
+        "Gemini Web -> Daily Brief, 10 Schedules, Canvas & Deep Research",
+        "Gemini Notebook -> Source-grounded Mind Maps & commute podcasts",
+        "AI Studio + Live -> Heavy videos, giant PDFs & live voice coaching"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_01_10_vs_100.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 0.9
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_02_four_pillars.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.3
+        }
+      ],
+      "narration": "Zoom out and see how cleanly all four pillars lock together. Gemini Web runs your Daily Brief, ten schedules, Canvas, and Deep Research. Gemini Notebook masters complex topics on your commute. AI Studio crushes heavy videos and PDFs. And Gemini Live coaches you hands-free. Zero code—one hundred percent of the ecosystem."
+    },
+    {
+      "id": "23_challenge_days12",
+      "step_idx": 4,
+      "badge": "YOUR 4-DAY CHALLENGE  •  5 MINUTES A DAY",
+      "title": "Days 1 & 2: Habits + Reference Notebook.",
+      "subtitle": "Action beats passive watching every single time.",
+      "bullets": [
+        "Day 1 (~5 min): Enable Daily Brief + 1 Scheduled Action",
+        "Day 2 (~5 min): Drop all 7 official URLs into Reference Notebook",
+        "Click Mind Map and listen to one 10-min Audio Overview"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_08_four_day_challenge.png",
+          "focus": [0.30, 0.48, 1.10],
+          "weight": 1.1
+        },
+        {
+          "type": "screenshot",
+          "src": "media/shot_gemini_scheduled.png",
+          "kicker": "DAY 1 • 5 MINUTES",
+          "caption": "Daily Brief + 1 Schedule",
+          "focus": [0.50, 0.44, 1.15],
+          "weight": 0.9
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_07_meta_reference_nb.png",
+          "kicker": "DAY 2 • 5 MINUTES",
+          "caption": "7 Official Docs -> 1 Notebook",
+          "focus": [0.50, 0.50, 1.06],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Don't just close the tab—run this five-minute-a-day challenge right off this board. Day One: enable Daily Brief and create one schedule at gemini dot google dot com slash scheduled. Day Two: drop all seven official links below into your AI Pro Ecosystem Reference notebook, click Mind Map, and play an Audio Overview."
+    },
+    {
+      "id": "24_challenge_days34",
+      "step_idx": 4,
+      "badge": "YOUR 4-DAY CHALLENGE  •  DAYS 3 & 4",
+      "title": "Days 3 & 4: Heavy Files + Live Voice.",
+      "subtitle": "Feel the full power of Google AI in 10 minutes total.",
+      "bullets": [
+        "Day 3 (~5 min): Drop a long PDF or video into AI Studio",
+        "Pull a clean comparison table or timestamped action list",
+        "Day 4 (~5 min): Run a 5-min mock interview in Gemini Live"
+      ],
+      "accent": "#22C55E",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_08_four_day_challenge.png",
+          "focus": [0.70, 0.48, 1.10],
+          "weight": 1.0
+        },
+        {
+          "type": "clip",
+          "src": "media/clip_ai_studio_upload.mp4",
+          "kicker": "DAY 3 • 5 MINUTES",
+          "caption": "AI Studio Action Table",
+          "weight": 1.0
+        },
+        {
+          "type": "image",
+          "src": "media/illus_gemini_live_interview.png",
+          "kicker": "DAY 4 • 5 MINUTES",
+          "caption": "5-Min Live Voice Coaching",
+          "focus": [0.50, 0.45, 1.08],
+          "weight": 1.0
+        }
+      ],
+      "narration": "Day Three: open Google AI Studio, drop in a long document or video you've put off, and pull a timestamped action table in thirty seconds. Day Four: pop in your earbuds for a five-minute mock interview or brainstorm in Gemini Live. By Day Four, you'll never treat AI like a search box again."
+    },
+    {
+      "id": "25_outro_bridge",
+      "step_idx": 4,
+      "badge": "NEXT UP  •  PART 2 ON SCREEN",
+      "title": "Ready to Wire This Into Your Terminal?",
+      "subtitle": "All 7 official doc links + AI Bootcamp in the description.",
+      "bullets": [
+        "Grab all 7 official doc URLs & AI Bootcamp below",
+        "Watch Part 2 next: Antigravity 2.0 + nlm MCP Bridge",
+        "Content Creators -> check out 'My Killer Setup for Content Creators'"
+      ],
+      "accent": "#F59E0B",
+      "shots": [
+        {
+          "type": "plate",
+          "src": "media/plate_09_part2_bridge.png",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 1.3
+        },
+        {
+          "type": "plate",
+          "src": "media/plate_06_pro_dual_pool.png",
+          "kicker": "BROWSER -> TERMINAL",
+          "caption": "Click Part 2 on Screen",
+          "focus": [0.5, 0.5, 1.06],
+          "weight": 0.8
+        }
+      ],
+      "narration": "All seven official Google doc links and our AI Agent Builder Bootcamp are linked below. When you're ready to take the training wheels off, click Part Two right here on screen—where we wire this entire Google AI Pro stack into Antigravity two-point-oh and the Gemini Notebook MCP bridge in the terminal. Grab a drink, and let's level up!"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short_01_10_percent",
+      "badge": "GOOGLE AI PRO ECOSYSTEM",
+      "title": "You're Only Using\n10% of Google AI.",
+      "bullets": [
+        "Daily Brief -> triages your morning",
+        "Schedules -> 10 prompts on autopilot",
+        "Gemini Notebook -> Mind Maps & audio",
+        "AI Studio + Live -> video & voice"
+      ],
+      "accent": "#F59E0B",
+      "narration": "If you only use Gemini's basic chat box, you're leaving ninety percent of Google AI on the table. Turn on Daily Brief to triage your morning, run up to ten automated Scheduled Actions, use Gemini Notebook for Mind Maps and commute podcasts, analyze huge videos in AI Studio, and practice out loud in Gemini Live—zero code required. Full walkthrough on the channel."
+    },
+    {
+      "id": "short_02_10_schedules",
+      "badge": "GEMINI SCHEDULED ACTIONS",
+      "title": "10 AI Prompts\nOn Autopilot.",
+      "bullets": [
+        "Go to gemini.google.com/scheduled",
+        "Run up to 10 active daily schedules",
+        "Mon & Thu: Automated AI Job Scout",
+        "Daily 8:30 AM: 2-Min Learning Recap"
+      ],
+      "accent": "#38BDF8",
+      "narration": "Did you know Google AI Pro lets you run up to ten recurring Scheduled Actions at gemini dot google dot com slash scheduled? Set up a twice-weekly AI Job Scout and a two-minute Morning Learning Quiz once—and let Gemini build your daily AI habits automatically even on your busiest workdays. Full Part One guide linked below."
+    },
+    {
+      "id": "short_03_reference_notebook",
+      "badge": "GEMINI NOTEBOOK PRO TIP",
+      "title": "The Meta AI\nReference Guide.",
+      "bullets": [
+        "Grab Google's 7 official Help URLs",
+        "Drop them into 1 Gemini Notebook",
+        "Name it 'AI Pro Ecosystem Reference'",
+        "Zero-hallucination AI tech support!"
+      ],
+      "accent": "#22C55E",
+      "narration": "Here is my favorite Google AI power move: drop all seven official Google Help Center URLs into a single Gemini Notebook called AI Pro Ecosystem Reference. Click Mind Map, and anytime you forget how Daily Brief, Scheduled Actions, or Antigravity work, you have an instant, zero-hallucination troubleshooting assistant grounded in Google's own docs. All seven links are in the description."
+    }
+  ],
+  "thumbnail": {
+    "filename": "thumbnail_1280x720.png",
+    "badge_big": "10%",
+    "kicker": "YOU'RE ONLY USING",
+    "headline": "OF GOOGLE AI.",
+    "cards": [
+      {
+        "label": "Gemini Web",
+        "accent": "#38BDF8"
+      },
+      {
+        "label": "Gemini Notebook",
+        "accent": "#22C55E"
+      },
+      {
+        "label": "AI Studio",
+        "accent": "#A855F7"
+      },
+      {
+        "label": "Gemini Live",
+        "accent": "#F59E0B"
+      }
+    ],
+    "footer": "ZERO CODE REQUIRED  •  @learnaiwithhappy"
+  },
+  "metadata": {
+    "youtube_title": "You're Only Using 10% of Google AI (Master Google AI Pro — Part 1, Zero Code!)",
+    "description": "Most people treat Gemini like a slightly smarter Google Search—leaving 90% of Google AI untouched.\n\nIn Part 1 of our 2-Part Master Google AI Pro mini-series (ZERO code required), we walk step-by-step through all 4 everyday pillars:\n1. Gemini Web Hub (3-Part Prompt Formula, Deep Research, Canvas, Connected Apps, Gems, Daily Brief, and 10 Scheduled Actions)\n2. Gemini Notebook (formerly NotebookLM — source-grounded Mind Maps, Audio & Video Overviews, Connected Apps, and the Meta Reference Notebook trick)\n3. Google AI Studio (heavy video/audio/PDF workbench, System Instructions & free starter API key preview)\n4. Gemini Live (real-time voice mock interviews, walking brainstorms, and live camera/screen help)\n\nNote: Google AI Pro ($19.99/mo) also unlocks Google Antigravity with both Gemini and Claude Sonnet/Opus 5.5 inside Antigravity (not standalone Claude Code CLI)—which we wire into the terminal in Part 2!\n\n--- ALL 7 OFFICIAL DOCS (Drop into your 'AI Pro Ecosystem Reference' Gemini Notebook) ---\n1. Gemini Apps Help Center: https://support.google.com/gemini\n2. Gemini Daily Brief: https://support.google.com/gemini/answer/17077455\n3. Gemini Scheduled Actions: https://support.google.com/gemini/answer/16316416 (Manage at https://gemini.google.com/scheduled)\n4. Gemini Notebook Help Center: https://support.google.com/gemininotebook/\n5. Google Antigravity Skills Lab: https://www.skills.google/focuses/163036\n6. Community nlm CLI & MCP Bridge (37+ tools): https://github.com/jacob-bd/gemini-notebook-mcp-cli\n7. Google AI Studio & Gemini Developer Docs: https://ai.google.dev/gemini-api/docs\n\nStarter Repo & Scripts (Learn AI with Happy): https://github.com/bsookying/learn-ai-with-happy\n\n--- CHAPTERS (Verify against final Master render) ---\n00:00 You're Only Using 10% of Google AI\n00:28 Pillar 1: Gemini Web Hub & 3-Part Prompt Formula\n00:50 Deep Research & Side-by-Side Canvas\n01:33 Connected Apps & Reusable Gems (Rule of Three)\n02:13 Gemini Daily Brief (Executive Morning Briefing)\n02:34 10 Recurring Scheduled Actions on Autopilot\n03:15 Google AI Pro Bonus ($19.99/mo + Antigravity)\n03:36 Pillar 2: Gemini Notebook (Sources, Mind Maps & Audio Overviews)\n04:41 The Meta 'AI Pro Ecosystem Reference' Notebook Trick\n05:03 Pillar 3: Google AI Studio (Massive Videos, PDFs & System Instructions)\n06:00 Pillar 4: Gemini Live (Mock Interviews, Walks & Live Vision)\n06:54 4-Day Action Challenge (5 Minutes a Day)\n07:55 Next Up: Part 2 — Antigravity 2.0 + nlm MCP Bridge\n\nGrab a drink, and let's level up!",
+    "tags": [
+      "Google AI Pro",
+      "Gemini",
+      "Gemini Notebook",
+      "NotebookLM",
+      "Gemini Daily Brief",
+      "Gemini Scheduled Actions",
+      "Google AI Studio",
+      "Gemini Live",
+      "Deep Research",
+      "Gemini Canvas",
+      "Google Antigravity",
+      "Learn AI with Happy",
+      "AI productivity",
+      "zero code AI"
+    ],
+    "chapters": [
+      "00:00 You're Only Using 10% of Google AI",
+      "00:28 Pillar 1: Gemini Web Hub & 3-Part Prompt Formula",
+      "00:50 Deep Research & Side-by-Side Canvas",
+      "01:33 Connected Apps & Reusable Gems (Rule of Three)",
+      "02:13 Gemini Daily Brief (Executive Morning Briefing)",
+      "02:34 10 Recurring Scheduled Actions on Autopilot",
+      "03:15 Google AI Pro Bonus ($19.99/mo + Antigravity)",
+      "03:36 Pillar 2: Gemini Notebook (Sources, Mind Maps & Audio Overviews)",
+      "04:41 The Meta 'AI Pro Ecosystem Reference' Notebook Trick",
+      "05:03 Pillar 3: Google AI Studio (Massive Videos, PDFs & System Instructions)",
+      "06:00 Pillar 4: Gemini Live (Mock Interviews, Walks & Live Vision)",
+      "06:54 4-Day Action Challenge (5 Minutes a Day)",
+      "07:55 Next Up: Part 2 — Antigravity 2.0 + nlm MCP Bridge"
+    ],
+    "pinned_comment": "Try the 4-Day Challenge starting today! Drop all 7 official doc URLs from the description into one Gemini Notebook called 'AI Pro Ecosystem Reference' and click Mind Map—it becomes your instant zero-hallucination AI tech support. Which of the 4 pillars are you turning on first? Drop it below! (And click Part 2 on screen when you're ready to wire this into Antigravity 2.0 + the terminal.)",
+    "shorts_descriptions": {
+      "short_01_10_percent": "Stop using Gemini like a search box. Turn on Daily Brief, 10 Scheduled Actions, Gemini Notebook Mind Maps, AI Studio video QA, and Gemini Live—zero code required. Watch the full Part 1 guide on @learnaiwithhappy! #GoogleAI #Gemini #GeminiNotebook #AIStudio #LearnAIwithHappy",
+      "short_02_10_schedules": "Google AI Pro lets you run up to 10 recurring Scheduled Actions at gemini.google.com/scheduled. Set up an automated AI Job Scout and 2-min Morning Learning Quiz once! Full Part 1 guide on @learnaiwithhappy. #Gemini #ScheduledActions #AIProductivity #LearnAIwithHappy",
+      "short_03_reference_notebook": "Meta AI Pro tip: drop all 7 official Google Help Center URLs into 1 Gemini Notebook ('AI Pro Ecosystem Reference') and click Mind Map for instant zero-hallucination troubleshooting. Full Part 1 guide on @learnaiwithhappy! #GeminiNotebook #NotebookLM #GoogleAI #LearnAIwithHappy"
+    },
+    "end_screen_bridge": "Part 2: Wire Google AI Pro Into Your Terminal (Antigravity 2.0 + nlm MCP Bridge) + Secondary Card: My Killer Setup for Content Creation (ep02)"
+  }
+}

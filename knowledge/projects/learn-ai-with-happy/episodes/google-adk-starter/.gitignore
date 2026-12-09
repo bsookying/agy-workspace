@@ -1,0 +1,29 @@
+# Secrets — NEVER commit real API keys
+.env
+my_agent/.env
+*.env.local
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ADK local session/trace caches
+.adk/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
