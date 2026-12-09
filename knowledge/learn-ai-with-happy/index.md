@@ -11,6 +11,7 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 * [1-Page Applied Lab Card Template](./lab_template.md) - Reusable 6-block OKF template (Problem, AGY Superpower, Exact Prompt & Mechanics, Verification Gate, 1-Line Sanitized Resume Bullet, YouTube Script Seed).
 * [YouTube Channel Private Ops (`@learnaiwithhappy`)](./youtube_channel_ops.md) - Private Channel ID (`UC7kfCsqqwIcAUk21EXi4j1w`), Google Cloud `yt-manager` OAuth setup, uploaded video registry, and macOS replication steps.
 * [My Killer AI Setup — Master Ecosystem Map](./my_killer_ai_setup.md) - Complete 11-tool, 2-layer inventory, Mermaid connection map, and capabilities of the portable Windows ↔ Mac AI operating system.
+* [Video #1 Lessons Learned & Mac Replication Playbook](./ep01_lessons_learned_and_mac_playbook.md) - Hard-won production lessons, Playwright/FFmpeg/TTS/YouTube API pitfalls, visual craft standards, and 5-step MacBook replication checklist.
 
 ---
 
