@@ -406,6 +406,11 @@ def main():
         default=None,
         help="Calibrate the 5h/24h quota ceiling from the remaining %% shown in the Antigravity UI (e.g. 80 for 80%% remaining)",
     )
+    ap.add_argument(
+        "--check",
+        action="store_true",
+        help="Read-only traffic-light quota check and model-switching recommendation (does not write files)",
+    )
     args = ap.parse_args()
 
     qcfg = load_quota_config()
@@ -419,6 +424,25 @@ def main():
     conv_id = args.conv_id or get_latest_conv_id()
     active_model = detect_active_top_model()
     rolling = compute_rolling_window_usage(active_model)
+
+    if args.check:
+        pct_5h = round((rolling["5h"]["credits"] / max(0.01, qcfg["rolling_5h_credit_limit"])) * 100.0, 1)
+        pct_7d = round((rolling["7d"]["credits"] / max(0.01, qcfg["weekly_7d_credit_limit"])) * 100.0, 1)
+        if pct_5h >= 85.0:
+            badge = "🔴 CRITICAL"
+            advice = "Switch selector NOW to Claude Sonnet 5.5 / Opus 5.5 (separate pool) until 5h resets."
+        elif pct_5h >= 70.0:
+            badge = "🟡 HIGH"
+            advice = "Switch selector to Claude Sonnet 5.5 (separate pool) or Gemini 4 Carbon (0.25x, 4x lighter)."
+        elif pct_5h >= 55.0:
+            badge = "🟡 WATCH"
+            advice = "Use Gemini 4 Carbon (0.25x) for docs/scripts & Hydrogen (0.08x) for chores; save Neon for multimodal/heavy builds."
+        else:
+            badge = "🟢 HEALTHY"
+            advice = "Default: Carbon (0.25x) · Chores: Hydrogen (0.08x) · Multimodal/Heavy: Neon (1.0x) · Heavy Code: Claude Sonnet 5.5."
+        print(f"{badge} | Active: {active_model} | 5h: {rolling['5h']['credits']:.2f}/{qcfg['rolling_5h_credit_limit']:.0f} cr ({pct_5h}%) | 7d: {pct_7d}%")
+        print(f"  → {advice}")
+        return
 
     if args.calibrate_remaining_pct is not None:
         used_pct = max(1.0, 100.0 - float(args.calibrate_remaining_pct))

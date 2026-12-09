@@ -37,9 +37,12 @@
   - **`flash_lite` (`Gemini 4 Hydrogen` — `0.08x` credit weight)**: Use with the read-only `research` subagent for multi-file codebase searches, log inspection, and symbol lookups (zero approval popups, `12x` lighter credit spend).
   - **`flash` (`Gemini 4 Carbon` — `0.25x` credit weight)**: Use with the read-only `research` subagent for deeper multi-file code/architecture analysis (`4x` lighter credit spend).
   - **`pro` (`Gemini 4 Argon` — `1.00x` credit weight)**: Multimodal video/audio/storyboard analysis (native MP4/audio inspection).
-- **Proactive Dual-Pool & Threshold Recommendations**:
-  - **Pure Coding / Refactoring / Test Suites**: When starting a heavy pure-code session (Flutter/Dart/Supabase/SQL/TypeScript with no video/audio playback required) OR whenever the `GEMINI MODELS` 5-Hour window crosses **`70%` used** (`>= 15.4 cr`), proactively remind the user that they can switch the top-level selector to **`Claude Sonnet 5.5`** or **`Claude Opus 5.5`** to tap into their separate `CLAUDE AND GPT MODELS` quota pool (or **`Gemini 4 Carbon`** for `4x` lighter Gemini spend).
-  - **Multimodal Video/Audio Work**: When inspecting `.mp4` videos, audio tracks, or visual storyboards, recommend **`Gemini 4 Argon`** for native multimodal perception.
+- **Proactive 4-Tier Model-Switching & Live Traffic-Light Nudges**:
+  - At the start of a new session or whenever the user pivots task types (e.g. visual QA -> docs/scripts/coding), run `python3 ~/knowledge/scripts/log_model_usage.py --check` (`python` on Windows) silently and surface a **1-line Model Switch Tip** if a cheaper or separate-pool model fits better:
+    - **`Gemini 4 Hydrogen` (`0.08x`)**: Quick mechanical chores (git pulls/status, file moves, formatting) & read-only `research` subagents.
+    - **`Gemini 4 Carbon` (`0.25x`)**: Default everyday workhorse (docs, YouTube scripts/outlines, Obsidian setup, planning, routine edits — `4x` lighter than Neon/Argon).
+    - **`Gemini 4 Neon` / `Argon` (`1.00x`)**: Multimodal `.mp4`/audio/screenshot QA, complex architecture, or `/swarm` orchestration.
+    - **`Claude Sonnet 5.5` / `Opus 5.5` (Separate Pool)**: Heavy pure coding/refactoring/tests OR whenever the `GEMINI MODELS` 5-Hour window crosses **`70%` used** (`>= 15.4 cr`).
 - **Model & Quota Usage Tracking (`~/knowledge/model_usage_log.md`)**:
   - After completing major tasks or when running `/update` or `/wrapup`, run `python3 ~/knowledge/scripts/log_model_usage.py --task "<Task Name>" --recommended-model "<Best Model — brief efficiency/fit reason>"` (or `--start-step <N>`) to update the live 5-Hour & Weekly Quota Dashboard and `Recommended Model` column in `~/knowledge/model_usage_log.md` (if omitted, the script auto-infers a recommendation). Always call out in your wrap-up note whether a lighter or separate-pool model (e.g., `Gemini 4 Carbon`, `Gemini 4 Hydrogen`, or `Claude Sonnet 5.5`) would have been more token-efficient or better suited for the task.
 
