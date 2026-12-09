@@ -16,19 +16,13 @@
 - **/wrapup**: Trigger the `okf` skill workflow to verify codebase health (build/lint), ensure all work is documented in `knowledge/`, record a comprehensive session handover in `knowledge/log.md`, log model/credit usage to `~/knowledge/model_usage_log.md`, sync portable AGY global settings & master knowledge to `github.com/bsookying/agy-workspace` via `python3 ~/knowledge/scripts/sync_agy.py push` (`python` on Windows), check git status, and provide a clear starting point for the next session.
 - **"sync my agy setup" / "pull my agy setup"**: Run `python3 ~/knowledge/scripts/sync_agy.py push` (`pull --with-plugins` when arriving on a new machine; use `python` on Windows) to synchronize `~/.gemini/config/` (`GEMINI.md`, `skills/`, sanitized `mcp_config.template.json`), RevenueCat plugins, and `~/knowledge/` (`index.md`, `playbooks/`, `log.md`, `model_usage_log.md`, `scripts/`) with the private repo `github.com/bsookying/agy-workspace`.
 
-## Configured MCP Servers & Plugins (`~/knowledge/toolkit/playbooks/agy_plugins_and_mcp_setup.md`)
-- **Google Ecosystem MCPs & CLI (Official Remote Streamable HTTP + SDK)**:
-  - **`gemini-notebook` (`https://notebook.googleapis.com/mcp`)**: Official Gemini Notebook *(formerly NotebookLM)* remote MCP (OAuth 2.0) — list notebooks, ingest sources, and check ingestion status.
-  - **Google Workspace MCPs (OAuth 2.0)**: **`google-drive`** (`drivemcp.googleapis.com/mcp/v1`), **`google-docs`** (`docsmcp.googleapis.com/mcp/v1`), **`google-sheets`** (`sheetsmcp.googleapis.com/mcp/v1`), **`google-slides`** (`slidesmcp.googleapis.com/mcp/v1`), **`google-gmail`** (`gmailmcp.googleapis.com/mcp/v1`), **`google-calendar`** (`calendarmcp.googleapis.com/mcp/v1`), **`google-tasks`** (`tasksmcp.googleapis.com/mcp/v1`).
-  - **`google-dev-knowledge` (`https://developerknowledge.googleapis.com/mcp`)**: Official Google Developer Knowledge MCP (Gemini, Flutter, Android, Firebase, Google Cloud docs; `X-Goog-Api-Key` via `.mcp_secrets.json`).
-  - **`stitch` (`https://stitch.googleapis.com/mcp`)**: Single deduplicated Google UI generation MCP server (authenticated via `.mcp_secrets.json`), paired with the `Stitch` skill plugin.
-  - **Google AI Studio CLI (`~/knowledge/toolkit/scripts/aistudio_cli.py`)**: Direct `google-genai` API bridge (model calls, multimodal file analysis, prompt testing via `~/.gemini/aistudio.env`).
-- **`obsidian` (`http://127.0.0.1:27123/mcp`)**: Native Obsidian Local REST API with MCP (`v5.6.0`) wired to the unified `~/knowledge` vault (token in `.mcp_secrets.json`).
+## Configured MCP Servers & Plugins (`~/knowledge/playbooks/agy_plugins_and_mcp_setup.md`)
 - **`dart-flutter` (`dart mcp-server`)**: Prefer live Dart Analyzer, `dart fix`, `dart format`, `pub.dev` lookup, hot reload, and live widget/runtime inspection over ad-hoc Python regex patch scripts when working on Flutter/Dart projects.
 - **`supabase` (`https://mcp.supabase.com/mcp`)**: Inspect live PostgreSQL schemas, RLS policies, SQL migrations, and Edge Functions directly.
 - **`revenuecat` (`https://mcp.revenuecat.ai/mcp`) + `revenuecat` / `revenuecat-play-billing` plugins (`46` skills)**: Use for entitlements, offerings, paywalls, App Store / Play Billing lifecycles, and subscription metrics.
 - **`chrome-devtools` (`npx -y chrome-devtools-mcp@latest`)**: Use for live DOM/CSS inspection, console diagnostics, and local HTML/web preview verification.
 - **`playwright` (`npx -y @playwright/mcp@latest`)**: Use for cross-browser E2E web automation, accessibility snapshots, and repeatable headless UI testing.
+- **`stitch` (`https://stitch.googleapis.com/mcp`)**: Single deduplicated UI generation MCP server (authenticated via `.mcp_secrets.json`), paired with the `Stitch` skill plugin.
 - **GitHub (`gh` CLI + `github` skill)**: Authenticated as `bsookying` for issues, PRs, CI workflow runs, and repository sync.
 
 ## Automatic Task-Based Model Routing, Dual-Pool Quota Balancing & Credit Logging

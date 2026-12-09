@@ -64,49 +64,10 @@
     },
     "obsidian": {
       "disabled": false,
-      "serverUrl": "http://127.0.0.1:27123/mcp",
+      "serverUrl": "https://127.0.0.1:27124/mcp/",
       "headers": {
         "Authorization": "{{MCP_AUTH_OBSIDIAN}}"
       }
-    },
-    "gemini-notebook": {
-      "disabled": false,
-      "serverUrl": "https://notebook.googleapis.com/mcp"
-    },
-    "google-drive": {
-      "disabled": false,
-      "serverUrl": "https://drivemcp.googleapis.com/mcp/v1"
-    },
-    "google-docs": {
-      "disabled": false,
-      "serverUrl": "https://docsmcp.googleapis.com/mcp/v1"
-    },
-    "google-sheets": {
-      "disabled": false,
-      "serverUrl": "https://sheetsmcp.googleapis.com/mcp/v1"
-    },
-    "google-slides": {
-      "disabled": false,
-      "serverUrl": "https://slidesmcp.googleapis.com/mcp/v1"
-    },
-    "google-gmail": {
-      "disabled": false,
-      "serverUrl": "https://gmailmcp.googleapis.com/mcp/v1"
-    },
-    "google-calendar": {
-      "disabled": false,
-      "serverUrl": "https://calendarmcp.googleapis.com/mcp/v1"
-    },
-    "google-tasks": {
-      "disabled": false,
-      "serverUrl": "https://tasksmcp.googleapis.com/mcp/v1"
-    },
-    "google-dev-knowledge": {
-      "disabled": false,
-      "headers": {
-        "X-Goog-Api-Key": "{{MCP_HEADER_GOOGLE_DEV_KNOWLEDGE_X_GOOG_API_KEY}}"
-      },
-      "serverUrl": "https://developerknowledge.googleapis.com/mcp"
     }
   }
 }
