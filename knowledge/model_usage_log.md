@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`9.17 cr`** (`85` turns · `91,694` tok) | `22 cr` | `12.86 cr` | `[█████░░░░░░░] 41.6%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`9.17 cr`** (`85` turns · `91,694` tok) | `88 cr` | `78.95 cr` | `[█░░░░░░░░░░░] 10.4%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`64.92 cr`** (`681` turns · `649,163` tok) | `634 cr` | `569.48 cr` | `[█░░░░░░░░░░░] 10.2%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.76 cr`** (`3` turns · `7,614` tok) | `22 cr` | `21.27 cr` | `[░░░░░░░░░░░░] 3.4%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`13.63 cr`** (`101` turns · `136,268` tok) | `88 cr` | `74.49 cr` | `[██░░░░░░░░░░] 15.5%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`71.82 cr`** (`727` turns · `718,198` tok) | `634 cr` | `562.58 cr` | `[█░░░░░░░░░░░] 11.3%` | 🟢 HEALTHY |
 
 ---
 
@@ -62,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-05 23:14` | LearnAIwithHappy Lean Workflow, OBS/Resolve Setup & Video #1 Animated Explainer Prototype | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `174` | `102` | `127,831` | **`12.78 cr`** | None (Direct) | Gemini 4 Neon / Carbon — fast iterative HTML/SVG animation, OBS WebSocket & DaVinci FCPXML scripting |
 | `2026-12-06 15:06` | Video #1 OKF Master V10-V11 Viral Polish, Thumbnails, YouTube Staging & wrapup/okf-init Skills | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `373` | `360` | `350,264` | **`35.03 cr`** | None (Direct) | Gemini 4 Argon (multimodal frame/thumbnail QA) + Gemini 4 Carbon or Claude Sonnet 5.5 for pure Python/FFmpeg render scripts |
 | `2026-12-08 22:39` | Video #1 OKF Final Polish (V12-V19), Hand-Drawn s06/s14, Full Show Notes, Mac Sync & Reusable Kit | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `518` | `524` | `480,234` | **`48.02 cr`** | None (Direct) | Claude Sonnet 5.5 or Gemini 4 Carbon for Python/HTML scripting; Gemini 4 Argon strictly for PNG frame visual QA |
+| `2026-12-09 20:12` | Ep 1 Final Lock (V20), Mac Replication & Ep 2 Master V1 Build | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `564` | `594` | `549,312` | **`54.93 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) for scripting/HTML/FFmpeg pipeline; Gemini 4 Argon for visual QA & multimodal video audits |

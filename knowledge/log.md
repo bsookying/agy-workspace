@@ -1,5 +1,15 @@
 # Master Workspace Portfolio Log
 
+## 2026-12-09 - `@LearnAIwithHappy` Episode #1 Locked (`jDKuS53OJro`), Cross-OS Mac Replication & Episode #2 Master V1 Built
+
+* **`learn-ai-with-happy` (`@LearnAIwithHappy` · `UC7kfCsqqwIcAUk21EXi4j1w`)**:
+  - **Episode #1 Locked & Staged `unlisted` (`jDKuS53OJro` · Master V20 · `09:59` · `-14 LUFS`):** Finalized `3 Letters That Fixed My AI Memory & Token Problem` with grounded startup token math (`~25 files ≈ 25K → 3 OKF files ≈ 2K`), zero `bsookying` handles anywhere, plain-English `wrap up` skill alignment, full Show Notes + copy-paste prompts, neon `OKF — ZERO AI AMNESIA` thumbnail set live via API, and brand-clean companion starter repo `github.com/learnaiwithhappy/3-letters-okf-ai-memory`.
+  - **Cross-Platform Pipeline & MacBook Replication:** Packaged reusable Dark-Mode Excalidraw engine into `scripts/excalidraw_episode_kit.py`, synced MacBook (`happylife@192.168.4.54`) with `.venv` + all 5 local secrets + `sync_agy.py pull`, and locked the clean 4-episode Season 1 linear map (`Ep 1 OKF → Ep 2 GitHub Basics → Ep 3 Gemini Notebook/NotebookLM → Ep 4 Google AI Studio`, with Obsidian promoted to Season 2).
+  - **Episode #2 (`GitHub Basics for AI Project Builders (Setup in 10 Min)`) — Master V1 Ready (`06:08`):** Built full 10-scene beat sheet, synthesized all 10 `Chirp 3: HD Puck` audio tracks, rendered all 10 animated Dark-Mode Excalidraw + terminal scenes and 3 `1280×720` Test & Compare thumbnails (all visually QA'd clean), mastered `output/ep02_github/ep02_github_master_v1.mp4` (`-14 LUFS`), and launched Review Studio (`scripts/ep02_studio.py` on `http://127.0.0.1:8778`).
+  - **Next Step:** Review Episode #2 Master V1 at `http://127.0.0.1:8778`, apply any final polish/thumbnail pick, and stage `unlisted` to `@LearnAIwithHappy` via `youtube_cli.py`, then kick off Episode #3 (**Gemini Notebook / NotebookLM + MCP**).
+
+---
+
 ## 2026-12-03 - 4-Week Claude Corps Fellowship Sprint, `ai-bootcamp` Consolidation, Gemini Notebook MCP Setup & Episode 0 Happy Cooper Trailer
 
 * **Consolidated `github.com/bsookying/ai-bootcamp` (`main` @ `404203a` — Public Template Repo, author `bsookying <bensookying@gmail.com>`)**:
