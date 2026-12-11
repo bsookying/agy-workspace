@@ -136,6 +136,28 @@ If a widget can't answer all three, redesign it or cut it. The dashboard is a **
 4. New tabs: Repos, MCP & Plugins, skill toggles.
 5. Stretch goals: the audio briefing.
 
+## ✅ Decisions — `/grill-me` session (2026-12-10)
+
+| # | Topic | Decision |
+|---|---|---|
+| Q1 | Audience | **Public novices first** (Learn AI with Happy viewers). Beginner mode is the default; Pro mode is opt-in. Keep zero dependencies and a one-click install. |
+| Q2 | Navigation | **4 core tabs:** Home · Usage · Coach · Skills. **Pro mode adds** Repos · MCP & Plugins · (Terminal). |
+| Q3 | Architecture | **Phased.** v3 adds a write-capable **stdlib backend** (loopback only, per-launch token, Origin check, confirm dialogs). **No embedded terminal in v3**: side-by-side with Windows Terminal plus the Copy AGY Prompt flow. Embedded terminal = **v4 optional add-on**. |
+| Q4 | Write safety | **Diff preview → explicit Apply → timestamped `.bak` → one-click Undo.** Every write is logged in a local **Actions history**. Allowlist only: GEMINI.md rules, skill folder moves, the dashboard's own cache. |
+| Q5 | Skill toggles | **Folder move** to a sibling `skills-disabled/` (applies from the next session, undoable). Add **Skill Packs** for group toggles and a Coach tip: "N skills are hidden by the context budget; disable unused ones". *(Note: AGY's settings.json can't be read from the sandbox, so no official flag is confirmed.)* |
+| Q6 | Home | Weekly **AI Habits Score (0–100)** from 4 traffic-light pillars: **Efficiency · Context hygiene · Model fit · Skill reach**. Shows the change vs last week and the **top 3 "do this next"** actions with Copy/Apply. |
+| Q7 | Quota | **Plan presets** on first run (AI Pro / Ultra / custom) set ceilings for **both pools**. A **Calibrate** button takes the % shown in AGY. Numbers are always labelled "estimated". |
+| Q8 | Top Tools | Replace it with a **Tool Habits** card that includes **all 7 ideas**. Actionable insights become cards with Copy/Apply. Pure context (mix, timeline, raw counts) goes into a compact **HUD strip**. |
+| Q9 | Recent Tasks & Coach | **"Needs attention"** list ranked by most room to improve, then a collapsed **"Went well ✅"** list with no tips. Each session is a 3-line story: worked on → went well → 1 thing to improve. The **💡 Try chip expands** to Why (evidence) · How it helps (estimated savings) · Copy/Apply. |
+| Q10 | Skills tab | A **Recommended for you** row (3–6 picks, each with a "why it fits" line and a "Try it" prompt), plus search and a **left facet sidebar with counts**: Source / Status (incl. disabled and hidden by budget) / Category. Packs are toggled from the same sidebar. *(Category assignment: keyword rules plus a user override file, to be decided in /plan.)* |
+| Q11 | Audio briefing | **Opt-in Pro feature.** A "Generate my weekly briefing" button checks `nlm usage`, runs the pipeline, and the local server caches the `.m4a` for an **inline ▶️ player**. Without nlm or a login, show a setup card (an `nlm login` `.bat`) and fall back to "Download doc + Open Gemini Notebook". **No auto runs.** |
+| Q12 | Repos (Pro) | **Read-only in v3.** Auto-discover repos under configured roots (default `~/source/repos`). Show identity, branch, dirty state, ahead/behind, last commit, a commit-quality badge, warnings, and a cross-repo feed. `gh` PR/CI status only if `gh` is installed. |
+| Q13 | MCP & Plugins (Pro) | **Read-only in v3.** Parse only server name, transport and command. **Never env, headers or args values.** Show tools count (`mcp/<server>/`), usage from transcripts, plugins with their skill counts, and Coach tips. MCP toggles = v4. |
+| Q14 | UI direction | **Calm, friendly coach look:** dark default plus a light toggle, soft cards, one accent colour, plain-English headlines, traffic lights, subtle motion. **Process:** 2–3 **Stitch** mockups of Home → user picks one → build with `frontend-design` + `ux-audit` + `ui-a11y` in vanilla HTML/CSS/JS. |
+| Q15 | Sequencing | **Design-first, then features.** Step 1: full UI overhaul across all tabs (new IA, chosen design, existing data, plus the meter bug fix). Step 2: feature milestones: **v3.1** write backend + plan presets/calibrate → **v3.2** Coach brain (Score, Tool Habits + HUD, story sessions, Try chips, before/after trends) → **v3.3** Skills (facets, Recommended, toggles + Packs, audio) → **v3.4** Pro tabs (Repos, MCP & Plugins). **v4** = terminal add-on + MCP toggles. |
+
+**Next:** `/plan`, which turns these decisions into an implementation plan, starting with the UI overhaul step (Stitch mockups).
+
 ## 📝 More items
 
 _Add new ideas here as they come up._

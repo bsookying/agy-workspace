@@ -17,15 +17,15 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
+## 1. Live Quota Utilization Dashboard (Active Model: `Claude Opus 5.5 (Medium)`)
 
-✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
+🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.76 cr`** (`3` turns · `7,614` tok) | `22 cr` | `21.27 cr` | `[░░░░░░░░░░░░] 3.4%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`13.63 cr`** (`101` turns · `136,268` tok) | `88 cr` | `74.49 cr` | `[██░░░░░░░░░░] 15.5%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`71.82 cr`** (`727` turns · `718,198` tok) | `634 cr` | `562.58 cr` | `[█░░░░░░░░░░░] 11.3%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`20.06 cr`** (`176` turns · `200,641` tok) | `22 cr` | `1.97 cr` | `[███████████░] 91.1%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`20.55 cr`** (`179` turns · `205,528` tok) | `88 cr` | `67.57 cr` | `[███░░░░░░░░░] 23.3%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`75.50 cr`** (`744` turns · `755,031` tok) | `634 cr` | `558.90 cr` | `[█░░░░░░░░░░░] 11.9%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-11-16 19:08` | Brewfather Batch #1 3-Judge E2E, Branch Split & Marketing Video #1/#2 Prototypes | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `233` | `300` | `373,146` | **`37.31 cr`** | Homebrew Scene Image Generator (image-generator:inherit) | — |
 | `2026-11-16 19:52` | Portable AGY GitHub Sync (bsookying/agy-workspace) | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `34` | `37` | `25,473` | **`2.55 cr`** | None (Direct) | — |
 | `2026-11-16 21:59` | BeerSmith E2E, StyleSelector Flow & History Navigation Fix | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `108` | `132` | `173,243` | **`17.32 cr`** | Flutter UI & E2E Engineer (Carbon/Flash) (self:flash) | — |
 | `2026-11-16 22:19` | iOS E2E Verification, Steve Release Notes & Final Session Wrapup | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `29` | `33` | `39,129` | **`3.91 cr`** | None (Direct) | — |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-06 15:06` | Video #1 OKF Master V10-V11 Viral Polish, Thumbnails, YouTube Staging & wrapup/okf-init Skills | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `373` | `360` | `350,264` | **`35.03 cr`** | None (Direct) | Gemini 4 Argon (multimodal frame/thumbnail QA) + Gemini 4 Carbon or Claude Sonnet 5.5 for pure Python/FFmpeg render scripts |
 | `2026-12-08 22:39` | Video #1 OKF Final Polish (V12-V19), Hand-Drawn s06/s14, Full Show Notes, Mac Sync & Reusable Kit | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `518` | `524` | `480,234` | **`48.02 cr`** | None (Direct) | Claude Sonnet 5.5 or Gemini 4 Carbon for Python/HTML scripting; Gemini 4 Argon strictly for PNG frame visual QA |
 | `2026-12-09 20:12` | Ep 1 Final Lock (V20), Mac Replication & Ep 2 Master V1 Build | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `564` | `594` | `549,312` | **`54.93 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) for scripting/HTML/FFmpeg pipeline; Gemini 4 Argon for visual QA & multimodal video audits |
+| `2026-12-10 22:58` | AGY Dashboard v2.1 Coach + git identity + v3 planning backlog | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `169` | `206` | `195,877` | **`19.59 cr`** | None (Direct) | Claude Sonnet 5.5 — backlog capture and docs are light; Sonnet on the separate Claude pool is cheaper than Opus |
