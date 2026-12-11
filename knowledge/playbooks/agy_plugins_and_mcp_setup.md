@@ -6,7 +6,7 @@ description: Canonical configuration, OAuth/secret onboarding, deduplication rul
 resource: https://github.com/bsookying/agy-workspace
 tags: [antigravity, agy, mcp, plugins, flutter, supabase, revenuecat, stitch, chrome-devtools, github-cli, cross-platform]
 status: stable
-timestamp: 2026-12-10T18:26:00-08:00
+timestamp: 2026-11-16T22:30:00-08:00
 ---
 
 # AGY Plugins, MCP Servers & Cross-Platform Setup
@@ -31,31 +31,14 @@ Antigravity extensions operate across three distinct layers:
 
 All MCP servers live in `~/.gemini/config/mcp_config.json` and are sanitized to `gemini-config/mcp_config.template.json` by [`sync_agy.py`](../scripts/sync_agy.py).
 
-### 2.1 Google Ecosystem MCPs & CLI
-| Server / Tool | Transport | Command / URL | Primary Use Cases | Auth / Host Requirement |
-| :--- | :--- | :--- | :--- | :--- |
-| **`gemini-notebook`** | `http` | `https://notebook.googleapis.com/mcp` | Official **Gemini Notebook *(formerly NotebookLM)*** remote MCP — list notebooks, add sources (URLs/docs), and check ingestion status. | Google OAuth 2.0 (browser sign-in on first use). |
-| **`google-drive`** | `http` | `https://drivemcp.googleapis.com/mcp/v1` | Search, read & manage Google Drive files directly from AGY across macOS and Windows. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-docs`** | `http` | `https://docsmcp.googleapis.com/mcp/v1` | Read, draft & edit Google Docs documents. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-sheets`** | `http` | `https://sheetsmcp.googleapis.com/mcp/v1` | Read, query & update Google Sheets spreadsheets. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-slides`** | `http` | `https://slidesmcp.googleapis.com/mcp/v1` | Inspect & generate Google Slides presentations. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-gmail`** | `http` | `https://gmailmcp.googleapis.com/mcp/v1` | Search, read & draft Gmail messages. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-calendar`** | `http` | `https://calendarmcp.googleapis.com/mcp/v1` | Inspect schedules & create/update Google Calendar events. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-tasks`** | `http` | `https://tasksmcp.googleapis.com/mcp/v1` | Read & manage Google Tasks lists and items. | Google OAuth 2.0 (Workspace MCP API enabled). |
-| **`google-dev-knowledge`** | `http` | `https://developerknowledge.googleapis.com/mcp` | Official Google Developer Knowledge search & grounded Q&A across Gemini, Flutter, Android, Firebase & Google Cloud docs. | `X-Goog-Api-Key` in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_GOOGLE_DEV_KNOWLEDGE_X_GOOG_API_KEY`). |
-| **`stitch`** | `http` | `https://stitch.googleapis.com/mcp` | Google AI UI/UX screen generation, design variants & `DESIGN.md` synthesis. | `X-Goog-Api-Key` in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_STITCH_X_GOOG_API_KEY`). |
-| **`colab-mcp`** | `stdio` | `uvx git+https://github.com/googlecolab/colab-mcp` | Official Google Colab MCP — opens a connection to a Colab browser session (`open_colab_browser_connection`) and unlocks notebook editing tools. | `uv`/`uvx` installed (macOS: `/opt/homebrew/bin/uvx`; Windows/Linux: `uvx` on `PATH`) + signed-in Colab browser session. |
-| **Google AI Studio** | `CLI` | `~/knowledge/toolkit/scripts/aistudio_cli.py` | Direct `google-genai` SDK bridge for model calls, prompt iteration & multimodal file analysis. | Free `GEMINI_API_KEY` in `~/.gemini/aistudio.env` (`chmod 600`). |
-
-### 2.2 Knowledge, Engineering & QA MCPs
 | Server Name | Transport | Command / URL | Primary Use Cases | Auth / Host Requirement |
 | :--- | :--- | :--- | :--- | :--- |
-| **`obsidian`** | `http` | `http://127.0.0.1:27123/mcp` | Native Obsidian `Local REST API with MCP` (`v5.6.0`) over unified `~/knowledge` vault. | `MCP_AUTH_OBSIDIAN` in `.mcp_secrets.json` + Obsidian Desktop running. |
 | **`dart-flutter`** | `stdio` | `dart mcp-server` | Live Dart Analyzer, `dart fix` / `dart format`, `pub.dev` search, hot reload/restart, running widget-tree inspector & runtime errors [1]. | Built into Dart SDK `>= 3.8` (`Flutter` on `PATH`). |
 | **`supabase`** | `http` | `https://mcp.supabase.com/mcp` | Inspect live PostgreSQL schemas, RLS policies, SQL queries, migrations & Edge Functions for `beerjudgemobilev1`/`v2` and `Brew-IQ` [2]. | Browser OAuth 2.1 (or `Authorization: Bearer <PAT>` in `.mcp_secrets.json`). Append `?read_only=true` for strict read-only sessions. |
 | **`revenuecat`** | `http` | `https://mcp.revenuecat.ai/mcp` | Manage apps, entitlements, offerings, App Store / Play Store products, paywalls & subscription metrics [3]. | Browser OAuth (or API v2 secret key). |
-| **`chrome-devtools`** | `stdio` | `npx -y chrome-devtools-mcp@latest` | Live browser DOM/CSS inspection, console/network diagnostics & visual checks for local web targets [4]. | Node.js `>= 18.19` + Chrome installed. |
+| **`chrome-devtools`** | `stdio` | `npx -y chrome-devtools-mcp@latest` | Live browser DOM/CSS inspection, console/network diagnostics & visual checks for `Youtube_Manager` HTML dashboards and web targets [4]. | Node.js `>= 18.19` + Chrome installed. |
 | **`playwright`** | `stdio` | `npx -y @playwright/mcp@latest` | Cross-browser E2E web automation, accessibility snapshots, form filling, and repeatable headless UI verification. | Node.js `>= 18.19` (uses Playwright/Chrome). |
+| **`stitch`** | `http` | `https://stitch.googleapis.com/mcp` | AI UI/UX screen generation, design variants & `DESIGN.md` synthesis. | `X-Goog-Api-Key` stored locally in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_STITCH_X_GOOG_API_KEY`). |
 | **`mcp-lambdatest`** | `http` | `https://mcp.lambdatest.com/mcp` | Cloud mobile device QA orchestration (`testing-setup`). | `MCP_AUTH_MCP_LAMBDATEST` in `.mcp_secrets.json` (auto-disabled locally if absent). |
 | **`mcp-adb`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server` | Local Android emulator ADB bridge (`testing-setup`). | Local Python venv + Android SDK (auto-disabled on hosts without the venv). |
 
