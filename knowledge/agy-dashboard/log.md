@@ -8,21 +8,12 @@ tags: [agy-dashboard, log, handover, okf]
 
 # AGY Dashboard — Session Log
 
-## 2026-12-10 — v3 `/plan` Complete (Ready for Phase 1A on Mac)
+## 2026-12-10 — v3 `/plan`, NotebookLM Deep Dive & Mac Handover
 
-### Summary
-- Completed `/grill-me` session (15 decisions Q1–Q15 recorded in [planning_backlog.md](./planning_backlog.md)).
-- Diagnosed the Active Context & `/compact` meter bug in `collectors.py`:
-  1. Transcripts record real `input_tokens` + `cache_read_tokens` dropping cleanly after `CHECKPOINT` (e.g., `200,742 → CHECKPOINT → 68,768`), but `collectors.py` ignores `CHECKPOINT` events, leaving the meter stale until the next `PLANNER_RESPONSE` arrives.
-  2. `active_ctx` picks `sessions[0]` ordered by transcript file `mtime` rather than latest event timestamp with human prompts, allowing subagent or background transcripts to win.
-- Authored full **v3 Implementation Plan** ([v3_implementation_plan.md](./v3_implementation_plan.md)) with:
-  - Model routing table (`🧠 Opus 5.5` Phase 1A Stitch mockups → `⚙️ Sonnet 5.5` Phase 1B build → `🎨 Argon` / `🧠 Opus` Phase 1C review).
-  - Phase 1B architecture: split 58 KB `template.html` into `web/index.html` + `web/css/*.css` + `web/js/*.js` (vanilla ES modules, no build step, `--snapshot` still inlines into single file, path-traversal-safe `/static/*` with CSP).
-  - New 4-tab Beginner IA (**Home · Usage · Coach · Skills**) + **Pro mode** toggle (**Repos · MCP & Plugins**), TDD fix for the meter bug, ⓘ tooltips + Glossary drawer.
-  - Scoped milestones **v3.1** (write backend + presets/calibrate), **v3.2** (Coach brain + AI Habits Score + Tool Habits), **v3.3** (Skills facets, toggles/Packs, opt-in Gemini Notebook audio), **v3.4** (Repos & MCP/Plugins Pro tabs).
+### Shipped
+- Authored full **v3 Implementation Plan** ([v3_implementation_plan.md](./v3_implementation_plan.md)) from the 15 `/grill-me` decisions in [planning_backlog.md](./planning_backlog.md).
+- Diagnosed the Active Context & `/compact` meter bug in `collectors.py` (`CHECKPOINT` events ignored + `mtime` session selection).
+- Authenticated `nlm-cli` (`bensookying@gmail.com`) via [nlm_login.bat](./audio-overview/nlm_login.bat), wrote [agy_dashboard_deep_dive.md](./audio-overview/agy_dashboard_deep_dive.md), and generated the **Deep Dive Audio Overview** in Gemini Notebook ([`ce0a9452-e221-455a-9ae2-b523c3797894`](https://notebook.google.com/notebook/ce0a9452-e221-455a-9ae2-b523c3797894)).
+- Updated OKF index ([index.md](./index.md)) and Master Portfolio Catalog (`~/knowledge/index.md`).
 
-### Next Steps (Tomorrow on Mac)
-1. Run `python3 ~/knowledge/scripts/sync_agy.py pull` (or say `"catch me up"`) and pull `learnaiwithhappy/agy-dashboard` (`main`).
-2. Review/approve [v3_implementation_plan.md](./v3_implementation_plan.md) (confirm 3 open questions: skill category overrides in `~/.agy-dashboard/skill_categories.json`, state dir `~/.agy-dashboard/`, and 3 Stitch Home mockups).
-3. Switch model selector to **Claude Opus 5.5** and start **Phase 1A: Stitch mockups** (3 Home directions → pick 1 → variants + `DESIGN.md`).
-4. Note: `agy-dashboard` repo is clean on `main` at `eedeea0` (public repo; v3 planning docs live here in `~/knowledge/agy-dashboard/` and sync via `bsookying/agy-workspace`).
+**Next Step:** On Mac, run `python3 ~/knowledge/scripts/sync_agy.py pull` (or say `"catch me up"`), pull `learnaiwithhappy/agy-dashboard` (`main`), confirm the 3 open questions in [v3_implementation_plan.md](./v3_implementation_plan.md), switch to **Claude Opus 5.5**, and start **Phase 1A: Stitch mockups**.
