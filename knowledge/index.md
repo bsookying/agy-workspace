@@ -149,7 +149,8 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`eedeea0`)
 * **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" dashboard: skills explorer, usage and quota stats, Recent Tasks, and a **Smart Rules & Skills Coach Playbook** (14-day local heuristics, copy-only suggestions, Stream-Safe Mode). Run: `launch.bat` → `http://127.0.0.1:8765/`.
 * **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `collectors.py`, `coach.py`), single-file `template.html`, `unittest`, Playwright for verification.
-* **Private Planning Hub**: [Planning Backlog (v3 big planning session)](file:///C:/Users/benso/knowledge/agy-dashboard/planning_backlog.md)
+* **Private Planning Hub**: [~/knowledge/agy-dashboard/index.md](./agy-dashboard/index.md) · [v3 Implementation Plan](./agy-dashboard/v3_implementation_plan.md) · [Session Log](./agy-dashboard/log.md)
+* **Next**: On Mac, run `sync_agy.py pull`, confirm 3 open questions in `v3_implementation_plan.md`, and start **Phase 1A (Stitch mockups)** on Opus 5.5.
 
 ---
 

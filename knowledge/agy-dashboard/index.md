@@ -1,0 +1,18 @@
+---
+okf_version: "0.2"
+type: Knowledge Index
+title: AGY Dashboard — Private Planning Hub
+description: Progressive disclosure index for AGY Dashboard v3 planning backlog, implementation plan, and session log.
+tags: [agy-dashboard, okf, planning, v3]
+status: active
+---
+
+# AGY Dashboard — Private Planning Hub
+
+Local private planning & session continuity bundle for [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) (synced across Windows & macOS via `agy-workspace`).
+
+## Contents
+
+- [Planning Backlog & `/grill-me` Decisions](./planning_backlog.md) — North Star, 15 `/grill-me` decisions (Q1–Q15), and backlog items.
+- [v3 Implementation Plan](./v3_implementation_plan.md) — Phased execution plan (Phase 1A Stitch mockups → Phase 1B build + meter fix → Phase 1C review → v3.1–v3.4 milestones) with model routing and verification steps.
+- [Session Log & Handover](./log.md) — Chronological handover log for resuming seamlessly on Windows or macOS.
