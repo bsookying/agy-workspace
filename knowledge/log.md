@@ -1,5 +1,21 @@
 # Master Workspace Portfolio Log
 
+## 2026-12-10 - `[Windows]` AGY Dashboard v2.1 Coach Playbook, Multi-Account Git Identity & v3 Planning Backlog
+
+* **`[Windows]` `agy-dashboard` (`github.com/learnaiwithhappy/agy-dashboard`, `main` @ `542b948`)**:
+  - Shipped **v2.1 Smart Rules & Skills Coach Playbook** (`4222349`): new `coach.py` (corrections, error signatures, workflow themes, tool loops, context bloat), a 14-day lookback, read-only `GEMINI.md` duplicate hiding, Dismiss/Applied stored in localStorage, Copy AGY Prompt / Copy Markdown buttons, `💡 Try:` skill chips, Stream-Safe masking, 11 `unittest` cases passing. Fix `542b948`: corrected the Windows Python guidance (`py -0p` fails → `where.exe python`, take the first non-WindowsApps entry).
+  - Registered as Project #10 in `index.md`.
+* **Global `GEMINI.md` rules added from Coach cards**: Windows real-Python path (`$env:LOCALAPPDATA\Python\bin\python.exe`) and **Git Author Identity (Auto by GitHub Account)**.
+* **Multi-account git identity**: `~/.gitconfig` `includeIf "hasconfig:remote.*.url:..."` → `~/.gitconfig-bsookying` / `-learnaiwithhappy` / `-beerjudgemobile`, with a `bsookying/learn-ai-with-happy` override → channel identity, plus `user.useConfigOnly = true`. Cleared repo-local identities in 20 repos. Backup: `~/.gitconfig.bak-20261210`.
+* **v3 Planning Backlog** captured at [`~/knowledge/agy-dashboard/planning_backlog.md`](file:///C:/Users/benso/knowledge/agy-dashboard/planning_backlog.md):
+  - North Star: help users get the most out of their Gemini subscription and keep improving their AI habits, via the "so what?" test.
+  - Bug: the context/compact meter doesn't update after `/compact`.
+  - Feature areas: UI overhaul and pill organization; embedded AGY terminal; beginner-friendly Overview/Usage; Top Tools rework (7 ideas); Recent Tasks & Coach overhaul; Skills overhaul + `nlm-cli` underused-skills **audio briefing** (inline player, cached by the local server) + skill on/off toggles; Repos tab; MCP & Plugin management.
+  - Found: `nlm-cli` v0.16.9 is installed, but `nlm login --check` reports no `default` profile and the MCP isn't loaded in AGY yet.
+* **Next Step**: Run a big `/grill-me` → `/plan` session over the backlog (start with the North Star + information architecture, then the terminal/write-backend decision).
+
+---
+
 ## 2026-12-10 - `[Windows]` `@LearnAIwithHappy` Episode #1 Locked (`jDKuS53OJro`), Mac Replication & `[Windows]` Ep #2 Tangent Checkpoint
 
 * **`[Windows]` `learn-ai-with-happy` (`@LearnAIwithHappy` · `UC7kfCsqqwIcAUk21EXi4j1w`)**:

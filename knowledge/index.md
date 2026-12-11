@@ -143,6 +143,14 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
   * [Mentor Guide](file:///C:/Users/benso/source/repos/ai-bootcamp/tracks/claude-corps/MENTOR_GUIDE.md)
   * [Bootcamp Session Log](file:///C:/Users/benso/source/repos/ai-bootcamp/docs/log.md)
 
+### 10. [AGY Dashboard](file:///C:/Users/benso/source/repos/agy-dashboard/docs/index.md)
+* **Path**: `C:\Users\benso\source\repos\agy-dashboard`
+* **Repository**: [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) *(Public)*
+* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`eedeea0`)
+* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" dashboard: skills explorer, usage and quota stats, Recent Tasks, and a **Smart Rules & Skills Coach Playbook** (14-day local heuristics, copy-only suggestions, Stream-Safe Mode). Run: `launch.bat` → `http://127.0.0.1:8765/`.
+* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `collectors.py`, `coach.py`), single-file `template.html`, `unittest`, Playwright for verification.
+* **Private Planning Hub**: [Planning Backlog (v3 big planning session)](file:///C:/Users/benso/knowledge/agy-dashboard/planning_backlog.md)
+
 ---
 
 ## Federated Knowledge Guidelines

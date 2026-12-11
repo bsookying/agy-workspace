@@ -12,6 +12,7 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 * [YouTube Channel Private Ops (`@learnaiwithhappy`)](./youtube_channel_ops.md) - Private Channel ID (`UC7kfCsqqwIcAUk21EXi4j1w`), Google Cloud `yt-manager` OAuth setup, uploaded video registry, and macOS replication steps.
 * [My Killer AI Setup — Master Ecosystem Map](./my_killer_ai_setup.md) - Complete 11-tool, 2-layer inventory, Mermaid connection map, and capabilities of the portable Windows ↔ Mac AI operating system.
 * [Video #1 Lessons Learned & Mac Replication Playbook](./ep01_lessons_learned_and_mac_playbook.md) - Hard-won production lessons, Playwright/FFmpeg/TTS/YouTube API pitfalls, visual craft standards, and 5-step MacBook replication checklist.
+* [Zero-Install Browser Delivery for Lab Videos](./browser_based_lab_delivery.md) - Decision matrix and parked roadmap for 1-click browser labs (**Google Colab** for Python/AI/telemetry, **GitHub Codespaces** & **Google Cloud Shell** via `compose.yml` + `.devcontainer` for Podman/Docker container & network labs).
 
 ---
 
