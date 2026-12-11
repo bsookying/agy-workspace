@@ -1,73 +1,80 @@
 {
   "mcpServers": {
+    "gemini-notebook": {
+      "serverUrl": "https://notebook.googleapis.com/mcp",
+      "disabled": false
+    },
+    "google-drive": {
+      "serverUrl": "https://drivemcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-docs": {
+      "serverUrl": "https://docsmcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-sheets": {
+      "serverUrl": "https://sheetsmcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-slides": {
+      "serverUrl": "https://slidesmcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-gmail": {
+      "serverUrl": "https://gmailmcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-calendar": {
+      "serverUrl": "https://calendarmcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-tasks": {
+      "serverUrl": "https://tasksmcp.googleapis.com/mcp/v1",
+      "disabled": false
+    },
+    "google-dev-knowledge": {
+      "serverUrl": "https://developerknowledge.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "{{MCP_HEADER_GOOGLE_DEV_KNOWLEDGE_X_GOOG_API_KEY}}"
+      },
+      "disabled": false
+    },
+    "stitch": {
+      "serverUrl": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "{{MCP_HEADER_STITCH_X_GOOG_API_KEY}}"
+      },
+      "disabled": false
+    },
+    "obsidian": {
+      "serverUrl": "http://127.0.0.1:27123/mcp",
+      "headers": {
+        "Authorization": "{{MCP_AUTH_OBSIDIAN}}"
+      },
+      "disabled": false
+    },
     "chrome-devtools": {
+      "command": "npx",
       "args": [
         "-y",
         "chrome-devtools-mcp@latest"
       ],
-      "command": "npx",
       "disabled": false
     },
     "playwright": {
+      "command": "npx",
       "args": [
         "-y",
         "@playwright/mcp@latest"
       ],
-      "command": "npx",
       "disabled": false
     },
-    "dart-flutter": {
+    "colab-mcp": {
+      "command": "uvx",
       "args": [
-        "mcp-server"
-      ],
-      "command": "dart",
-      "disabled": false
-    },
-    "revenuecat": {
-      "disabled": false,
-      "serverUrl": "https://mcp.revenuecat.ai/mcp"
-    },
-    "stitch": {
-      "disabled": false,
-      "headers": {
-        "X-Goog-Api-Key": "{{MCP_HEADER_STITCH_X_GOOG_API_KEY}}"
-      },
-      "serverUrl": "https://stitch.googleapis.com/mcp"
-    },
-    "supabase": {
-      "disabled": false,
-      "serverUrl": "https://mcp.supabase.com/mcp"
-    },
-    "mcp-lambdatest": {
-      "disabled": false,
-      "headers": {
-        "Authorization": "{{MCP_AUTH_MCP_LAMBDATEST}}"
-      },
-      "serverUrl": "https://mcp.lambdatest.com/mcp"
-    },
-    "mcp-adb": {
-      "command": "{{HOME}}/.gemini\\mcp-venvs\\adb\\Scripts\\r-adb-mcp-server.exe",
-      "args": [],
-      "env": {
-        "ANDROID_HOME": "{{HOME}}/AppData\\Local\\Android\\Sdk",
-        "ANDROID_SDK_ROOT": "{{HOME}}/AppData\\Local\\Android\\Sdk",
-        "PATH": "{{HOME}}/AppData\\Local\\Android\\Sdk\\platform-tools;{{HOME}}/AppData\\Local\\Android\\Sdk\\emulator;C:\\Windows\\System32"
-      },
-      "disabled": false
-    },
-    "mcp-fb-page": {
-      "command": "{{HOME}}/AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
-      "args": [
-        "{{HOME}}/.gemini\\config\\plugins\\fb-community-manager\\skills\\fb-community-page\\scripts\\fb_mcp_server.py"
+        "git+https://github.com/googlecolab/colab-mcp"
       ],
       "disabled": false
-    },
-    "obsidian": {
-      "disabled": false,
-      "serverUrl": "https://127.0.0.1:27124/mcp/",
-      "headers": {
-        "Authorization": "{{MCP_AUTH_OBSIDIAN}}"
-      }
     }
   }
 }
