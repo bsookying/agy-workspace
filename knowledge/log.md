@@ -1,5 +1,15 @@
 # Master Workspace Portfolio Log
 
+## 2026-12-12 - `[Windows]` AGY Dashboard `v3.0.0` Shipped & `v4` Phase 4A Stitch Mockups Complete
+
+* **`[Windows]` `agy-dashboard` (`github.com/learnaiwithhappy/agy-dashboard`, `main` @ `4c5bb91`, Tag `v3.0.0`)**:
+  - **Shipped `v3.0.0`** (`54/54` unit & security tests passing, `--snapshot` offline bundle clean, Playwright 6-tab Dark/Light + `Stream-Safe: ON` verified with `0` console/CSP errors): modular CVD-safe *Obsidian Focus* UI, `/compact` `CHECKPOINT` meter fix, 7-step loopback safe-write backend (`actions.py`), Coach Brain & AI Habits Score, Actionable Tool Habits, Guided Tip of the Day, Swarm Traces, Skills Manager + opt-in Gemini Notebook (`nlm`) audio briefing, Multi-Account Repos Hub + local Commit with diff & Undo, sanitized MCP Tool Drawer, and 3-step Welcome Guide.
+  - **Locked `v4` Plan (`Embedded Terminal Cockpit & Live Control`)** via 9-question `/grill-me` → `/plan` ([`~/knowledge/agy-dashboard/v4_implementation_plan.md`](./agy-dashboard/v4_implementation_plan.md)): resizable Split-Pane Drawer + 3-Column Cockpit Mode, 100% zero-install stack (vendored MIT `xterm.js`, stdlib Windows ConPTY `ctypes` / POSIX `pty`, stdlib RFC 6455 WebSocket), strict `agy`-only PTY security gate + 30s single-use `ws_ticket` + `--no-terminal`, 3-tab Launch Bar, stage-without-Enter `▶ Send to Terminal`, equal-length Stream-Safe PTY scrubbing + Blur Curtain + `maskBranchName()`, cached `agy usage --json` Live Quota Sync, safe MCP/Plugin toggles, Idle Conversation Compactor, real-time SSE HUD watcher, and non-intrusive Live Co-Pilot bar.
+  - **Completed Phase 4A (Stitch Mockups & Neon Visual Audit):** Generated Split-Pane (`screens/e54a4dbdf75c4443b23652f1f9802ce5`) and 3-Column Cockpit (`screens/1e07db99bd2d46f9b5010c46d4f4e19c`) renders in Stitch project `6512477605481222129`, audited contrast/layout with Gemini 4 Neon, and locked Section 6 into [`~/knowledge/agy-dashboard/DESIGN.md`](./agy-dashboard/DESIGN.md).
+  - **Next Step:** Switch Orchestrator Planner to **Gemini 4 Carbon** (Executor: **Gemini 4 Hydrogen**) to build **Milestone v4.1** (`pty_bridge.py`, `ws_stdlib.py`, 8-step ticket gate, `tests/test_terminal_v41.py`) — or run `v4.1 → v4.0.0` via `/goal`.
+
+---
+
 ## 2026-12-10 - `[Windows]` AGY Dashboard v2.1 Coach Playbook, Multi-Account Git Identity & v3 Planning Backlog
 
 * **`[Windows]` `agy-dashboard` (`github.com/learnaiwithhappy/agy-dashboard`, `main` @ `542b948`)**:
