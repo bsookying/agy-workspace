@@ -17,3 +17,16 @@ tags: [agy-dashboard, log, handover, okf]
 - Updated OKF index ([index.md](./index.md)) and Master Portfolio Catalog (`~/knowledge/index.md`).
 
 **Next Step:** On Mac, run `python3 ~/knowledge/scripts/sync_agy.py pull` (or say `"catch me up"`), pull `learnaiwithhappy/agy-dashboard` (`main`), confirm the 3 open questions in [v3_implementation_plan.md](./v3_implementation_plan.md), switch to **Claude Opus 5.5**, and start **Phase 1A: Stitch mockups**.
+
+## 2026-12-11 — PRD Gap Analysis, `/grill-me` Scope Lock & Server Restart
+
+### Shipped
+- Restarted the local v2 AGY Dashboard server outside the sandbox on `http://127.0.0.1:8765/` (`HTTP 200`).
+- Exported & analyzed `Antigravity CLI Dashboard & Command Center — PRD.md` against `agy-dashboard` v2 and [v3_implementation_plan.md](./v3_implementation_plan.md).
+- Completed `/grill-me` scope lock and documented all decisions in [prd_gap_analysis.md](./prd_gap_analysis.md), [v3_implementation_plan.md](./v3_implementation_plan.md), and [index.md](./index.md):
+  - Keep v3 as a zero-dependency local companion + allowlisted writer (`v4+` for CLI proxy/routing, Colab tunnels, Credential Vault, 2-way `antigravity.config` sync, SaaS tiers).
+  - Fold into `v3.2`: Guided **Tip of the Day** (US-10), **Read-only Swarm & Subagent view** (US-11), and **Session search + JSON export** (US-02).
+  - Fold into `v3.4`: **One-click "Commit to Repo" (local commit only)** (US-07) using existing `~/.gitconfig` `includeIf` identity.
+  - Confirmed all 3 Phase 1 open questions (`~/.agy-dashboard/`, `skill_categories.json` override, 3 Stitch Home mockups).
+
+**Next Step:** Switch to **Claude Opus 5.5** (for Stitch direction & visual review) and say `"go"` to start **Phase 1A** (generate 3 Home mockups in Stitch).

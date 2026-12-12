@@ -44,11 +44,12 @@ Research subagents are always `research` on `flash_lite` (or `flash` for deep ar
 > [!WARNING]
 > **Behaviour change:** the old Overview / Tasks / Skills / Infra tabs become **Home · Usage · Coach · Skills**. Repos and MCP & Plugins move behind a **Pro mode** toggle (stored in `localStorage`, off by default). Nothing is removed. It's regrouped.
 
-## Open Questions
+## Open Questions (Resolved 2026-12-11)
 
-1. **Skill categories (Q10, left open):** I propose keeping the existing keyword rules (`CATEGORY_RULES`) plus an optional user override file `~/.agy-dashboard/skill_categories.json` (`{"skill-id": "Marketing"}`). It's read-only in Phase 1, and v3.1 adds an "Edit category" action through the write backend. OK?
-2. **Where the dashboard's own state lives** (overrides, cache, `.bak` files, actions history, audio): `~/.agy-dashboard/`. It's outside the repo and outside `~/.gemini`, so we never touch AGY's own config except for allowlisted writes. OK?
-3. **Mockup count:** 3 Home directions (e.g. *Calm Coach*, *Focus Cards*, *Friendly Gauge*) or 2?
+1. **Skill categories:** ✅ **Confirmed** — keep `CATEGORY_RULES` plus optional `~/.agy-dashboard/skill_categories.json` override (read-only in Phase 1, editable in v3.1).
+2. **Dashboard state directory:** ✅ **Confirmed** — `~/.agy-dashboard/` (outside the repo and `~/.gemini`).
+3. **Mockup count:** ✅ **Confirmed** — **3** Home directions (*Calm Coach*, *Focus Cards*, *Friendly Gauge*).
+4. **PRD Reconciliation ([prd_gap_analysis.md](./prd_gap_analysis.md)):** ✅ **Confirmed** — keep v3 as a zero-dependency local companion + allowlisted writer (defer CLI proxy, Colab tunnels, Vault, 2-way `antigravity.config` sync, and SaaS tiers to v4+); fold **Tip of the Day**, **Read-only Swarm & Subagent view**, **Session search + JSON export** into `v3.2`, and **local-only Commit to Repo** into `v3.4`.
 
 ---
 
@@ -216,6 +217,9 @@ New tab tour, Pro mode, screenshots (Stream-Safe on) in `docs/screenshots/`.
   - Skill reach: matched-but-unloaded skills
 - Shows the change vs last week and the top 3 actions.
 - **Tool Habits** card (all 7 ideas): failure rate + error signatures, wasted-call detector, token cost per tool, better-tool suggestions, week-over-week trend → action cards. Mix, timeline and raw counts → HUD strip.
+- **Guided "Tip of the Day"** (PRD US-10): daily bite-sized tip targeting untried commands/skills with *"Try It Now"*, complete, skip, and mute controls.
+- **Read-only Swarm & Subagent view** (PRD US-11): trace `invoke_subagent` handoffs, parent/child runs, and stalls/loops from `transcript.jsonl`.
+- **Session search + JSON export** (PRD US-02): filterable session history & one-click JSON export.
 - Sessions become 3-line stories: "Needs attention" ranked by improvement room, then a collapsed "Went well ✅".
 - Try chip expands to **Why / How it helps / Copy-Apply**, hidden on efficient sessions.
 
@@ -228,6 +232,7 @@ New tab tour, Pro mode, screenshots (Stream-Safe on) in `docs/screenshots/`.
 
 **v3.4 Pro tabs (⚙️ + 🔍)**
 - Repos: auto-discover `~/source/repos/*`. Show identity (includeIf result), branch, dirty, ahead/behind, last commit, commit-quality badge (conventional subject + body), warnings, cross-repo feed. `gh` PR/CI only if installed.
+- **One-click "Commit to Repo" (local only)** (PRD US-07): staged file preview + editable multi-line conventional commit message via `v3.1` action backend using existing `~/.gitconfig` `includeIf` identity (never pushes automatically).
 - MCP & Plugins: name / transport / command only (**never env, headers, args values**), tool counts from `mcp/<server>/`, last-used from transcripts, plugin skill counts, "installed but never used" Coach tips.
 
 ---

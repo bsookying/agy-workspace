@@ -37,6 +37,7 @@
     "| `2026-12-09 20:12` | Ep 1 Final Lock (V20), Mac Replication & Ep 2 Master V1 Build | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `564` | `594` | `549,312` | **`54.93 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) for scripting/HTML/FFmpeg pipeline; Gemini 4 Argon for visual QA & multimodal video audits |",
     "| `2026-12-10 22:58` | AGY Dashboard v2.1 Coach + git identity + v3 planning backlog | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `169` | `206` | `195,877` | **`19.59 cr`** | None (Direct) | Claude Sonnet 5.5 \u2014 backlog capture and docs are light; Sonnet on the separate Claude pool is cheaper than Opus |",
     "| `2026-12-10 23:31` | AGY Dashboard v3 /plan & Mac Handover | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `226` | `262` | `252,928` | **`2.02 cr`** | None (Direct) | Claude Opus 5.5 \u2014 multi-decision planning synthesis |",
-    "| `2026-12-11 07:30` | AGY Dashboard v3 /plan + NotebookLM Deep Dive & Wrapup | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `243` | `281` | `266,493` | **`2.13 cr`** | None (Direct) | Claude Opus 5.5 (/plan) + Gemini 4 Hydrogen (logging, NotebookLM & wrapup) |"
+    "| `2026-12-11 07:30` | AGY Dashboard v3 /plan + NotebookLM Deep Dive & Wrapup | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `243` | `281` | `266,493` | **`2.13 cr`** | None (Direct) | Claude Opus 5.5 (/plan) + Gemini 4 Hydrogen (logging, NotebookLM & wrapup) |",
+    "| `2026-12-11 19:53` | AGY Dashboard PRD gap analysis & OKF scope lock | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `274` | `316` | `289,730` | **`2.32 cr`** | None (Direct) | Claude Opus 5.5 \u2014 multi-doc PRD vs. plan synthesis |"
   ]
 }
