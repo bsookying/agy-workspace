@@ -1,11 +1,11 @@
 ---
 okf_version: "0.2"
 type: Design System
-title: "Design System: AGY Dashboard v3 (Obsidian Focus — CVD-Safe)"
+title: "Design System: AGY Dashboard v3 & v4 (Obsidian Focus — CVD-Safe)"
 description: Semantic design system and CSS token source of truth synthesized from Stitch project 6512477605481222129 with WCAG 1.4.1 color-blind accessibility guardrails.
-tags: [agy-dashboard, design-system, stitch, accessibility, cvd, v3]
+tags: [agy-dashboard, design-system, stitch, accessibility, cvd, v3, v4]
 status: approved
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Design System: AGY Dashboard v3
@@ -74,3 +74,30 @@ AGY Dashboard v3 pairs **Linear/Raycast-inspired task-first clarity** with a **c
 - **Top Navigation Bar:** Persistent single-row header with brand mark left, core tabs (`Home · Usage · Coach · Skills`) plus conditional Pro tabs (`Repos · MCP & Plugins`) center-left with a `2px` Electric Indigo active underline, and global utility controls (`Refresh · Auto 30s`, `Stream-Safe`, `Glossary ?`, `Theme`, `Pro mode`) right.
 - **Two-Column Asymmetric Split (Home & Coach):** `65%` primary action/story column on the left + `35%` sticky gauge/reference rail on the right (`>= 1024px`), stacking cleanly to a single column below `1024px`.
 - **Faceted Library Split (Skills):** Fixed `260px` left facet rail (`Status`, `Source`, `Category`) paired with a responsive 3-column card grid (`2` columns at `1024px`, `1` column on mobile).
+
+---
+
+## 6. Embedded Terminal Drawer, Cockpit Mode & Co-Pilot Bar (v4 Addendum)
+
+**v4 Stitch Reference Screens (Project `6512477605481222129`, Asset `assets/206efeab751548ab852602dbaa328235`):**
+- **Split-Pane Terminal Drawer:** `screens/e54a4dbdf75c4443b23652f1f9802ce5` (`2560×2072`)
+- **Full 3-Column Cockpit Mode:** `screens/1e07db99bd2d46f9b5010c46d4f4e19c` (`2560×2048`)
+
+### Terminal & Cockpit Surface Tokens
+- **Recessed PTY Canvas (`--term-bg`):** `#090D13` in Dark theme (`#0F172A` high-contrast dark terminal even in Light theme, with `#1E293B` frame border so ANSI colors remain legible across both themes).
+- **Terminal Typography:** `13px` / `1.45` line-height `JetBrains Mono, Consolas, Menlo, monospace`, zero letter-spacing distortion so Unicode box-drawing borders (`┌─┐│└─┘`) remain column-aligned under equal-length Stream-Safe scrubbing.
+- **Resize Divider:** `4px` hit target (`1px` visible `#293241` hairline, brightening to `#6366F1` Electric Indigo on hover/drag/keyboard focus) clamping Split-Pane Drawer width between `320px` and `65%` of viewport width.
+- **Blur Curtain (`.is-blurred`):** `filter: blur(10px)` over the `xterm.js` viewport with an explicit high-contrast centered `"Terminal Blurred — Click Unblur"` pill when active.
+
+### Layout Grid Specifications
+- **Split-Pane Workspace (`.workspace-split-shell`):** Left dashboard pane (`flex: 1; min-width: 480px;`) + `4px` draggable divider + Right docked AGY Terminal Drawer (`width: var(--terminal-drawer-w, 45%)`, `min-width: 320px`). Stacks vertically below `1024px`.
+- **3-Column Cockpit Mode (`body[data-layout="cockpit"]`):** Full-viewport height (`calc(100vh - var(--header-h))`) 3-column CSS Grid:
+  - **Left HUD Rail (`270px`):** `Sync Live Quota (agy usage)`, Gemini 5h/7d & Claude Reserve meters (all with permanent `70%` & `85%` vertical ticks), Chat Whiteboard meter + **`▶ Stage /compact`**, and compact AI Habits Score (`4` labeled mini-pillars).
+  - **Center Terminal Command Center (`minmax(460px, 1fr)`):** 3-tab Session Strip (`MAX_TERMINAL_SESSIONS = 3`) + `Blur Curtain` toggle → compact Launch Bar (`Workspace`, `New/Continue/Resume`, `Model`, `Mode`, `Stop`) → Non-Intrusive Live Co-Pilot Bar (`aria-live="polite"`) → Quick-Slash Chip Bar (`/compact`, `/plan`, `/grill-me`, `/wrapup`, `/usage`) → Full-height `xterm.js` canvas → slim `28px` staging hint footer (`Staged — review & press Enter to run`).
+  - **Right Coach & Swarm Rail (`310px`):** Top 2 Coach fix cards (`▶ Send to Terminal` + `Apply`), Active Swarm & Subagent Trace (`✓ Healthy` / `▲ Loop`), Recommended Skills quick-stage rows (`▶ Stage`), and compact MCP Status strip.
+
+### Neon Visual & Accessibility Audit Guardrails (Mandatory for v4.2 Build)
+1. **Preserve 2-Row Header (Zero Nav Collision):** Never cram the 6 tabs and 8 utility controls (`>_ Terminal`, `Cockpit`, `Refresh`, `Stream-Safe`, `History`, `Glossary ?`, `Theme`, `Pro Mode`) onto one row; keep Row 1 for Brand + Utilities and Row 2 (`<nav class="tab-bar-wrap">`) for tabs so controls never collide with `MCP & Plugins` at `1280px`–`1440px`.
+2. **WCAG AA Button Ink on Electric Indigo:** Every primary Electric Indigo (`#6366F1` dark / `#4F46E5` light) CTA (`▶ Send to Terminal`, `▶ Stage /compact`, `Sync Live Quota`, `Cockpit Mode`) MUST use pure `#FFFFFF` (`--accent-fg`) text (`>= 4.5:1` contrast) — never dark text on indigo.
+3. **Zero Bare Status Dots (WCAG 1.4.1):** Replace any bare colored circle dots (`●`) on active session tabs, `Active` indicators, or mini-bars with explicit geometric glyphs + labels (`✓ Live`, `✓ Active`, `▲ Reserve <50%`) and include `70%`/`85%` vertical ticks on every Cockpit fuel/whiteboard bar.
+4. **Single-Row Launch Bar & Native `xterm.js` Prompt:** Keep the Launch Bar compact on one row (icon-compact `■ Stop` when drawer `< 520px`), and render staging directly into the live `xterm.js` canvas without a duplicate fake HTML input box below it.

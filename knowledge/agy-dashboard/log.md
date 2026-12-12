@@ -154,3 +154,18 @@ tags: [agy-dashboard, log, handover, okf]
 - Updated [index.md](./index.md) and Master Portfolio Catalog (`~/knowledge/index.md`) while keeping `C:\Users\benso\source\repos\agy-dashboard` clean on `v3.0.0` (`4c5bb91`).
 
 **Next Step:** Switch to **Orchestrator (Neon)** or **Gemini 4 Neon** (protecting Claude `<50%` weekly reserve) and say `"go"` for **Phase 4A: Stitch Cockpit & Split-Pane Terminal Mockups**.
+
+## 2026-12-12 — Phase 4A Complete: Stitch v4 Mockups (Split-Pane + 3-Col Cockpit) & `DESIGN.md` §6
+
+### Shipped
+- Generated and downloaded 2 desktop Stitch mockups in project `6512477605481222129` (`assets/206efeab751548ab852602dbaa328235`):
+  - **Screen 1 — Split-Pane Terminal Drawer** (`screens/e54a4dbdf75c4443b23652f1f9802ce5`, `2560×2072`)
+  - **Screen 2 — Full 3-Column Cockpit Mode** (`screens/1e07db99bd2d46f9b5010c46d4f4e19c`, `2560×2048`)
+- Completed **Gemini 4 Neon** visual & WCAG 1.4.1 CVD audit and locked 4 mandatory implementation guardrails in **Section 6** of [`DESIGN.md`](./DESIGN.md):
+  1. Preserve the **2-row header** so `>_ Terminal` / `Cockpit` never collide with `MCP & Plugins`.
+  2. Enforce `#FFFFFF` (`--accent-fg`) button ink on all Electric Indigo CTAs.
+  3. Replace any bare colored circle dots (`●`) with geometric glyphs (`✓`/`▲`/`◆`) + labels + `70%`/`85%` gauge ticks.
+  4. Keep the Launch Bar single-row and render prompt staging natively inside `xterm.js` (no duplicate HTML prompt bar below canvas).
+- Marked Phase 4A complete in [v4_implementation_plan.md](./v4_implementation_plan.md) and [index.md](./index.md) while keeping `C:\Users\benso\source\repos\agy-dashboard` clean at `v3.0.0`.
+
+**Next Step:** Switch Orchestrator Planner to **Gemini 4 Carbon** (Executor: **Gemini 4 Hydrogen**) and say `"go"` for **Milestone v4.1 (Zero-Dep PTY + Loopback WebSocket Engine & Security Gate)**.

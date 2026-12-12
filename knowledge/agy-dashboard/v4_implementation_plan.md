@@ -90,14 +90,14 @@ Every surface in `v4` continues to pass the **"So what?" test**:
 
 > **Quota Guardrail:** Because the `CLAUDE AND GPT MODELS` weekly pool has `< 50%` remaining with ~6 days until reset while `GEMINI MODELS` has ~75% remaining, default all phases below to the **`GEMINI MODELS`** pool unless Gemini 5h burst crosses `70%`.
 
-### 🎨 Phase 4A — Stitch Mockups & `DESIGN.md` v4 Addendum
+### 🎨 Phase 4A — Stitch Mockups & `DESIGN.md` v4 Addendum — ✅ Complete (2026-12-12)
 - **Model:** **`Orchestrator (Neon)`** or **`Gemini 4 Neon`** (`GEMINI MODELS` pool — strongest visual layout & accessibility taste while protecting Claude weekly reserve).
 - **Deliverables:**
-  1. Generate 2 Stitch screens in project `6512477605481222129`:
-     - *Screen 1:* Split-Pane Terminal Drawer + Co-Pilot Bar + Quick-Slash Chips docked alongside Home.
-     - *Screen 2:* Full 3-Column Cockpit Mode (left Fuel & Whiteboard HUD, center interactive AGY Terminal + Launch Bar, right Coach / Swarm Trace / Skills quick-stage).
-  2. Review CVD-safe contrast, `1px` steel hairlines, luminance separation, and keyboard focus rings.
-  3. Append **Section 6 (Embedded Terminal Drawer, Cockpit & Co-Pilot Bar)** to [`DESIGN.md`](./DESIGN.md).
+  1. Generated 2 Stitch screens in project `6512477605481222129` (`assets/206efeab751548ab852602dbaa328235`):
+     - *Screen 1 (`screens/e54a4dbdf75c4443b23652f1f9802ce5`, `2560×2072`):* Split-Pane Terminal Drawer + Co-Pilot Bar + Quick-Slash Chips docked alongside Home.
+     - *Screen 2 (`screens/1e07db99bd2d46f9b5010c46d4f4e19c`, `2560×2048`):* Full 3-Column Cockpit Mode (left Fuel & Whiteboard HUD, center interactive AGY Terminal + Launch Bar, right Coach / Swarm Trace / Skills quick-stage).
+  2. Audited CVD-safe contrast, 2-row header clearance, `#FFFFFF` CTA ink on Electric Indigo, and glyph-only status badges.
+  3. Appended **Section 6 (Embedded Terminal Drawer, Cockpit & Co-Pilot Bar)** to [`DESIGN.md`](./DESIGN.md).
 - **Checkpoint:** Run Phase-Boundary Ritual (`log.md`, OKF, `log_model_usage.py`, `sync_agy.py push`) → stop for **Orchestrator (Carbon)**.
 
 ### ⚙️ Milestone v4.1 — Zero-Dep PTY + Loopback WebSocket Engine & Security Gate
