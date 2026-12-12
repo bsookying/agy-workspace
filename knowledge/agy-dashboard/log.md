@@ -78,3 +78,11 @@ tags: [agy-dashboard, log, handover, okf]
 - Verified `21 / 21` unit tests pass (`0.093s`) and committed + pushed **Phase 1** to `learnaiwithhappy/agy-dashboard` (`dafa2c0`).
 
 **Next Step:** Run `/compact` (if context is large), switch to **Claude Opus 5.5** (for `v3.1` loopback write-backend security architecture), then say `"go"` for **Milestone v3.1**.
+
+## 2026-12-11 — v3.1 Security Design (Opus 5.5)
+
+### Shipped
+- Wrote [v3_1_safe_write_design.md](./v3_1_safe_write_design.md): threat model (CSRF, DNS rebinding, traversal, stale preview, snapshot token leak), 7-step request gate (Host check on all requests; Origin + JSON + 16 KB cap + per-launch token on POST; no CORS), typed action allowlist (`coach.apply_rule` by card id, `skill.disable/enable` for Personal + Community roots only, `quota.set`, `quota.calibrate`; `git.commit` reserved as 501), one-shot preview ids with hash guard, byte-exact `.bak` + atomic writes + append-only `actions.jsonl` undo, `~/.agy-dashboard/quota_config.json` overlay, new Claude pool `claude_windows` (estimated tokens), UI wiring, and an 11-item test matrix.
+- Decision: no invented AI Pro/Ultra preset numbers; ship `calibrated-default` + `custom` + Calibrate.
+
+**Next Step:** Switch to **Claude Sonnet 5.5** and say `go` to build v3.1 following section 8 of the design doc.
