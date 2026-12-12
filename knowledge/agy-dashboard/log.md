@@ -61,3 +61,20 @@ tags: [agy-dashboard, log, handover, okf]
 - Updated repo documentation (`README.md`, `docs/index.md`, `docs/roadmap.md`, `DESIGN.md`).
 
 **Next Step:** Run `/compact` (context is currently ~182K), switch to **Claude Opus 5.5** (or stay on **Gemini 4 Carbon** since Argon is unavailable), and say `"go"` for **Phase 1C: Visual + Accessibility Review & Commit** (Playwright screenshots across tabs × dark/light × Beginner/Pro × Stream-Safe at 1440 & 1024 + `ux-audit` + `ui-a11y` + `web-design-guidelines` + multi-line git commit & push).
+
+
+## 2026-12-11 — Phase 1C Complete: Playwright Visual/A11y Audit, Polish & Git Push (`dafa2c0`)
+
+### Shipped
+- Audited all 6 tabs live at `http://127.0.0.1:8765/` via Playwright across Dark (*Obsidian Focus*) and Light (*Cool Paper*) themes, Beginner and Pro Mode, `Stream-Safe: ON`, and `1440px` / `1024px` widths using `ux-audit`, `ui-a11y`, and `web-design-guidelines`.
+- Verified live `/compact` meter on this active session (`d6d4a4f9`: `✓ Last /compact saved 74.3% (189.1K → 48.5K)`), keyboard navigation (`ArrowRight`/`ArrowLeft` on `tablist`, `Escape` on Glossary drawer & Skill Preview modal, `/` search focus on Skills), and CVD-safe icons + `70%`/`85%` gauge ticks.
+- Fixed all 5 audit findings:
+  1. Added `web/favicon.svg` + `<link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />` (and data-URI inlining in `agy_dashboard.py` `--snapshot` mode) → **0 console errors, 0 warnings**.
+  2. Wrapped tab bar in semantic `<nav class="tab-bar-wrap" aria-label="Primary navigation">`.
+  3. Added `color-scheme: dark` / `light` and `accent-color: var(--accent)` for crisp dark-mode checkboxes and form controls.
+  4. Tightened `.panel-head`, `.panel-title-row`, and `.meter-figure` wrapping at `1024px` so `ⓘ` tooltips and metric units never orphan onto a second line.
+  5. Removed `border-color` transition lag on `.tab-btn` for instant active-tab feedback.
+- Saved clean `Stream-Safe: ON` screenshots (`docs/screenshots/{home,usage,coach,skills}.png`) and embedded them in `README.md`.
+- Verified `21 / 21` unit tests pass (`0.093s`) and committed + pushed **Phase 1** to `learnaiwithhappy/agy-dashboard` (`dafa2c0`).
+
+**Next Step:** Run `/compact` (if context is large), switch to **Claude Opus 5.5** (for `v3.1` loopback write-backend security architecture), then say `"go"` for **Milestone v3.1**.

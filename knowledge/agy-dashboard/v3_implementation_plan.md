@@ -189,11 +189,11 @@ New tab tour, Pro mode, screenshots (Stream-Safe on) in `docs/screenshots/`.
 
 ---
 
-## Phase 1C: Review & polish (🎨 Argon / 🧠 Opus)
+## Phase 1C: Review & polish (🎨 Argon / 🧠 Opus · Completed ✅ 2026-12-11)
 
-- Playwright MCP: screenshot every tab × dark/light × Beginner/Pro × Stream-Safe on, at 1440 and 1024 widths.
-- Run `ux-audit` (Nielsen heuristics + "so what?" test per card), `ui-a11y` (keyboard path, focus rings, ARIA, contrast), `web-design-guidelines`. Fix findings.
-- Commit with a multi-line conventional message and push (BypassSandbox for git).
+- ✅ Playwright MCP: inspected all 6 tabs × dark/light × Beginner/Pro × Stream-Safe on, at 1440 and 1024 widths; verified live `/compact` meter (`saved 74.3%`) and 0 console/CSP errors.
+- ✅ Ran `ux-audit`, `ui-a11y`, and `web-design-guidelines`: fixed missing SVG favicon (404 + `--snapshot` data-URI inline), `<nav>` landmark, dark-mode `color-scheme` checkboxes, `1024px` HUD header/metric wrapping, and instant tab-indicator switching.
+- ✅ Saved Stream-Safe screenshots to `docs/screenshots/{home,usage,coach,skills}.png`, linked in `README.md`, verified 21/21 unit tests, and pushed `dafa2c0` to `learnaiwithhappy/agy-dashboard`.
 
 `✋ Phase 1 done & logged — run /compact, switch to Opus 5.5, then say "go" for v3.1`
 
