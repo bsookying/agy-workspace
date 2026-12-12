@@ -43,3 +43,21 @@ tags: [agy-dashboard, log, handover, okf]
 - Updated [v3_implementation_plan.md](./v3_implementation_plan.md) and [index.md](./index.md).
 
 **Next Step:** Switch to **Claude Sonnet 5.5** and say `"go"` to execute **Phase 1B: Build** (TDD fix for `/compact` context meter in `collectors.py`, split `template.html` into `web/`, apply `DESIGN.md` CVD-safe tokens across all 6 tabs, and update `docs/`).
+
+## 2026-12-11 — Phase 1B Complete: Modular `web/` v3 UI, CVD-Safe Tokens & `/compact` Meter Fix
+
+### Shipped
+- **TDD Context & `/compact` Meter Fix (`collectors.py` + `tests/test_collectors_ctx.py`):**
+  - Parsed `CHECKPOINT` events in `collect_transcript_telemetry()` to expose `state` (`"measured" | "compacted_pending"`), `last_compaction` (`{at, before, after, saved_pct}`), and `compactions_count` while preserving `ctx_peak` for Coach hygiene rules.
+  - Updated `active_ctx` to pick the conversation with the latest event timestamp that has real human prompts (`<USER_REQUEST>`), preventing subagent brain dirs (`human_prompts=0`) or newer `mtime` touches from hijacking the meter.
+- **Skill Facets & Overrides (`collectors.py`):**
+  - Added `status` (`"used" | "unused"`) to skill records and read-only support for `~/.agy-dashboard/skill_categories.json` category overrides.
+- **Modular Zero-Build Front-End (`web/` + `DESIGN.md`):**
+  - Split monolithic `template.html` into `web/index.html`, `web/css/{tokens,base,components}.css`, and `web/js/{state,util,ui,home,usage,coach,skills,repos,mcp,main}.js`.
+  - Implemented **Home · Usage · Coach · Skills** beginner-first IA plus persistent **Pro Mode** toggle (`Repos` & `MCP & Plugins`), `ⓘ` metric tooltips, **Plain-English AI Glossary** drawer, WCAG 1.4.1 CVD-safe status chips (`✓` `#2DD4BF` / `▲` `#FACC15` / `◆` `#FB7185`), and `70%`/`85%` positional gauge ticks.
+- **CSP-Hardened Static Server & Offline Bundler (`agy_dashboard.py` + `tests/test_static.py`):**
+  - Added path-traversal-safe `/static/*` serving (`{.css, .js, .svg}`), `Content-Security-Policy: default-src 'self'`, `X-Content-Type-Options: nosniff`, and `--snapshot` single-file CSS/ES-module bundling.
+  - All **21 unit tests** (`test_coach.py`, `test_collectors_ctx.py`, `test_static.py`) pass; live server restarted on `http://127.0.0.1:8765/` (`task-856`) and verified `active_ctx.session_id == "d6d4a4f9"` (`7` compactions, last `/compact` saved `69.8%`).
+- Updated repo documentation (`README.md`, `docs/index.md`, `docs/roadmap.md`, `DESIGN.md`).
+
+**Next Step:** Run `/compact` (context is currently ~182K), switch to **Claude Opus 5.5** (or stay on **Gemini 4 Carbon** since Argon is unavailable), and say `"go"` for **Phase 1C: Visual + Accessibility Review & Commit** (Playwright screenshots across tabs × dark/light × Beginner/Pro × Stream-Safe at 1440 & 1024 + `ux-audit` + `ui-a11y` + `web-design-guidelines` + multi-line git commit & push).

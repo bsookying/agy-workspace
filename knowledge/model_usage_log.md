@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`1.45 cr`** (`65` turns · `57,904` tok) | `22 cr` | `20.58 cr` | `[█░░░░░░░░░░░] 6.6%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`8.20 cr`** (`313` turns · `328,010` tok) | `88 cr` | `79.92 cr` | `[█░░░░░░░░░░░] 9.3%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`22.16 cr`** (`885` turns · `886,264` tok) | `634 cr` | `612.24 cr` | `[░░░░░░░░░░░░] 3.5%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`3.61 cr`** (`92` turns · `144,535` tok) | `22 cr` | `18.42 cr` | `[██░░░░░░░░░░] 16.4%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`10.07 cr`** (`328` turns · `402,615` tok) | `88 cr` | `78.05 cr` | `[█░░░░░░░░░░░] 11.4%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`24.32 cr`** (`912` turns · `972,895` tok) | `634 cr` | `610.08 cr` | `[░░░░░░░░░░░░] 3.8%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-11-16 22:47` | Session Wrapup: AGY Plugins & Cross-Platform Sync | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `55` | `72` | `78,074` | **`1.95 cr`** | None (Direct) | — |
 | `2026-11-21 08:59` | LogSimv2 Catch-Up & Living Portfolio Blueprint | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `33` | `71` | `74,244` | **`1.86 cr`** | None (Direct) | — |
 | `2026-11-21 10:08` | Living Portfolio & Resume Engine v1 Build | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `69` | `138` | `139,446` | **`13.94 cr`** | None (Direct) | — |
 | `2026-11-21 15:53` | QA Consolidation (automation-testing), learn-ai-with-happy Foundation & Global Sync | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `283` | `256,795` | **`25.68 cr`** | None (Direct) | — |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-11 07:30` | AGY Dashboard v3 /plan + NotebookLM Deep Dive & Wrapup | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `243` | `281` | `266,493` | **`2.13 cr`** | None (Direct) | Claude Opus 5.5 (/plan) + Gemini 4 Hydrogen (logging, NotebookLM & wrapup) |
 | `2026-12-11 19:53` | AGY Dashboard PRD gap analysis & OKF scope lock | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `274` | `316` | `289,730` | **`2.32 cr`** | None (Direct) | Claude Opus 5.5 — multi-doc PRD vs. plan synthesis |
 | `2026-12-11 20:35` | AGY Dashboard v3 Phase 1A: Stitch mockups (CVD-safe Focus Cards) & DESIGN.md | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `310` | `378` | `327,248` | **`8.18 cr`** | None (Direct) | Gemini 4 Carbon — 0.25x weight multimodal review + Stitch orchestration |
+| `2026-12-11 21:07` | AGY Dashboard v3 Phase 1B Build (meter fix, modular web/ UI, CVD tokens, CSP static server) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `337` | `448` | `413,917` | **`10.35 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) or Claude Sonnet 5.5 — ideal 4x lighter credit spend for multi-file Python/HTML/CSS/JS build & TDD |
