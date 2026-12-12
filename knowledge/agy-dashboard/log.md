@@ -169,3 +169,16 @@ tags: [agy-dashboard, log, handover, okf]
 - Marked Phase 4A complete in [v4_implementation_plan.md](./v4_implementation_plan.md) and [index.md](./index.md) while keeping `C:\Users\benso\source\repos\agy-dashboard` clean at `v3.0.0`.
 
 **Next Step:** Switch Orchestrator Planner to **Gemini 4 Carbon** (Executor: **Gemini 4 Hydrogen**) and say `"go"` for **Milestone v4.1 (Zero-Dep PTY + Loopback WebSocket Engine & Security Gate)**.
+
+## 2026-12-12 — Milestone v4.1 Complete: Zero-Dep PTY + WebSocket Engine & Security Gate (Claude Opus 5.5)
+
+### Built & Verified (uncommitted in `agy-dashboard`, on top of `v3.0.0`)
+- **New `pty_bridge.py`:** Windows ConPTY through `ctypes` + POSIX `pty`; spawns only `agy`/`agy.exe`; closed argv allowlist (`session_mode`, hex `conversation_id`, `model`, `mode`, `effort`); `--dangerously-skip-permissions` unreachable; workspace limited to `~` or discovered/configured repos; 3-session cap; 30s single-use `ws_ticket`; scrollback replay on reconnect; equal-length Stream-Safe scrubbing that survives names/emails split across output chunks.
+- **New `ws_stdlib.py`:** RFC 6455 codec (masked client frames required, 64 KB frame / 256 KB message caps, ping/pong, fragmentation, close).
+- **`agy_dashboard.py`:** `GET /api/terminal/{status,ws}`, `POST /api/terminal/{session,ticket,close}`, `--no-terminal`, loopback-only `ws://` in CSP, PTY shutdown on exit.
+- **Tests:** new `tests/test_terminal_v41.py` (23) → **`77/77`** total pass, v3 tests untouched.
+- **Real-socket E2E:** TCP + WebSocket + ConPTY child (Python echo, no `agy` quota) confirmed upgrade, output, staging without Enter, Stream-Safe masking, exit code. It caught one real bug — the `101` was sent as `HTTP/1.0` (browsers reject it) — fixed + test-pinned.
+- **Plan deviations:** resize goes over the WebSocket (no `/api/terminal/resize`); added `POST /api/terminal/ticket` for Reconnect.
+- **Note:** The live daemon on `:8765` still runs `v3.0.0` code; restart it once the v4.2 UI lands.
+
+**Next Step:** **Milestone v4.2** (vendored `xterm.js`, `terminal.js`, Split-Pane + Cockpit, Co-Pilot bar, `▶ Send to Terminal`) — best fit: standalone **Gemini 4 Neon** (writes all code itself + can visually audit against the Stitch mockups) on the Gemini pool.

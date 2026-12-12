@@ -100,14 +100,15 @@ Every surface in `v4` continues to pass the **"So what?" test**:
   3. Appended **Section 6 (Embedded Terminal Drawer, Cockpit & Co-Pilot Bar)** to [`DESIGN.md`](./DESIGN.md).
 - **Checkpoint:** Run Phase-Boundary Ritual (`log.md`, OKF, `log_model_usage.py`, `sync_agy.py push`) → stop for **Orchestrator (Carbon)**.
 
-### ⚙️ Milestone v4.1 — Zero-Dep PTY + Loopback WebSocket Engine & Security Gate
-- **Model:** **`Orchestrator (Carbon)`** (Carbon Planner + Hydrogen Executor, `GEMINI MODELS` pool; `Claude Sonnet 5.5` fallback only if Gemini 5h > `70%`).
-- **Deliverables:**
-  1. Build `pty_bridge.py` (Windows ConPTY `ctypes` + macOS/Linux `pty.openpty()`, `agy`-only binary resolver & argv validator, `MAX_TERMINAL_SESSIONS = 3`, idle reaper, equal-length Stream-Safe PTY scrubber).
-  2. Build `ws_stdlib.py` (RFC 6455 handshake + frame codec with `64 KB` frame limit).
-  3. Wire `/api/terminal/{session,resize,close,ws}` + `--no-terminal` kill-switch + `CSP_HEADER` `connect-src` in `agy_dashboard.py`.
-  4. Add `tests/test_terminal_v41.py` covering the 8-point security & PTY lifecycle matrix.
-- **Checkpoint:** Verify all existing 54 + new v4.1 tests pass → Phase-Boundary Ritual → stop for **Orchestrator (Carbon)** (`Milestone v4.2`).
+### ⚙️ Milestone v4.1 — Zero-Dep PTY + Loopback WebSocket Engine & Security Gate — ✅ Complete (2026-12-12, uncommitted)
+- **Model:** Built on **`Claude Opus 5.5`** (user chose max-craft over efficiency for the Win32 `ctypes` / RFC 6455 layer).
+- **Delivered:**
+  1. `pty_bridge.py` — Windows ConPTY via `ctypes` (incl. exit-watcher thread so the reader sees EOF on natural exit, `STARTF_USESTDHANDLES` so the child binds to the pseudoconsole, off-thread `ClosePseudoConsole`), POSIX `pty.openpty()`, `agy`-only resolver (rejects non-`agy`/`agy.exe` names incl. `.cmd`), closed argv allowlist, `TerminalSessionManager` (3-session cap, home/repo workspace allowlist, 30s single-use tickets, 200K-char scrollback replay, at-most-one viewer), and column-preserving `StreamSafeScrubber` + `TerminalStreamer` (holds back partial name/email tails across chunks, flushes after 60 ms idle).
+  2. `ws_stdlib.py` — RFC 6455 handshake, masked client frames required, 64 KB frame / 256 KB message caps, ping/pong, fragmentation, close handshake.
+  3. `agy_dashboard.py` — `GET /api/terminal/{status,ws}`, `POST /api/terminal/{session,ticket,close}`, `--no-terminal` kill-switch, CSP `connect-src 'self' ws://127.0.0.1:* ws://localhost:*`, shutdown of all PTYs on exit.
+  4. `tests/test_terminal_v41.py` — 23 tests (codec, allowlist, resolver, scrubber, manager, HTTP/WS gate, real ConPTY smoke).
+- **Deviations from plan:** Resize travels over the WebSocket (`{"type":"resize"}`) instead of a separate `/api/terminal/resize` route; added `POST /api/terminal/ticket` so the Reconnect button can mint a fresh one-shot ticket.
+- **Verified:** `77/77` tests pass; real-socket end-to-end (TCP + WebSocket + ConPTY child) confirmed upgrade, output, stage-without-Enter, Stream-Safe masking, and exit-code delivery — and caught a real bug (101 was sent as `HTTP/1.0`, which browsers reject), now fixed and pinned by a test.
 
 ### ⚙️ Milestone v4.2 — Split-Pane Drawer, Cockpit Mode, Co-Pilot Bar & `▶ Send to Terminal` UI
 - **Model:** **`Orchestrator (Carbon)`** (`GEMINI MODELS` pool) + **`research` (`flash_lite` / Hydrogen)** for read-only multi-file lookups.
