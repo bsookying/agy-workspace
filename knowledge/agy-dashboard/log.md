@@ -139,3 +139,18 @@ tags: [agy-dashboard, log, handover, okf]
   - Verified **54/54** unit & HTTP security tests pass (`12.872s`), `--snapshot` offline build clean (`3790.6 KB`, zero duplicate top-level JS functions), Playwright 6-tab Dark/Light + `Stream-Safe: ON` verified with **0 console/CSP errors**, refreshed `docs/screenshots/{home,usage,coach,skills,repos,mcp}.png`, updated `README.md` + `docs/{index,roadmap}.md`, and pushed `4c5bb91` + annotated tag `v3.0.0` to `learnaiwithhappy/agy-dashboard`.
 
 **Status:** AGY Dashboard **v3.0.0** is complete, verified, tagged, and pushed to `github.com/learnaiwithhappy/agy-dashboard`. Live daemon remains running at `http://127.0.0.1:8765/`.
+
+## 2026-12-12 — v4 `/grill-me` Scope Lock & Model-Routed Implementation Plan
+
+### Shipped
+- Conducted 9-question `/grill-me` scope lock for **AGY Dashboard v4 (Embedded AGY Terminal Cockpit & Native CLI Live Control)** and verified host `agy.exe` subcommands + Windows `CreatePseudoConsole` ConPTY availability.
+- Authored [v4_implementation_plan.md](./v4_implementation_plan.md) locking all 9 decisions:
+  - **Split-Pane + Cockpit:** Resizable drawer across any tab (`` Ctrl+` ``) + 1-click 3-column IDE Cockpit mode.
+  - **Zero-Install Stack:** Vendored local MIT `xterm.js` (`web/vendor/`), pure Python 3 stdlib PTY (`pty_bridge.py`: Windows ConPTY ctypes + macOS/Linux `pty.openpty()`), and stdlib RFC 6455 loopback WebSocket (`ws_stdlib.py`).
+  - **Strict Security Gate:** Spawns `agy` only (no raw shell, never `--dangerously-skip-permissions`), 8-step loopback + single-use 30s `ws_ticket`, idle until clicked, `--no-terminal` kill-switch.
+  - **3-Tab Launch Bar & Safe Staging:** Up to 3 concurrent sessions (Workspace, New/Continue/Resume, Model/Mode/Effort), stage-without-Enter **`▶ Send to Terminal`**, Quick-Slash bar, and non-intrusive Live Co-Pilot bar.
+  - **Stream-Safe Terminal & Branches:** Equal-length live PTY scrubbing (column/border safe), 1-click Blur Curtain, plus `maskBranchName()` for non-default git branches.
+  - **Track 2 Native CLI Controls:** Cached 1-click **Live Quota Sync** (`agy usage --json`, never blocking `/api/refresh`), safe **MCP & Plugin Toggles** (`.bak` + Undo, zero secret exposure), **Idle Conversation Disk Compactor** (`--dry-run` + `--undo`), and **Real-Time SSE HUD Watcher** (`GET /api/events`).
+- Updated [index.md](./index.md) and Master Portfolio Catalog (`~/knowledge/index.md`) while keeping `C:\Users\benso\source\repos\agy-dashboard` clean on `v3.0.0` (`4c5bb91`).
+
+**Next Step:** Switch to **Orchestrator (Neon)** or **Gemini 4 Neon** (protecting Claude `<50%` weekly reserve) and say `"go"` for **Phase 4A: Stitch Cockpit & Split-Pane Terminal Mockups**.
