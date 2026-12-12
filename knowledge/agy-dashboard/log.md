@@ -121,3 +121,21 @@ tags: [agy-dashboard, log, handover, okf]
 - **Verification**: `40/40` unit & HTTP security tests pass (`tests/test_coach_v32.py`), `--snapshot` offline bundle verified (`3455.4 KB`), live server restarted on `http://127.0.0.1:8765/`, Playwright verified 0 console errors across all tabs, and Stream-Safe screenshots refreshed (`docs/screenshots/{home,usage,coach}.png`).
 
 **Next Step:** Run `/compact` if context is large, switch to **Orchestrator (Carbon)** (Gemini pool — great for UI-heavy work while protecting the Claude weekly reserve), and say `"go"` for **Milestone v3.3 — Skills Manager** (Recommended row, disabled/hidden-by-budget facets, UI skill toggles & Skill Packs via `v3.1`, and opt-in `nlm` Gemini Notebook audio briefing).
+
+## 2026-12-12 — Milestones v3.3, v3.4 & Release v3.0.0 Shipped (`4c5bb91` / `v3.0.0`)
+
+### Shipped
+- **Milestone v3.3 — Skills Manager & Async Gemini Notebook Audio (`tests/test_skills_v33.py`)**:
+  - Added 3-signal **Recommended for You** row in `coach.py:build_recommended_skills()` (14d session themes + repo stack + Coach friction, prioritizing Personal/Plugin/Curated first).
+  - Expanded `collectors.py:collect_skills()` to scan `<root>-disabled` folders (`status: "disabled"`, `toggleable`), compute ~250 prompt-budget overflow (`hidden_by_budget`, `compute_skills_budget_meta`), and trigger the `eff-skill-budget` Coach Playbook card.
+  - Added `skill.set_category` (inline dropdown in `#skillModal` -> `~/.agy-dashboard/skill_categories.json`) and `skill.batch_toggle` (**1-Click Trim Unused Community Skills** + **Auto Category Packs**, protecting Personal, Plugin, Curated CLI, Used, and `★ Bookmarked` skills with atomic rollback & 1-click Undo) in `actions.py`.
+  - Built stdlib-only `audio_briefing.py` (`AudioBriefingManager`) and `/api/audio/{status,generate,file/*}` endpoints (`media-src 'self'` CSP, 7-step POST gate, never auto-runs `nlm login`), reusing one `"AGY Skills Briefing"` notebook (`--format brief --length short`), caching `.m4a` locally for inline `<audio controls>` playback with `nlm_login.bat` + Markdown download fallback.
+- **Milestone v3.4 — Pro Tabs: Multi-Account Repos & MCP Insights (`tests/test_repos_mcp_v34.py`)**:
+  - Upgraded `collect_git_health()` + added `build_repos_meta()` for account filter pills, `~/.gitconfig` `includeIf` identity status, `repos_config.json` extra roots (`Manage Scan Folders` / `repos.set_roots`), conventional + multi-line body quality badges, warnings, and **Recent Commits & Hygiene Feed**.
+  - Added opt-in 5-min cached **Check GitHub PRs & CI** (`GhStatusCache` -> `POST /api/repos/gh_status`), `GET /api/repos/inspect`, and local-only **`git.commit`** with selective file checkboxes, expandable per-file diffs, identity blocking (`412`), and safe soft-reset Undo (`git reset --soft HEAD~1` only when `HEAD` matches unpushed `commit_sha`).
+  - Added 7d/30d `call_mcp_tool` / `mcp_*` telemetry, sanitized schema inspection (`~/.gemini/antigravity-cli/mcp/<server>/*.json`, zero secret/env/headers/args exposure), expandable **Tool Drawer**, 1-click **Copy Starter Prompt**, plugin 30d load counts, and `eff-unused-mcp` Coach card.
+- **Release v3.0.0 — Onboarding, Neon Parity & Verification (`tests/test_v30_release.py`)**:
+  - Added dismissible 3-step **Welcome Guide** on Home (`Calibrate Quota`, `Whiteboard & /compact`, `#1 Coach Fix`) with **Replay Welcome Guide** in Glossary, plus `Gemini 4 Neon` and `Orchestrator` telemetry/label parity.
+  - Verified **54/54** unit & HTTP security tests pass (`12.872s`), `--snapshot` offline build clean (`3790.6 KB`, zero duplicate top-level JS functions), Playwright 6-tab Dark/Light + `Stream-Safe: ON` verified with **0 console/CSP errors**, refreshed `docs/screenshots/{home,usage,coach,skills,repos,mcp}.png`, updated `README.md` + `docs/{index,roadmap}.md`, and pushed `4c5bb91` + annotated tag `v3.0.0` to `learnaiwithhappy/agy-dashboard`.
+
+**Status:** AGY Dashboard **v3.0.0** is complete, verified, tagged, and pushed to `github.com/learnaiwithhappy/agy-dashboard`. Live daemon remains running at `http://127.0.0.1:8765/`.

@@ -146,11 +146,11 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 ### 10. [AGY Dashboard](file:///C:/Users/benso/source/repos/agy-dashboard/docs/index.md)
 * **Path**: `C:\Users\benso\source\repos\agy-dashboard`
 * **Repository**: [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) *(Public)*
-* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`c818d31`)
-* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" & command center: *Obsidian Focus* CVD-safe modular UI (`Home · Usage · Coach · Skills` + Pro Mode `Repos · MCP & Plugins`), live `/compact` `CHECKPOINT` meter, dual-pool Gemini/Claude quota calibration, and allowlisted loopback writes (`Apply to GEMINI.md`, skill toggles, diff preview, `.bak` backup, 1-click Undo). Run: `launch.bat` → `http://127.0.0.1:8765/`.
-* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `actions.py`, `collectors.py`, `coach.py`), zero-bundler `web/` (`index.html`, `css/`, `js/`), `unittest` (`33/33` tests), Playwright verification.
+* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) · Tag `v3.0.0` (`4c5bb91`)
+* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" & command center: *Obsidian Focus* CVD-safe modular UI (**Home · Usage · Coach · Skills** + Pro Mode **Repos · MCP & Plugins**), 3-step onboarding Welcome Guide, live `/compact` `CHECKPOINT` meter, dual-pool Gemini (`Neon`/`Argon`/`Carbon`/`Hydrogen`/`Orchestrator`) + Claude quota calibration, AI Habits Score & Actionable Tool Habits, Guided Tip of the Day, Skills Manager with opt-in Gemini Notebook (`nlm`) audio briefing, multi-account Git hub + local-only Commit with diff & safe Undo, and sanitized MCP tool drawer. Run: `launch.bat` → `http://127.0.0.1:8765/`.
+* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `actions.py`, `audio_briefing.py`, `collectors.py`, `coach.py`), zero-bundler `web/` (`index.html`, `css/`, `js/`), `unittest` (`54/54` tests), Playwright verification.
 * **Private Planning Hub**: [~/knowledge/agy-dashboard/index.md](./agy-dashboard/index.md) · [v3 Implementation Plan](./agy-dashboard/v3_implementation_plan.md) · [Session Log](./agy-dashboard/log.md)
-* **Next**: Start **Milestone v3.2 (Coach Brain: AI Habits Score 0–100, Tool Habits, Tip of the Day, Swarm/Subagent trace, Session search/export)**.
+* **Status**: **`v3.0.0` Shipped (`4c5bb91`)** — all v3 milestones (`Phase 1`, `v3.1`–`v3.4`, onboarding) complete; v4+ horizon (optional embedded terminal, MCP toggles) documented in `docs/roadmap.md`.
 
 ---
 

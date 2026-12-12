@@ -17,15 +17,15 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Neon (Medium)`)
+## 1. Live Quota Utilization Dashboard (Active Model: `Orchestrator (Neon)`)
 
 🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`49.19 cr`** (`268` turns · `491,947` tok) | `22 cr` | `0.00 cr` | `[████████████] 223.3%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`55.11 cr`** (`320` turns · `551,054` tok) | `88 cr` | `33.01 cr` | `[████████░░░░] 62.5%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`132.26 cr`** (`1090` turns · `1,322,600` tok) | `634 cr` | `502.14 cr` | `[██░░░░░░░░░░] 20.8%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`0.98 cr`** (`9` turns · `9,790` tok) | `22 cr` | `21.05 cr` | `[█░░░░░░░░░░░] 4.4%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`77.71 cr`** (`377` turns · `777,067` tok) | `88 cr` | `10.41 cr` | `[███████████░] 88.2%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`160.27 cr`** (`1195` turns · `1,602,742` tok) | `634 cr` | `474.13 cr` | `[███░░░░░░░░░] 25.3%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-11-22 08:01` | Playwright Walkthroughs: Microsoft AI Red Teaming Playground & DVMCP v2.0 | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `640` | `780` | `682,800` | **`68.28 cr`** | None (Direct) | — |
 | `2026-11-22 09:02` | Mastering Caldera Tier-1 Podman Lab, Video Capture & Guides | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `716` | `884` | `749,717` | **`74.97 cr`** | None (Direct) | — |
 | `2026-11-22 10:37` | Happy Studio (:8766) & Finalized Episode 00 Faceless Video Kit | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `780` | `953` | `813,975` | **`81.40 cr`** | None (Direct) | — |
 | `2026-11-22 14:49` | Mastering Caldera EP04-EP07 Drafts, 22-Flag Spec & 9-Episode Plan | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `883` | `1063` | `911,366` | **`91.14 cr`** | None (Direct) | — |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-11 22:50` | AGY Dashboard v3.1 — Safe Write Backend, Quota Calibration & Tests | `Orchestrator (Neon)` | **Argon (Pro)** | `450` | `716` | `627,955` | **`62.80 cr`** | None (Direct) | Orchestrator (Carbon + Hydrogen) — planner/executor split for spec-driven backend + UI build |
 | `2026-12-11 22:56` | AGY Dashboard v3.1 — Ship Commit & Global Neon/Orchestrator Rule Sync | `Orchestrator (Neon)` | **Argon (Pro)** | `470` | `753` | `663,881` | **`66.39 cr`** | None (Direct) | Orchestrator (Carbon + Hydrogen) — ideal low-burn split for final ship, OKF logging, and workspace sync |
 | `2026-12-11 23:14` | AGY Dashboard v3.2 — Coach Brain, Tool Habits, Tip of the Day & Swarm Traces | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `515` | `852` | `763,844` | **`76.38 cr`** | None (Direct) | Gemini 4 Neon / Orchestrator (Carbon) — strong heuristic design + multi-file UI build while protecting Claude weekly reserve |
+| `2026-12-12 07:09` | AGY Dashboard v3.3, v3.4 & v3.0.0 Release | `Orchestrator (Neon)` | **Argon (Pro)** | `620` | `1087` | `1,044,096` | **`104.41 cr`** | None (Direct) | Orchestrator (Carbon + Hydrogen) — optimal 0.25x/0.08x split for multi-file Python/JS TDD & UI verification |

@@ -2,8 +2,8 @@
 okf_version: "0.2"
 type: Implementation Plan
 title: AGY Dashboard v3 Implementation Plan
-status: in_progress
-updated: 2026-12-11
+status: completed
+updated: 2026-12-12
 repo: https://github.com/learnaiwithhappy/agy-dashboard
 ---
 
@@ -222,17 +222,23 @@ New tab tour, Pro mode, screenshots (Stream-Safe on) in `docs/screenshots/`.
 - Sessions become 3-line stories: "Needs attention" ranked by `improvement_score`, then a collapsed "Went well ✓".
 - Try chip expands to **Why / How it helps / Copy-Apply**, completely hidden on efficient sessions.
 
-**v3.3 Skills (⚙️ + 🔍)**
-- Recommended row (3–6 with a "why it fits" line).
-- Status facet adds disabled / hidden-by-budget.
-- Toggles + Skill Packs via v3.1. Coach tip: "N skills hidden by context budget".
-- Opt-in audio briefing: `nlm usage` check → notebook → source → studio audio → `nlm download` into `~/.agy-dashboard/audio/` → inline `<audio>` player. Setup card with an `nlm login` `.bat` that **the user runs** (the agent never runs `nlm login`). Fallback: download doc + "Open Gemini Notebook".
-- *Feasibility (🔍 Hydrogen):* does AGY rescan skills each session? And `nlm` auth state.
+**v3.3 Skills (⚙️ Orchestrator (Carbon) + 🔍 Hydrogen)** — ✅ **Shipped 2026-12-12 (`test_skills_v33.py`)**
+- **Recommended for You row (3–6 cards):** Smart 3-signal match over *unused* active skills (recent 14d prompt themes + repo stack + Coach friction), prioritizing Personal/Plugin/Curated first, each with a plain-English *"Why it fits"* line.
+- **Status facets & Budget Visibility:** Scan `<root>-disabled` folders so disabled skills appear with `status: "disabled"`; detect `hidden_by_budget` skills + add a Coach Playbook tip (*"N skills hidden by context budget"*).
+- **Per-Skill Toggles + Auto Category Packs + 1-Click Trim:** Wire Personal & Community Pack enable/disable toggles to `v3.1` preview/undo; **Auto Category Packs** batch-toggle Community Pack skills by their existing `CATEGORY_RULES` category with a single preview + undo; **1-Click "Trim Unused Community Skills"** quick-action batch-moves unused, unbookmarked Community Pack skills to `skills-disabled/` with one preview + 1-click Undo (never touches Personal, Plugin, Curated CLI, Used, or `★` Bookmarked skills).
+- **Inline Skill Category Override (`skill.set_category`):** Category dropdown inside `#skillModal` saving user category overrides to `~/.agy-dashboard/skill_categories.json` via the `v3.1` write engine (`.bak` backup + 1-click Undo).
+- **Opt-in Async Gemini Notebook (`nlm`) Audio Briefing:** Implemented in `audio_briefing.py` resolving `nlm` cross-platform (`Scripts/nlm.exe` / `~/.local/bin/nlm` / `PATH`), reusing one `"AGY Skills Briefing"` notebook, defaulting to `--format brief --length short`, streaming live step progress (`1/4`–`4/4`), caching `.m4a` in `~/.agy-dashboard/audio/` behind allowlisted `/api/audio/*` endpoints + inline `<audio controls>` player, with `nlm_login.bat` + Markdown download fallback.
 
-**v3.4 Pro tabs (⚙️ + 🔍)**
-- Repos: auto-discover `~/source/repos/*`. Show identity (includeIf result), branch, dirty, ahead/behind, last commit, commit-quality badge (conventional subject + body), warnings, cross-repo feed. `gh` PR/CI only if installed.
-- **One-click "Commit to Repo" (local only)** (PRD US-07): staged file preview + editable multi-line conventional commit message via `v3.1` action backend using existing `~/.gitconfig` `includeIf` identity (never pushes automatically).
-- MCP & Plugins: name / transport / command only (**never env, headers, args values**), tool counts from `mcp/<server>/`, last-used from transcripts, plugin skill counts, "installed but never used" Coach tips.
+**v3.4 Pro tabs (⚙️ Orchestrator (Carbon) + 🔍 Hydrogen)** — ✅ **Shipped 2026-12-12 (`test_repos_mcp_v34.py`)**
+- **Multi-Repo Hub + Account Filter Pills:** Scans default roots + `~/.agy-dashboard/repos_config.json` extra folders with top **Account Filter Pills** (`All` / per-account, auto-hidden when 1 account), `includeIf` author identity verification, conventional commit-quality badges, warnings, and **Recent Commits & Hygiene Feed**.
+- **"Add / Manage Scan Folders" Modal (`repos.set_roots`):** Edits `~/.agy-dashboard/repos_config.json` extra scan directories via `v3.1` safe writes (`.bak` + Undo).
+- **Opt-in GitHub PR & CI check:** `"Check GitHub PRs & CI"` button runs `gh` CLI via `GhStatusCache` with a 5-minute in-memory cache so `/api/refresh` stays instant and offline by default.
+- **One-click "Commit to Repo" with Per-File Diff & Safe Soft-Reset Undo (`git.commit`):** Interactive file staging checkboxes + **expandable per-file `git diff` preview** + editable prefilled conventional commit message, verifies `includeIf` author identity (`412` if missing), runs local `git commit` only, and restricts 1-click Undo (`git reset --soft HEAD~1`) to unpushed `HEAD` matching `commit_sha`.
+- **MCP & Plugins Actionability:** Sanitized metadata only (zero env/headers/args), 7d/30d call counts & last-used date from transcripts, expandable Tool Drawer (`~/.gemini/antigravity-cli/mcp/<server>/*.json`), 1-click **"Copy Starter Prompt"**, plugin skill load counts, and `eff-unused-mcp` Coach tips.
+
+**v3.0.0 Onboarding & Final Ship Polish (⚙️ Orchestrator (Carbon))** — ✅ **Shipped 2026-12-12 (`test_v30_release.py`, `54/54` tests)**
+- **Dismissible 3-Step First-Run Welcome Card on Home:** Guides new users through *(1) Calibrate quota · (2) Meet Whiteboard & `/compact` · (3) Try #1 Coach fix*, persisted in `localStorage` with a **"Replay Welcome Guide"** button in the Glossary drawer.
+- **Model Label Parity & Release Wrap-Up:** `Gemini 4 Neon` (`1.00x`) and `Orchestrator` recognized across telemetry, UI tooltips, and glossary; verified `--snapshot`, `54/54` tests, and 6-tab Dark/Light + `Stream-Safe: ON` Playwright walkthrough.
 
 ---
 
