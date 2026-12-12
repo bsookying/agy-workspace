@@ -1,5 +1,15 @@
 # Master Workspace Portfolio Log
 
+## 2026-12-12 - `[Windows]` YouTube MCP Stack (`youtube-studio-mcp` + `mcp-yt-studio`) & 7-Stage Production Workflow
+
+* **`[Windows]` YouTube Production & Analytics Stack (`@LearnAIwithHappy` + `@beer-iq`)**:
+  - **Option A (`youtube-studio-mcp` `v0.3.1`):** Installed `pauling-ai/youtube-mcp-server` into isolated Python 3.12 venv (`~/.gemini/mcp-venvs/youtube-studio`), staged `client_secret.json` outside git in `~/.youtube-mcp/`, created one-click auth helper (`~/knowledge/scripts/auth_youtube_mcp.bat`), and registered in `~/.gemini/config/mcp_config.json`.
+  - **Option C (`mcp-yt-studio`):** Built pure-Python stdlib stdio MCP server (`~/knowledge/scripts/yt_studio_mcp.py`, `5/5` `unittest` cases passing in `test_yt_studio_mcp.py`) supporting both `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`) and `@beer-iq` (`UCrTevOZsL_xuQrvEWRaHciw`) with `yt_series_queue`, `yt_episode_preflight` (title/description/OPSEC/BJCP-ban/YPP `8:30`/TTS/zero-`zoompan`/thumbnail checks), `yt_render_status`, `yt_multimodal_qa`, `yt_safe_upload`, and `yt_safe_metadata` (`confirm_live=False` dry-run & hard Brand Channel lock).
+  - **Unified Workflow & Safety Plugin:** Created global skill `~/.gemini/config/skills/yt-production-workflow/SKILL.md` (7-stage Discover → Research → Script Lock → Visuals & Voice → Render & QA → Pre-Flight & Safe Stage → Analytics Feedback Loop, consolidating Visual Thinker First, stylized `Rough.js` stick-figure dudes, official logos, `#0C0E12` obsidian palette, and smooth sub-pixel zero-`zoompan` motion) plus plugin `~/.gemini/config/plugins/yt-production-studio/` (`rules/AGENTS.md`).
+  - **Next Step (Human One-Time Action):** Enable **YouTube Analytics API** and **YouTube Reporting API** on GCP project `yt-manager`, run `.\knowledge\scripts\auth_youtube_mcp.bat` once selecting `@LearnAIwithHappy`, and restart AGY CLI to load the two new MCP servers.
+
+---
+
 ## 2026-12-12 - `[Windows]` AGY Dashboard `v3.0.0` Shipped & `v4` Phase 4A Stitch Mockups Complete
 
 * **`[Windows]` `agy-dashboard` (`github.com/learnaiwithhappy/agy-dashboard`, `main` @ `4c5bb91`, Tag `v3.0.0`)**:

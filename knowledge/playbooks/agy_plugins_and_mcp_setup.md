@@ -41,6 +41,8 @@ All MCP servers live in `~/.gemini/config/mcp_config.json` and are sanitized to 
 | **`stitch`** | `http` | `https://stitch.googleapis.com/mcp` | AI UI/UX screen generation, design variants & `DESIGN.md` synthesis. | `X-Goog-Api-Key` stored locally in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_STITCH_X_GOOG_API_KEY`). |
 | **`mcp-lambdatest`** | `http` | `https://mcp.lambdatest.com/mcp` | Cloud mobile device QA orchestration (`testing-setup`). | `MCP_AUTH_MCP_LAMBDATEST` in `.mcp_secrets.json` (auto-disabled locally if absent). |
 | **`mcp-adb`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server` | Local Android emulator ADB bridge (`testing-setup`). | Local Python venv + Android SDK (auto-disabled on hosts without the venv). |
+| **`youtube-studio-mcp`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/youtube-studio/Scripts/youtube-studio-mcp.exe` | YouTube research, 0-quota autocomplete, transcripts, comment mining & Analytics (`pauling-ai/youtube-mcp-server`). | `yt-manager` Desktop OAuth (`~/.youtube-mcp/client_secret.json` + `~/.youtube-mcp/token.json`). Enable YouTube Analytics & Reporting APIs in `yt-manager`; run `~/knowledge/scripts/auth_youtube_mcp.bat` once per machine. |
+| **`mcp-yt-studio`** | `stdio` | `python ~/knowledge/scripts/yt_studio_mcp.py` | Multi-channel (`@LearnAIwithHappy` & `@beer-iq`) series queue, zero-quota pre-flight linter (`<>`, `BJCP`, OPSEC, `zoompan`, thumbnail), render status, `aistudio_cli` QA & guarded `unlisted` uploads. | Reuses existing `~/.gemini/youtube_token.json` (`learnai`) & `Youtube_Manager/token.json` (`beeriq`). Guarded by `yt-production-studio` plugin (`confirm_live=False` default). |
 
 ---
 

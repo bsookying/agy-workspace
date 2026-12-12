@@ -68,6 +68,18 @@
       "headers": {
         "Authorization": "{{MCP_AUTH_OBSIDIAN}}"
       }
+    },
+    "youtube-studio-mcp": {
+      "command": "{{HOME}}/.gemini\\mcp-venvs\\youtube-studio\\Scripts\\youtube-studio-mcp.exe",
+      "args": [],
+      "disabled": false
+    },
+    "mcp-yt-studio": {
+      "command": "{{HOME}}/AppData\\Local\\Python\\bin\\python.exe",
+      "args": [
+        "{{HOME}}/knowledge\\scripts\\yt_studio_mcp.py"
+      ],
+      "disabled": false
     }
   }
 }
