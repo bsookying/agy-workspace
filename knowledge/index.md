@@ -146,11 +146,11 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 ### 10. [AGY Dashboard](file:///C:/Users/benso/source/repos/agy-dashboard/docs/index.md)
 * **Path**: `C:\Users\benso\source\repos\agy-dashboard`
 * **Repository**: [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) *(Public)*
-* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`eedeea0`)
-* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" dashboard: skills explorer, usage and quota stats, Recent Tasks, and a **Smart Rules & Skills Coach Playbook** (14-day local heuristics, copy-only suggestions, Stream-Safe Mode). Run: `launch.bat` → `http://127.0.0.1:8765/`.
-* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `collectors.py`, `coach.py`), single-file `template.html`, `unittest`, Playwright for verification.
+* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`c818d31`)
+* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" & command center: *Obsidian Focus* CVD-safe modular UI (`Home · Usage · Coach · Skills` + Pro Mode `Repos · MCP & Plugins`), live `/compact` `CHECKPOINT` meter, dual-pool Gemini/Claude quota calibration, and allowlisted loopback writes (`Apply to GEMINI.md`, skill toggles, diff preview, `.bak` backup, 1-click Undo). Run: `launch.bat` → `http://127.0.0.1:8765/`.
+* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `actions.py`, `collectors.py`, `coach.py`), zero-bundler `web/` (`index.html`, `css/`, `js/`), `unittest` (`33/33` tests), Playwright verification.
 * **Private Planning Hub**: [~/knowledge/agy-dashboard/index.md](./agy-dashboard/index.md) · [v3 Implementation Plan](./agy-dashboard/v3_implementation_plan.md) · [Session Log](./agy-dashboard/log.md)
-* **Next**: On Mac, run `sync_agy.py pull`, confirm 3 open questions in `v3_implementation_plan.md`, and start **Phase 1A (Stitch mockups)** on Opus 5.5.
+* **Next**: Start **Milestone v3.2 (Coach Brain: AI Habits Score 0–100, Tool Habits, Tip of the Day, Swarm/Subagent trace, Session search/export)**.
 
 ---
 

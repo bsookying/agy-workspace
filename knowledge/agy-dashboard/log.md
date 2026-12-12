@@ -86,3 +86,26 @@ tags: [agy-dashboard, log, handover, okf]
 - Decision: no invented AI Pro/Ultra preset numbers; ship `calibrated-default` + `custom` + Calibrate.
 
 **Next Step:** Switch to **Claude Sonnet 5.5** and say `go` to build v3.1 following section 8 of the design doc.
+
+
+## 2026-12-11 — v3.1 Build Complete: Safe Write Backend, Quota Calibration & Tests (Orchestrator: Carbon + Hydrogen)
+
+### Built & Verified
+- **`actions.py` (new stdlib-only engine):** Implemented `ActionEngine` with `coach.apply_rule` (under `## AGY Dashboard Coach Rules`, preserving CRLF + UTF-8 BOM), `skill.disable` / `skill.enable` (Personal & Community Pack roots only, 403 on Plugin/Curated, sync warning on Personal), `quota.set` / `quota.calibrate`, and `git.commit` (`501 not_implemented`). Added 5-minute single-use previews, atomic temp-file writes (`os.replace`), timestamped `.bak` backups, SHA-256 tamper guards, and home-masked `actions.jsonl` history + 1-click Undo.
+- **`agy_dashboard.py` (hardened request gate):** Added per-launch `X-AGY-Token` (`secrets.token_urlsafe(32)`), `Host` allowlisting on all GET/POST/OPTIONS requests (`403 bad_host`), strict `Origin` + JSON-only `Content-Type` + `16384`-byte body cap on POST, `OPTIONS` 405 with zero CORS headers, `GET /api/action/history`, `actions.js` in `SNAPSHOT_JS_ORDER`, and empty token stripping in `--snapshot` mode.
+- **`collectors.py` (quota overlay & Claude pool):** Layered `~/.agy-dashboard/quota_config.json` on top of `DEFAULT_QUOTA` and `quota_budget_config.json`, separated Claude/GPT turns & estimated tokens into `claude_windows` (`5h`/`7d`) rather than conflating them with Gemini `windows`, and added `quota_meta`.
+- **Frontend UI & Docs:** Added `web/js/actions.js`, `<meta name="agy-action-token">`, `#actionDiffModal` (WCAG 1.4.1 `+`/`−` textContent diffs), `#calibrateModal` (`% Used` / `% Remaining (/usage)` / custom / reset), `#historyDrawer`, 8s `#undoToastBox`, live `Apply to GEMINI.md` + `Calibrate` buttons across `home.js`/`coach.js`/`usage.js`, global `[hidden]` rule in `base.css`, and updated `README.md` + `docs/roadmap.md`.
+- **Verification:** `33 / 33` unit & HTTP security tests pass (`tests/test_actions.py`, `test_coach.py`, `test_collectors_ctx.py`, `test_static.py`), `--snapshot` built `agy_dashboard_snapshot.html` (`3388.6 KB`) with empty token, and Playwright live verification on `http://127.0.0.1:8765/` (`task-1248`) confirmed **0 console errors**, working `Calibrate` -> `Preview Diff` -> `Apply` -> `History` -> `Undo` round trip (restoring clean state), clean `Apply to GEMINI.md` diff modal (cancelled), and `Claude` cards on `Usage`. (Working tree in `agy-dashboard` left uncommitted for Neon visual QA / commit sign-off.)
+
+**Next Step:** Run `/compact`, switch to **Gemini 4 Neon** for visual QA, screenshots & commit/push (or say `"ship it"` to commit now), then say `"go"`.
+
+
+## 2026-12-11 — v3.1 Shipped (`c818d31`) & Global Model-Routing Updated
+
+### Shipped
+- Updated public OKF index ([`docs/index.md`](file:///C:/Users/benso/source/repos/agy-dashboard/docs/index.md)) and verified all **33 / 33** unit & HTTP security tests pass (`0.315s`).
+- Committed and pushed Milestone **v3.1** (16 files) to [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) at **`c818d31`** (`dafa2c0..c818d31`).
+- Updated global model-routing guidelines in `~/.gemini/config/GEMINI.md` to add **Gemini 4 Neon** and **Orchestrator** (`Orchestrator (Neon)` / `Orchestrator (Carbon)` Planner + Hydrogen Executor) plus weekly quota reserve guardrails (`<50%` remaining).
+- Refreshed OKF status across `v3_1_safe_write_design.md`, `v3_implementation_plan.md`, `~/knowledge/agy-dashboard/index.md`, and `~/knowledge/index.md`, then synced via `log_model_usage.py` and `sync_agy.py push`.
+
+**Next Step:** Run `/compact` (optional), stay on **Orchestrator (Carbon — or switch Planner to Neon for v3.2 scoring design while protecting your Claude weekly pool)**, then say `"go"` for **Milestone v3.2 (Coach Brain)**.

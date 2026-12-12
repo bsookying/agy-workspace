@@ -201,7 +201,7 @@ New tab tour, Pro mode, screenshots (Stream-Safe on) in `docs/screenshots/`.
 
 ## Milestones v3.1 – v3.4 (scope; refined at each checkpoint)
 
-**v3.1 Write backend + quota (🧠→⚙️)** — 🧠 design ✅ 2026-12-11 → full spec in [v3_1_safe_write_design.md](./v3_1_safe_write_design.md); ⚙️ build next on Sonnet.
+**v3.1 Write backend + quota (🧠→⚙️→🎨)** — ✅ **Shipped 2026-12-11 (`c818d31`)** ([v3_1_safe_write_design.md](./v3_1_safe_write_design.md); `33/33` unit/HTTP security tests + live Playwright verification).
 - `POST /api/action/{preview,apply,undo}`, loopback-only. A per-launch random token is embedded in the page and required in the `X-AGY-Token` header, and an `Origin`/`Host` check rejects anything else.
 - Allowlist: append rule → GEMINI.md, move skill folder ↔ `skills-disabled/`, the dashboard's own `~/.agy-dashboard/` files.
 - Flow: diff preview → Apply → timestamped `.bak` → Undo. `actions.jsonl` history and a History panel.

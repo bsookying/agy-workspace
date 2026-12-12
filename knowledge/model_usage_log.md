@@ -17,15 +17,15 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `Claude Opus 5.5 (Medium)`)
+## 1. Live Quota Utilization Dashboard (Active Model: `Orchestrator (Neon)`)
 
 🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`21.52 cr`** (`137` turns · `215,174` tok) | `22 cr` | `0.51 cr` | `[████████████] 97.7%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`38.70 cr`** (`320` turns · `386,952` tok) | `88 cr` | `49.42 cr` | `[█████░░░░░░░] 43.9%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`104.35 cr`** (`957` turns · `1,043,534` tok) | `634 cr` | `530.05 cr` | `[██░░░░░░░░░░] 16.4%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`39.20 cr`** (`223` turns · `392,036` tok) | `22 cr` | `0.00 cr` | `[████████████] 177.9%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`46.91 cr`** (`305` turns · `469,133` tok) | `88 cr` | `41.21 cr` | `[██████░░░░░░] 53.2%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`122.27 cr`** (`1045` turns · `1,222,689` tok) | `634 cr` | `512.13 cr` | `[██░░░░░░░░░░] 19.3%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,8 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-11-21 15:53` | QA Consolidation (automation-testing), learn-ai-with-happy Foundation & Global Sync | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `207` | `283` | `256,795` | **`25.68 cr`** | None (Direct) | — |
-| `2026-11-21 17:24` | Learn AI with Happy — 10/10 OWASP x MITRE ATLAS Suite & Swarm | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `269` | `384` | `354,320` | **`35.43 cr`** | None (Direct) | — |
 | `2026-11-21 19:04` | Learn AI with Happy — 3-Pillar Restructure, DVMCP Guide, Episode 00 Setup & Windows Podman Benchmark | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `346` | `472` | `433,938` | **`43.39 cr`** | None (Direct) | — |
 | `2026-11-22 08:01` | Playwright Walkthroughs: Microsoft AI Red Teaming Playground & DVMCP v2.0 | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `640` | `780` | `682,800` | **`68.28 cr`** | None (Direct) | — |
 | `2026-11-22 09:02` | Mastering Caldera Tier-1 Podman Lab, Video Capture & Guides | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `716` | `884` | `749,717` | **`74.97 cr`** | None (Direct) | — |
@@ -63,3 +61,5 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-11 21:07` | AGY Dashboard v3 Phase 1B Build (meter fix, modular web/ UI, CVD tokens, CSP static server) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `337` | `448` | `413,917` | **`10.35 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) or Claude Sonnet 5.5 — ideal 4x lighter credit spend for multi-file Python/HTML/CSS/JS build & TDD |
 | `2026-12-11 21:34` | AGY Dashboard v3 Phase 1C (Playwright Audit, Polish & Push) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `367` | `547` | `460,459` | **`46.05 cr`** | None (Direct) | Gemini 4 Neon / Claude Opus 5.5 — multimodal screenshot review & a11y/UX polish |
 | `2026-12-11 21:43` | AGY Dashboard v3.1 security design | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `382` | `571` | `484,621` | **`48.46 cr`** | None (Direct) | Claude Opus 5.5 — security threat modelling on the separate Claude pool while Gemini 5h was at 87% |
+| `2026-12-11 22:50` | AGY Dashboard v3.1 — Safe Write Backend, Quota Calibration & Tests | `Orchestrator (Neon)` | **Argon (Pro)** | `450` | `716` | `627,955` | **`62.80 cr`** | None (Direct) | Orchestrator (Carbon + Hydrogen) — planner/executor split for spec-driven backend + UI build |
+| `2026-12-11 22:56` | AGY Dashboard v3.1 — Ship Commit & Global Neon/Orchestrator Rule Sync | `Orchestrator (Neon)` | **Argon (Pro)** | `470` | `753` | `663,881` | **`66.39 cr`** | None (Direct) | Orchestrator (Carbon + Hydrogen) — ideal low-burn split for final ship, OKF logging, and workspace sync |

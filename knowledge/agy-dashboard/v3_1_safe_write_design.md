@@ -4,7 +4,7 @@ type: Concept Document
 title: AGY Dashboard v3.1 — Safe Write Backend & Quota Calibration (Security Design)
 description: Threat model, request gate, typed action allowlist, preview→apply→backup→undo flow, quota config schema, UI wiring, and test matrix for v3.1. Build spec for the Sonnet implementation pass.
 tags: [agy-dashboard, v3.1, security, architecture, actions, quota, okf]
-status: approved-for-build
+status: shipped
 updated: 2026-12-11
 ---
 
