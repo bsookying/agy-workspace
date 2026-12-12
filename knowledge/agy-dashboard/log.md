@@ -30,3 +30,16 @@ tags: [agy-dashboard, log, handover, okf]
   - Confirmed all 3 Phase 1 open questions (`~/.agy-dashboard/`, `skill_categories.json` override, 3 Stitch Home mockups).
 
 **Next Step:** Switch to **Claude Opus 5.5** (for Stitch direction & visual review) and say `"go"` to start **Phase 1A** (generate 3 Home mockups in Stitch).
+
+## 2026-12-11 — Phase 1A Complete: Stitch Mockups (CVD-Safe Focus Cards) & `DESIGN.md`
+
+### Shipped
+- Created Stitch project **"AGY Dashboard v3"** (`projects/6512477605481222129`) and generated 3 Home directions (*Calm Coach*, *Focus Cards*, *Friendly Gauge*).
+- Conducted a red-green color-vision deficiency (WCAG 1.4.1) review and locked **Layout B (*Focus Cards* — 2-column action-first split)** with CVD-safe rules:
+  - Electric Indigo (`#6366F1`) reserved strictly for interactive buttons, links, and active tabs.
+  - Status badges pair Okabe-Ito-inspired luminance-separated hues with distinct geometric icons (`✓` Cyan-Teal `#2DD4BF`, `▲` Bright Gold `#FACC15`, `◆` Vermilion-Rose `#FB7185`).
+  - Fuel & Whiteboard meters include explicit `70%` and `85%` vertical tick marks (plus striped fill `>= 85%`).
+- Generated matching **Usage**, **Coach**, and **Skills** Stitch screens (`assets/206efeab751548ab852602dbaa328235`) and synthesized [DESIGN.md](./DESIGN.md).
+- Updated [v3_implementation_plan.md](./v3_implementation_plan.md) and [index.md](./index.md).
+
+**Next Step:** Switch to **Claude Sonnet 5.5** and say `"go"` to execute **Phase 1B: Build** (TDD fix for `/compact` context meter in `collectors.py`, split `template.html` into `web/`, apply `DESIGN.md` CVD-safe tokens across all 6 tabs, and update `docs/`).

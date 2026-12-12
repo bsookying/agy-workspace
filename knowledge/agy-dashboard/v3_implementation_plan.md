@@ -53,12 +53,11 @@ Research subagents are always `research` on `flash_lite` (or `flash` for deep ar
 
 ---
 
-## Phase 1A: Design mockups (🧠 Opus · Stitch) ✋
+## Phase 1A: Design mockups (Stitch · Completed ✅ 2026-12-11)
 
-1. Read the `stitch` + `design-md` skills. Create Stitch project **"AGY Dashboard v3"**.
-2. `generate_screen_from_text` × 3 Home directions (desktop 1440 wide). Each brief includes: dark default, one accent colour, soft cards, traffic lights, plain-English headlines. Each shows the same content: **Hero "so what?" line**, 5-hour/weekly fuel gauges, context whiteboard meter, top 3 "do this next" actions, recent sessions strip.
-3. Download the PNGs into the artifact dir and present them in a carousel. **You pick one** (or mix: "A's layout + B's colours").
-4. `generate_variants` on the pick for **Usage, Coach, Skills** so the full system is consistent. Export a `DESIGN.md` (tokens: colours, radii, spacing, type scale) via the `design-md` skill.
+1. ✅ Created Stitch project **"AGY Dashboard v3"** (`projects/6512477605481222129`) and generated 3 Home directions (*Calm Coach*, *Focus Cards*, *Friendly Gauge*).
+2. ✅ User selected **Layout B (*Focus Cards* — 2-column action-first split)** enhanced with **WCAG 1.4.1 color-blind accessibility guardrails** (Electric Indigo `#6366F1` interactive CTAs decoupled from status; `✓` Cyan-Teal `#2DD4BF` / `▲` Bright Gold `#FACC15` / `◆` Vermilion-Rose `#FB7185` icon chips; `70%` and `85%` positional tick marks on all gauges).
+3. ✅ Generated matching **Usage**, **Coach**, and **Skills** screens in Stitch (`assets/206efeab751548ab852602dbaa328235`) and exported [DESIGN.md](./DESIGN.md).
 
 `✋ Phase 1A done & logged — switch to Sonnet 5.5 and say "go"`
 
