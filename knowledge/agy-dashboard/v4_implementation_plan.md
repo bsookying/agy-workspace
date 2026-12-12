@@ -120,15 +120,16 @@ Every surface in `v4` continues to pass the **"So what?" test**:
   5. Added `tests/test_terminal_ui_v42.py` (5 tests) — **`82/82`** total unittest pass, `--snapshot` builds cleanly (`3856.7 KB`), and Playwright live check (`1280×800` & `1440×900`, Dark & Light, Stream-Safe ON) verified `0` console/CSP errors and zero header/footer collisions.
 - **Checkpoint:** Run Phase-Boundary Ritual (`log.md`, OKF, `log_model_usage.py`, `sync_agy.py push`) → stop for **Orchestrator (Carbon)** (`Milestone v4.3`).
 
-### ⚙️ Milestone v4.3 — Native `agy` CLI Live Control & Real-Time SSE Watcher
-- **Model:** **`Orchestrator (Carbon)`** (`GEMINI MODELS` pool).
-- **Deliverables:**
-  1. Build `agy_cli.py`: `QuotaSyncCache` (`POST /api/quota/sync` → `agy usage --json`, 10-min cache, never blocking `/api/refresh`), `list_agy_models()`, `list_idle_conversations()`, `run_mcp_toggle()`, `run_plugin_toggle()`, `run_conversations_compact()`.
-  2. Build `sse_watcher.py`: `TranscriptSseHub` powering `GET /api/events` (1.0s debounced `transcript.jsonl` + `~/.agy-dashboard/` watcher) and wire EventSource auto-refresh in `web/js/main.js`.
-  3. Extend `actions.py` with allowlisted `mcp.toggle`, `plugin.toggle` (`.bak` backup of `mcp_config.json`/plugin config + 1-click Undo; never touches `.mcp_secrets.json` or `env`/`headers`/`args`), and `conversations.compact` (`--dry-run` preview + `--yes` apply + `--undo` rollback).
-  4. Wire Live Quota Sync, Idle Conversation Compactor, and MCP/Plugin Toggle controls into `home.js`, `usage.js`, `coach.js`, and `mcp.js`.
-  5. Add `tests/test_live_control_v43.py`.
-- **Checkpoint:** Verify all unit & security tests → Phase-Boundary Ritual → stop for **Orchestrator (Neon)** (`Release v4.0.0`).
+### ⚙️ Milestone v4.3 — Native `agy` CLI Live Control & Real-Time SSE Watcher — ✅ Complete (2026-12-12, `51609b0`)
+- **Model:** **`Orchestrator (Carbon)`** (`GEMINI MODELS` pool — Carbon Planner + Hydrogen Executor).
+- **Delivered:**
+  1. Built `agy_cli.py`: `QuotaSyncCache` (`POST /api/quota/sync` → `agy usage --json`, 10-min TTL, 25s timeout, `live_quota_sync.json` cache, never blocking `/api/refresh`), `overlay_live_quota()`, `list_agy_models()`, `list_idle_conversations()`, `run_mcp_toggle()`, `run_plugin_toggle()`, and `run_conversations_compact()`.
+  2. Built `sse_watcher.py`: `TranscriptSseHub` powering `GET /api/events` (loopback Host / IP / `Sec-Fetch-Site` / Origin gated, 1.0s debounced `transcript.jsonl` + `~/.agy-dashboard/` poller) and wired `EventSource` auto-refresh (`✓ Live · SSE`) in `web/js/main.js`.
+  3. Extended `actions.py` with allowlisted `mcp.toggle`, `plugin.toggle` (byte-exact `.bak` backup + 1-click Undo; never reads `.mcp_secrets.json` or exposes `env`/`headers`/`args`), and `conversations.compact` (`--dry-run` preview with home-path masking + `--yes` apply + `--undo` rollback).
+  4. Extended `collectors.py` (cached live quota overlay + plugin enabled status) and `agy_dashboard.py` (`POST /api/quota/sync`, `GET /api/conversations/idle`, `GET /api/events`, clean `sse_hub.shutdown()`).
+  5. Wired `Sync Live Quota`, `Idle Conversation Disk Compactor`, `Disable/Enable` MCP & Plugin toggles, Orchestrator model presets, and SSE badge into `home.js`, `usage.js`, `mcp.js`, `terminal.js`, `actions.js`, `state.js`, `index.html`, and `components.css`.
+  6. Added `tests/test_live_control_v43.py` (9 tests) → **`91/91`** total unittest pass (`17.696s`), `--snapshot` built cleanly (`3870.9 KB`), live daemon restarted on `http://127.0.0.1:8765/` (`task-2514`), Playwright verified `✓ Live · SSE`, all v4.3 controls, and `0` console/warning messages.
+- **Checkpoint:** Run Phase-Boundary Ritual (`log.md`, OKF, `log_model_usage.py`, `sync_agy.py push`) → stop for **Orchestrator (Neon)** (`Release v4.0.0`).
 
 ### 🎨 Release v4.0.0 — Visual & A11y Audit, Docs, Screenshots & Tag
 - **Model:** **`Orchestrator (Neon)`** (or **`Orchestrator (Carbon)`** if quota-conserving, `GEMINI MODELS` pool).

@@ -197,3 +197,18 @@ tags: [agy-dashboard, log, handover, okf]
 - **Verification:** `82/82` unittest pass (`tests/test_terminal_ui_v42.py` added 5 tests); `agy_dashboard.py --snapshot` clean (`3856.7 KB`); live daemon restarted on `http://127.0.0.1:8765/` (`task-2292`); Playwright checks (`1280×800` & `1440×900`, Split-Pane & Cockpit, Dark/Light, Stream-Safe ON) verified `0` console/CSP errors and zero header/footer clipping.
 
 **Next Step:** Switch to **Orchestrator (Carbon)** (or stay on **Gemini 4 Neon** while Gemini weekly resets) and say `"go"` for **Milestone v4.3** (`agy_cli.py`, `sse_watcher.py`, Live Quota Sync, MCP/Plugin toggles, Idle Conversation Compactor, and `tests/test_live_control_v43.py`).
+
+## 2026-12-12 — Milestone v4.3 Complete: Native `agy` CLI Live Control & Real-Time SSE Watcher (`Orchestrator (Carbon)`)
+
+### Shipped (Committed locally on `main` — `51609b0`; not pushed)
+- **Native CLI Wrapper & Live Quota Sync (`agy_cli.py`, `collectors.py`, `agy_dashboard.py`):**
+  - Added `QuotaSyncCache` (`POST /api/quota/sync` → `agy usage --json`, 10-minute TTL, 25s timeout, persisted in `~/.agy-dashboard/live_quota_sync.json`) and non-blocking `overlay_live_quota()` so `/api/refresh` never spawns the `agy` Go language server.
+  - Added validated parsers/wrappers for `agy models`, `agy conversations list`, `agy mcp enable|disable`, `agy plugin enable|disable`, and `agy conversations compact --dry-run|--yes|--undo`.
+- **Real-Time Loopback SSE Watcher (`sse_watcher.py`, `agy_dashboard.py`, `web/js/main.js`):**
+  - Implemented `TranscriptSseHub` polling active transcripts & `~/.agy-dashboard/` (1.0s debounce, 15s keepalive, clean shutdown) powering `GET /api/events` (loopback Host/IP + `Sec-Fetch-Site` + Origin gated) and `✓ Live · SSE` auto-refresh in `main.js`.
+- **Allowlisted Local Controls (`actions.py`, `home.js`, `usage.js`, `mcp.js`, `terminal.js`, `web/index.html`):**
+  - Added `mcp.toggle`, `plugin.toggle` (byte-exact `.bak` backup + 1-click Undo; zero secret/env/header/arg exposure), and `conversations.compact` (`--dry-run` preview with home-path masking + `--yes` apply + `--undo` rollback).
+  - Wired **↻ Sync Live Quota**, **Idle Conversation Disk Compactor**, **Disable/Enable** toggles on MCP servers & Plugins, and Orchestrator (`Neon`/`Carbon`) launch presets across Home, Usage, MCP & Plugins, and Cockpit Left Rail.
+- **Verification:** `91/91` unittest pass (`tests/test_live_control_v43.py` added 9 tests; `17.696s`); `--snapshot` built cleanly (`3870.9 KB`); live server restarted on `http://127.0.0.1:8765/` (`task-2514`); Playwright confirmed `✓ Live · SSE`, all v4.3 controls, and `0` console/warning messages.
+
+**Next Step:** Run `/compact` (if context is large), switch to **Orchestrator (Neon)**, and say `"go"` for **Release v4.0.0** (full Playwright Dark/Light/Stream-Safe/Cockpit audit, refreshed `docs/screenshots/*.png` + `cockpit.png`, updated `README.md` / `docs/`, annotated `v4.0.0` tag, and push to `learnaiwithhappy/agy-dashboard`).

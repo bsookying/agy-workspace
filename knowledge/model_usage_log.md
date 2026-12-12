@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`31.05 cr`** (`159` turns · `310,475` tok) | `22 cr` | `0.00 cr` | `[████████████] 140.9%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`107.51 cr`** (`525` turns · `1,075,067` tok) | `88 cr` | `0.00 cr` | `[████████████] 122.0%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`190.34 cr`** (`1345` turns · `1,903,427` tok) | `634 cr` | `444.06 cr` | `[████░░░░░░░░] 30.0%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`44.47 cr`** (`207` turns · `444,691` tok) | `22 cr` | `0.00 cr` | `[████████████] 201.9%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`120.93 cr`** (`573` turns · `1,209,283` tok) | `88 cr` | `0.00 cr` | `[████████████] 137.2%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`203.76 cr`** (`1393` turns · `2,037,643` tok) | `634 cr` | `430.64 cr` | `[████░░░░░░░░] 32.1%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-11-24 23:26` | Mastering Caldera Content-Sharpening Sprint (EP01/EP02) + OBS WebSocket + Google Docs Export | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1118` | `1291` | `1,100,064` | **`110.01 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) | — |
 | `2026-11-27 11:27` | AI Bootcamp + YouTube API + NotebookLM + AI Studio Ecosystem | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1321` | `1524` | `1,258,696` | **`125.87 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) | — |
 | `2026-11-27 13:21` | Bootcamp Interactive Loop + Ep 01-03 Scripts + Chirp 3 HD TTS | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1401` | `1597` | `1,325,497` | **`132.55 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) | — |
 | `2026-11-27 23:49` | Builder Setup Episode Overhaul, Visual Engine & ADK Starter | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1693` | `1869` | `1,619,832` | **`161.98 cr`** | Content-Sharpening Swarm Team (teamwork:inherit), 2-Part Google AI Pro Production Swarm (teamwork:inherit), Hook Iceberg Illustrator (image-generator:inherit), Gemini Live Interview Illustrator (image-generator:inherit), Gemini Live Camera Illustrator (image-generator:inherit) | — |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-12 08:17` | AGY Dashboard v4 Phase 4A Stitch Mockups & Neon Visual Audit | `Orchestrator (Neon)` | **Argon (Pro)** | `681` | `1186` | `1,160,562` | **`116.06 cr`** | None (Direct) | Orchestrator (Neon + Hydrogen) — frontier visual/A11y review on Stitch mockups with lightweight Hydrogen MCP execution |
 | `2026-12-12 08:41` | AGY Dashboard v4.1 PTY + WebSocket Engine & Security Gate | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `714` | `1247` | `1,211,797` | **`121.18 cr`** | None (Direct) | Claude Opus 5.5 — first-pass-correct Win32 ctypes ConPTY + RFC 6455 + security gate (Gemini 4 Neon is the next-best on the Gemini pool) |
 | `2026-12-12 09:06` | AGY Dashboard v4.2 — Terminal Drawer, Cockpit & Staging UI | `Orchestrator (Neon)` | **Argon (Pro)** | `770` | `1398` | `1,344,941` | **`134.49 cr`** | None (Direct) | Gemini 4 Neon / Orchestrator (Neon) — UI layout + DESIGN.md §6 visual guardrails while preserving Claude weekly reserve |
+| `2026-12-12 09:28` | AGY Dashboard v4.3 — Native agy CLI Live Control & SSE Watcher | `Orchestrator (Neon)` | **Argon (Pro)** | `818` | `1528` | `1,479,211` | **`147.92 cr`** | None (Direct) | Orchestrator (Carbon) — multi-file Python/JS build & tests |
