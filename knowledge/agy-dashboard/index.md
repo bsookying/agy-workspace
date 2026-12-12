@@ -14,7 +14,7 @@ Local private planning & session continuity bundle for [`github.com/learnaiwithh
 ## Contents
 
 - [Planning Backlog & `/grill-me` Decisions](./planning_backlog.md) — North Star, 15 `/grill-me` decisions (Q1–Q15), and backlog items.
-- [v3 Implementation Plan](./v3_implementation_plan.md) — Phased execution plan (Phase 1A Stitch mockups ✅ → Phase 1B build + meter fix ✅ → Phase 1C visual/a11y review & push ✅ → v3.1–v3.4 milestones) with model routing and verification steps.
+- [v3 Implementation Plan](./v3_implementation_plan.md) — Phased execution plan (Phase 1 ✅ `dafa2c0` → v3.1 Safe Write Backend ✅ `c818d31` → v3.2 Coach Brain ✅ `3969b8c` → v3.3–v3.4 milestones) with model routing and verification steps.
 - [v3 Design System (`DESIGN.md`)](./DESIGN.md) — Locked *Obsidian Focus (CVD-Safe)* tokens, typography, component specs, and WCAG 1.4.1 color-blind guardrails from Stitch project `6512477605481222129`.
 - [v3.1 Safe Write Backend — Security Design](./v3_1_safe_write_design.md) — Threat model, request gate (Host/Origin/token), typed action allowlist, preview→apply→`.bak`→undo, quota calibration schema, UI wiring, and test matrix (✅ shipped `c818d31`).
 - [PRD vs. v3 Gap Analysis](./prd_gap_analysis.md) — Reconciles the Dec 11 PRD against v2/v3, locking what lands in v3.2/v3.4 vs. v4+.

@@ -208,19 +208,19 @@ New tab tour, Pro mode, screenshots (Stream-Safe on) in `docs/screenshots/`.
 - Plan presets (AI Pro / Ultra / custom) for both pools, plus a **Calibrate** modal ("AGY says 62% → adjust ceiling"). All numbers labelled *estimated*.
 - Security tests: wrong token, foreign Origin, path traversal, non-allowlisted target → 403.
 
-**v3.2 Coach brain (🧠→⚙️)**
+**v3.2 Coach brain (🧠→⚙️)** — ✅ **Shipped 2026-12-11** (`40/40` unit/HTTP tests + live Playwright verification + Stream-Safe screenshots).
 - **AI Habits Score 0–100** = 4 pillars, 25 points each:
-  - Efficiency: failed/retried calls, loops
+  - Efficiency: failed/retried calls, loops, repeated calls
   - Context hygiene: peak context, compaction savings
   - Model fit: credits on overkill tiers
   - Skill reach: matched-but-unloaded skills
-- Shows the change vs last week and the top 3 actions.
-- **Tool Habits** card (all 7 ideas): failure rate + error signatures, wasted-call detector, token cost per tool, better-tool suggestions, week-over-week trend → action cards. Mix, timeline and raw counts → HUD strip.
-- **Guided "Tip of the Day"** (PRD US-10): daily bite-sized tip targeting untried commands/skills with *"Try It Now"*, complete, skip, and mute controls.
-- **Read-only Swarm & Subagent view** (PRD US-11): trace `invoke_subagent` handoffs, parent/child runs, and stalls/loops from `transcript.jsonl`.
-- **Session search + JSON export** (PRD US-02): filterable session history & one-click JSON export.
-- Sessions become 3-line stories: "Needs attention" ranked by improvement room, then a collapsed "Went well ✅".
-- Try chip expands to **Why / How it helps / Copy-Apply**, hidden on efficient sessions.
+- Shows the change vs last week (`delta`) and the top 3 highest-point-gain actions.
+- **Actionable Tool Habits** card (all 7 ideas): failure rate + error signatures, wasted-call detector, token cost per tool family, better-tool suggestions, week-over-week trend, Read/Write/Exec/MCP/Agent mix, and 7-day volume timeline.
+- **Guided "Tip of the Day"** (PRD US-10): daily bite-sized tip targeting untried commands/skills with *"Try It Now"*, complete, skip, and mute controls persisted via allowlisted `POST /api/action/tip` (`~/.agy-dashboard/tips_state.json`).
+- **Read-only Swarm & Subagent view** (PRD US-11): trace `invoke_subagent` / `swarm` / `run_workflow` handoffs, model tiers, and stalls/overkill flags from `transcript.jsonl`.
+- **Session search + JSON export** (PRD US-02): filterable session history by text & friction tag + one-click Stream-Safe-aware JSON export.
+- Sessions become 3-line stories: "Needs attention" ranked by `improvement_score`, then a collapsed "Went well ✓".
+- Try chip expands to **Why / How it helps / Copy-Apply**, completely hidden on efficient sessions.
 
 **v3.3 Skills (⚙️ + 🔍)**
 - Recommended row (3–6 with a "why it fits" line).

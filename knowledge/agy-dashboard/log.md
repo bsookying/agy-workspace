@@ -109,3 +109,15 @@ tags: [agy-dashboard, log, handover, okf]
 - Refreshed OKF status across `v3_1_safe_write_design.md`, `v3_implementation_plan.md`, `~/knowledge/agy-dashboard/index.md`, and `~/knowledge/index.md`, then synced via `log_model_usage.py` and `sync_agy.py push`.
 
 **Next Step:** Run `/compact` (optional), stay on **Orchestrator (Carbon — or switch Planner to Neon for v3.2 scoring design while protecting your Claude weekly pool)**, then say `"go"` for **Milestone v3.2 (Coach Brain)**.
+
+## 2026-12-11 — Milestone v3.2 Shipped: Coach Brain, Actionable Tool Habits, Tip of the Day & Swarm Traces
+
+### Shipped (`3969b8c` on `learnaiwithhappy/agy-dashboard`)
+- **AI Habits Score (`0–100`, 4 × 25-pt pillars + WoW delta + Top 3 gain actions)** in `coach.py`, surfaced on both **Home** (compact rail strip) and **Coach** (full hero card + 4 pillar cards + Top 3 highest-gain actions with 1-click Copy Prompt / Apply).
+- **Actionable Tool Habits (all 7 insights)** replacing raw "Top Tools" on **Usage**: 7d vs prior-7d error rate & top error signatures, repeated/wasted-call detector (`read_file` duplicate unchanged ranges + repeated `run_command`), Read/Write/Exec/MCP/Agent token mix, 7-day volume timeline, week-over-week spike detection, and concrete better-tool swap cards.
+- **Guided "Tip of the Day"** targeting untried slash commands and installed skills, persisted via allowlisted `POST /api/action/tip` (`~/.agy-dashboard/tips_state.json`) behind the 7-step loopback security gate, with offline `--snapshot` fallback.
+- **Read-Only Swarm & Subagent Traces** parsing `invoke_subagent`, `swarm`, `run_workflow`, and `send_message` handoffs from `transcript.jsonl`, flagging stall loops and heavy-model `research` subagents.
+- **Upgraded Session Stories + Search + JSON Export**: 3-line plain-English stories split into *Needs attention* (ranked by `improvement_score`) vs. collapsible *Went well ✓*, friction-tag filters, expandable *Try* chips (*Why / How it helps / Copy Prompt / Apply to GEMINI.md*), completely hidden on efficient sessions, plus Stream-Safe-aware JSON export.
+- **Verification**: `40/40` unit & HTTP security tests pass (`tests/test_coach_v32.py`), `--snapshot` offline bundle verified (`3455.4 KB`), live server restarted on `http://127.0.0.1:8765/`, Playwright verified 0 console errors across all tabs, and Stream-Safe screenshots refreshed (`docs/screenshots/{home,usage,coach}.png`).
+
+**Next Step:** Run `/compact` if context is large, switch to **Orchestrator (Carbon)** (Gemini pool — great for UI-heavy work while protecting the Claude weekly reserve), and say `"go"` for **Milestone v3.3 — Skills Manager** (Recommended row, disabled/hidden-by-budget facets, UI skill toggles & Skill Packs via `v3.1`, and opt-in `nlm` Gemini Notebook audio briefing).
