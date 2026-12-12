@@ -182,3 +182,18 @@ tags: [agy-dashboard, log, handover, okf]
 - **Note:** The live daemon on `:8765` still runs `v3.0.0` code; restart it once the v4.2 UI lands.
 
 **Next Step:** **Milestone v4.2** (vendored `xterm.js`, `terminal.js`, Split-Pane + Cockpit, Co-Pilot bar, `▶ Send to Terminal`) — best fit: standalone **Gemini 4 Neon** (writes all code itself + can visually audit against the Stitch mockups) on the Gemini pool.
+
+## 2026-12-12 — Milestone v4.2 Complete: Split-Pane Drawer, Cockpit Mode, Co-Pilot Bar & Prompt Staging (`Gemini 4 Neon`)
+
+### Shipped (Committed locally on `main` — `v4.1` `bde698a`, `v4.2` `8f5067a`; not pushed)
+- **Vendored Zero-Install Assets (`web/vendor/`):** Pinned MIT `@xterm/xterm@5.5.0` (`xterm.js`, `xterm.css`, `XTERM_LICENSE.txt`) and `@xterm/addon-fit@0.10.0` (`xterm-addon-fit.js`), served via existing `/static/*` allowlist.
+- **Terminal Drawer, Cockpit & Co-Pilot (`web/js/terminal.js`, `web/index.html`, `web/css/*`, `web/js/state.js`):**
+  - Implemented `tm*`-prefixed controller supporting resizable Split-Pane Drawer (`` Ctrl+` ``), 3-Column Cockpit Mode (`270px` / `minmax(460px, 1fr)` / `310px`), up to `3` concurrent tabs, single-row Launch Bar (Workspace, New/Continue/Resume UUID, Model, Execution Mode, Effort, Reconnect, Stop), Quick-Slash chips (`/compact`, `/plan`, `/grill-me`, `/wrapup`, `/usage`), 1-click Blur Curtain (`blur(10px)`), non-intrusive Co-Pilot bar (`aria-live="polite"` with per-rule mute), and dynamic `--header-h` sync (`tmSyncHeaderHeight()`).
+  - Honored all 4 `DESIGN.md` §6 guardrails (2-row header preserved, `#FFFFFF` ink on Electric Indigo CTAs, geometric glyphs + `70%`/`85%` gauge ticks, single-row Launch Bar + native `xterm.js` staging).
+- **Safe Prompt Staging, Branch Masking & Snapshot Hygiene (`home.js`, `coach.js`, `skills.js`, `mcp.js`, `repos.js`, `util.js`, `ui.js`, `main.js`, `collectors.py`, `agy_dashboard.py`):**
+  - Emitted full `conversation_id` in `collectors.py` and wired **`▶ Send to Terminal`**, **`▶ Stage`**, and **`▶ Resume in Terminal`** across Home, Coach, Skills (cards + modal), and MCP/Plugins without ever appending `\r`/`\n`.
+  - Added `maskBranchName(branch, idx)` in `util.js` for non-default branches under `Stream-Safe: ON`.
+  - Stripped `/static/vendor/*` tags in `agy_dashboard.py render_page(inline=True)` so offline `--snapshot` hides live terminal controls cleanly behind `▲ Offline Snapshot` with zero duplicate top-level functions.
+- **Verification:** `82/82` unittest pass (`tests/test_terminal_ui_v42.py` added 5 tests); `agy_dashboard.py --snapshot` clean (`3856.7 KB`); live daemon restarted on `http://127.0.0.1:8765/` (`task-2292`); Playwright checks (`1280×800` & `1440×900`, Split-Pane & Cockpit, Dark/Light, Stream-Safe ON) verified `0` console/CSP errors and zero header/footer clipping.
+
+**Next Step:** Switch to **Orchestrator (Carbon)** (or stay on **Gemini 4 Neon** while Gemini weekly resets) and say `"go"` for **Milestone v4.3** (`agy_cli.py`, `sse_watcher.py`, Live Quota Sync, MCP/Plugin toggles, Idle Conversation Compactor, and `tests/test_live_control_v43.py`).

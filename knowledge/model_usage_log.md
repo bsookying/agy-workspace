@@ -17,15 +17,15 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `Claude Opus 5.5 (Medium)`)
+## 1. Live Quota Utilization Dashboard (Active Model: `Orchestrator (Neon)`)
 
 🚨 **QUOTA ALERT (>=85%)**: Rolling Argon quota is running hot. Automatically route subagents to **`flash` (`Carbon` · 0.25x)** and **`flash_lite` (`Hydrogen` · 0.08x)**, or switch top-level selector to **`Gemini 4 Carbon`** for non-visual tasks.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`17.74 cr`** (`103` turns · `177,398` tok) | `22 cr` | `4.29 cr` | `[██████████░░] 80.5%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`94.20 cr`** (`469` turns · `941,990` tok) | `88 cr` | `0.00 cr` | `[████████████] 106.9%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`177.03 cr`** (`1289` turns · `1,770,350` tok) | `634 cr` | `457.37 cr` | `[███░░░░░░░░░] 27.9%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`31.05 cr`** (`159` turns · `310,475` tok) | `22 cr` | `0.00 cr` | `[████████████] 140.9%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`107.51 cr`** (`525` turns · `1,075,067` tok) | `88 cr` | `0.00 cr` | `[████████████] 122.0%` | 🔴 CRITICAL (Switch to Carbon/Hydrogen) |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`190.34 cr`** (`1345` turns · `1,903,427` tok) | `634 cr` | `444.06 cr` | `[████░░░░░░░░] 30.0%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-11-23 22:03` | Mastering Caldera Sprint B + Cockpit Telemetry & Capture Factory | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1007` | `1201` | `1,037,233` | **`103.72 cr`** | None (Direct) | — |
 | `2026-11-24 23:26` | Mastering Caldera Content-Sharpening Sprint (EP01/EP02) + OBS WebSocket + Google Docs Export | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1118` | `1291` | `1,100,064` | **`110.01 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) | — |
 | `2026-11-27 11:27` | AI Bootcamp + YouTube API + NotebookLM + AI Studio Ecosystem | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1321` | `1524` | `1,258,696` | **`125.87 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) | — |
 | `2026-11-27 13:21` | Bootcamp Interactive Loop + Ep 01-03 Scripts + Chirp 3 HD TTS | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `1401` | `1597` | `1,325,497` | **`132.55 cr`** | Content-Sharpening Swarm Team (teamwork:inherit) | — |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-12 07:35` | AGY Dashboard v4 /grill-me & Implementation Plan | `Orchestrator (Neon)` | **Argon (Pro)** | `652` | `1136` | `1,100,740` | **`110.07 cr`** | None (Direct) | Orchestrator (Carbon) — interactive /grill-me & v4 architecture spec while protecting Claude <50% weekly reserve |
 | `2026-12-12 08:17` | AGY Dashboard v4 Phase 4A Stitch Mockups & Neon Visual Audit | `Orchestrator (Neon)` | **Argon (Pro)** | `681` | `1186` | `1,160,562` | **`116.06 cr`** | None (Direct) | Orchestrator (Neon + Hydrogen) — frontier visual/A11y review on Stitch mockups with lightweight Hydrogen MCP execution |
 | `2026-12-12 08:41` | AGY Dashboard v4.1 PTY + WebSocket Engine & Security Gate | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `714` | `1247` | `1,211,797` | **`121.18 cr`** | None (Direct) | Claude Opus 5.5 — first-pass-correct Win32 ctypes ConPTY + RFC 6455 + security gate (Gemini 4 Neon is the next-best on the Gemini pool) |
+| `2026-12-12 09:06` | AGY Dashboard v4.2 — Terminal Drawer, Cockpit & Staging UI | `Orchestrator (Neon)` | **Argon (Pro)** | `770` | `1398` | `1,344,941` | **`134.49 cr`** | None (Direct) | Gemini 4 Neon / Orchestrator (Neon) — UI layout + DESIGN.md §6 visual guardrails while preserving Claude weekly reserve |

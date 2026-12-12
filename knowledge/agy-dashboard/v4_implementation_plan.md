@@ -110,15 +110,15 @@ Every surface in `v4` continues to pass the **"So what?" test**:
 - **Deviations from plan:** Resize travels over the WebSocket (`{"type":"resize"}`) instead of a separate `/api/terminal/resize` route; added `POST /api/terminal/ticket` so the Reconnect button can mint a fresh one-shot ticket.
 - **Verified:** `77/77` tests pass; real-socket end-to-end (TCP + WebSocket + ConPTY child) confirmed upgrade, output, stage-without-Enter, Stream-Safe masking, and exit-code delivery — and caught a real bug (101 was sent as `HTTP/1.0`, which browsers reject), now fixed and pinned by a test.
 
-### ⚙️ Milestone v4.2 — Split-Pane Drawer, Cockpit Mode, Co-Pilot Bar & `▶ Send to Terminal` UI
-- **Model:** **`Orchestrator (Carbon)`** (`GEMINI MODELS` pool) + **`research` (`flash_lite` / Hydrogen)** for read-only multi-file lookups.
-- **Deliverables:**
-  1. Vendor `web/vendor/{xterm.js,xterm-addon-fit.js,xterm.css}` (MIT) locally.
-  2. Build `web/js/terminal.js` (`tm*`-prefixed top-level helpers so `--snapshot` IIFE bundling stays collision-free) supporting split-pane resize, Cockpit 3-column mode, up to 3 session tabs, Launch Bar (workspace, New/Continue/Resume, Model/Mode/Effort), Quick-Slash chips, 1-click Blur Curtain, and non-intrusive Co-Pilot Bar.
-  3. Wire `▶ Send to Terminal` (stage without `\r`/`\n`) + `Resume in Terminal` buttons across `home.js`, `coach.js`, `skills.js`, `mcp.js`, and add `maskBranchName()` in `web/js/util.js`.
-  4. Ensure `--snapshot` hides live terminal actions cleanly behind `"Offline Snapshot"` and leaves zero duplicate top-level JS functions.
-  5. Add `tests/test_terminal_ui_v42.py`.
-- **Checkpoint:** Verify all unit tests + `--snapshot` bundle → Phase-Boundary Ritual → stop for **Orchestrator (Carbon)** (`Milestone v4.3`).
+### ⚙️ Milestone v4.2 — Split-Pane Drawer, Cockpit Mode, Co-Pilot Bar & `▶ Send to Terminal` UI — ✅ Complete (2026-12-12, `8f5067a`)
+- **Model:** **`Gemini 4 Neon`** (`GEMINI MODELS` pool — UI/CSS composition + `DESIGN.md` §6 visual/accessibility verification while protecting Claude weekly reserve).
+- **Delivered:**
+  1. Vendored MIT `@xterm/xterm@5.5.0` (`xterm.js`, `xterm.css`, `XTERM_LICENSE.txt`) and `@xterm/addon-fit@0.10.0` (`xterm-addon-fit.js`) into `web/vendor/`.
+  2. Built `web/js/terminal.js` (`tm*`-prefixed top-level helpers/bindings so `--snapshot` IIFE bundling stays collision-free) supporting resizable Split-Pane Drawer (`` Ctrl+` `` + drag/keyboard separator), 3-Column Cockpit Mode (`270px` / `minmax(460px, 1fr)` / `310px`), up to `3` concurrent session tabs, single-row Launch Bar (Workspace, New/Continue/Resume UUID, Model, Execution Mode, Effort, Reconnect, Stop), Quick-Slash chip bar, Blur Curtain (`blur(10px)`), Non-Intrusive Co-Pilot Bar (`aria-live="polite"` + mute/unmute), and dynamic `--header-h` sync (`tmSyncHeaderHeight()`).
+  3. Wired `▶ Send to Terminal` / `▶ Stage` (never appends `\r`/`\n`) + `▶ Resume in Terminal` (`conversation_id` emitted by `collectors.py`) across `home.js`, `coach.js`, `skills.js`, `mcp.js`, `ui.js`, and `main.js`, and added `maskBranchName()` in `web/js/util.js` (used in `repos.js`).
+  4. Updated `agy_dashboard.py` (`SNAPSHOT_JS_ORDER` + `render_page(inline=True)` stripping `/static/vendor/*` tags) so offline `--snapshot` hides live terminal controls cleanly behind `▲ Offline Snapshot` with zero duplicate top-level functions.
+  5. Added `tests/test_terminal_ui_v42.py` (5 tests) — **`82/82`** total unittest pass, `--snapshot` builds cleanly (`3856.7 KB`), and Playwright live check (`1280×800` & `1440×900`, Dark & Light, Stream-Safe ON) verified `0` console/CSP errors and zero header/footer collisions.
+- **Checkpoint:** Run Phase-Boundary Ritual (`log.md`, OKF, `log_model_usage.py`, `sync_agy.py push`) → stop for **Orchestrator (Carbon)** (`Milestone v4.3`).
 
 ### ⚙️ Milestone v4.3 — Native `agy` CLI Live Control & Real-Time SSE Watcher
 - **Model:** **`Orchestrator (Carbon)`** (`GEMINI MODELS` pool).
