@@ -65,17 +65,20 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
   * [Project Session Log & Handover](file:///Users/happylife/testing-setup/knowledge/log.md)
 
 ### 3. [Marketing & Creative Assets](file:///Users/happylife/marketing/knowledge/index.md)
-* **Path**: `/Users/happylife/marketing`
+* **Path**: `/Users/happylife/marketing` (`C:\Users\benso\source\repos\marketing` on Windows)
 * **Repository**: [`github.com/beerjudgemobile/marketing`](https://github.com/beerjudgemobile/marketing)
 * **Active Branch**: [`main`](https://github.com/beerjudgemobile/marketing/tree/main)
 * **Domain**: Cross-platform video & social campaigns — including the **7-Episode YouTube Feature Deep-Dive Playlist & Shorts Series** (`16:9` chaptered MP4s, `9:16` Shorts, custom `16:9` thumbnails, `YOUTUBE_PLAYLIST_GUIDE.md`) and **4-Week Facebook Homebrew Group Rollout** (`4:5` single- & dual-phone split-screen reels, `@2x` cards, `CALENDAR_AND_COPY_DECK.md`) — plus automated iOS/Android asset production tooling for Beer Judge Mobile.
 * **Tech Stack**: Python 3 (`yt_studio.sh` Local Browser Studio on `127.0.0.1:8765`, `edge-tts` neural narration + SciPy acoustic background ducking, `xcrun simctl` & `adb` HTTP capture coordinators, Headless Chrome HTML/CSS `16:9`, `9:16` & `4:5` plate renderer), Swift (`AVFoundation` / `AVAssetWriter` manifest-driven multi-chapter crossfade compositor `compose_youtube_video.swift`, `mux_audio_mp4.swift`, single/dual-phone `4:5` compositors & `ImageIO` GIF encoder), Google OKF v0.2.
-* **Current Status**: Integrated **Google Cloud Text-to-Speech API** (`en-US-Chirp3-HD-Charon` & Chirp 3 HD / Journey / Studio voices) into the **Zero-Token Self-Serve Local YouTube Studio** ([`yt_studio.sh`](file:///Users/happylife/marketing/yt_studio.sh) / [`playlist_config.json`](file:///Users/happylife/marketing/youtube/playlist_config.json)), captured a clean 1080p live emulator recording of the `Sample Blonde Ale — Batch #1` 3-judge Brewfather workflow (`youtube/raw_assets/bjm_batch1_real.mp4`), and built initial prototypes for rebuilt **Video #1 (Website & Flagship Intro)** and **Video #2 (Option A: The Batch #1 Bottle Share Story)** ready for visual/editing refinement next session.
+* **Current Status**: Locked 90-Day Master Marketing Plan + 3-Week `$150` Holiday Meta Ads Ramp (`Dec 12–19` `$35` live Recipe Import Reel `52537699297606` → `Dec 20–25` `$35` Concept 2 vs Concept 3 test → `Dec 26–Jan 3` `$80` "Q5" surge), secured permanent `BJM Automation` System User token (`expires: NEVER`), locked `act_52305846` `$160` new-spend ceiling (`$298.11` cap) + Automated Kill Rule `1810428653586356` + `Beer Judge Mobile Web Pixel` (`1492549956313525`), delivered Steve's Store ASO + Pixel/Page Admin Google Drive `.docx` handoffs, and staged Week 1's 4-post `post_queue.json` slate pending Steve's Page `477952378732661` approval & Meta Business Verification (`In review`).
 * **Project Knowledge Bundle**:
   * [Project Root Manifest](file:///Users/happylife/marketing/knowledge/index.md)
   * [Campaigns Index](file:///Users/happylife/marketing/knowledge/campaigns/index.md)
+  * [90-Day Master Marketing Plan](file:///C:/Users/benso/source/repos/marketing/knowledge/campaigns/master_marketing_plan.md)
+  * [Meta Account, Page & Ads API Reference](file:///C:/Users/benso/source/repos/marketing/knowledge/campaigns/meta_account_and_ads_reference.md)
+  * [Club, Creator, Forum & Store ASO Outreach Kit](file:///C:/Users/benso/source/repos/marketing/campaigns/outreach/club_and_creator_templates.md)
   * [YouTube 7-Episode Feature Playlist Spec](file:///Users/happylife/marketing/knowledge/campaigns/youtube_feature_playlist.md)
-  * [Four-Week Facebook Rollout Spec](file:///Users/happylife/marketing/knowledge/campaigns/four_week_reintro_rollout.md)
+  * [Four-Week Facebook Homebrew Group Re-Introduction Rollout](file:///Users/happylife/marketing/knowledge/campaigns/four_week_reintro_rollout.md)
   * [Recipe Import Launch Deep-Dive (Week 2)](file:///Users/happylife/marketing/knowledge/campaigns/recipe_import_launch.md)
   * [Asset Capture & Compositing Playbook](file:///Users/happylife/marketing/knowledge/playbooks/asset_capture_pipeline.md)
   * [Project Session Log](file:///Users/happylife/marketing/knowledge/log.md)
@@ -146,10 +149,24 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 ### 10. [AGY Dashboard](file:///C:/Users/benso/source/repos/agy-dashboard/docs/index.md)
 * **Path**: `C:\Users\benso\source\repos\agy-dashboard`
 * **Repository**: [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) *(Public)*
-* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`eedeea0`)
-* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" dashboard: skills explorer, usage and quota stats, Recent Tasks, and a **Smart Rules & Skills Coach Playbook** (14-day local heuristics, copy-only suggestions, Stream-Safe Mode). Run: `launch.bat` → `http://127.0.0.1:8765/`.
-* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `collectors.py`, `coach.py`), single-file `template.html`, `unittest`, Playwright for verification.
-* **Private Planning Hub**: [Planning Backlog (v3 big planning session)](file:///C:/Users/benso/knowledge/agy-dashboard/planning_backlog.md)
+* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`3636da3`) · Tag `v3.0.0` (`4c5bb91`)
+* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" & command center: *Obsidian Focus* CVD-safe modular UI (**Home · Usage · Coach · Skills** + Pro Mode **Repos · MCP & Plugins**), resizable Split-Pane AGY Terminal & 3-Column Cockpit Mode, Co-Pilot bar, `▶ Send to Terminal` safe staging, live `/compact` `CHECKPOINT` meter, dual-pool quota calibration + cached `agy usage --json` sync, MCP/Plugin toggles, Idle Conversation Compactor, and real-time `GET /api/events` SSE watcher. Run: `launch.bat` → `http://127.0.0.1:8765/`.
+* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `actions.py`, `agy_cli.py`, `audio_briefing.py`, `collectors.py`, `coach.py`, `pty_bridge.py`, `sse_watcher.py`, `ws_stdlib.py`), zero-bundler `web/` (`index.html`, `css/`, `js/`, vendored MIT `xterm.js`), `unittest` (`91/91` tests), Playwright verification.
+* **Private Planning Hub**: [~/knowledge/agy-dashboard/index.md](./agy-dashboard/index.md) · [v3 Implementation Plan](./agy-dashboard/v3_implementation_plan.md) · [v4 Implementation Plan](./agy-dashboard/v4_implementation_plan.md) · [Session Log](./agy-dashboard/log.md)
+* **Status**: **`v3.0.0` Shipped (`4c5bb91`)**; **`v4` Phase 4A + v4.1 (`bde698a`) + v4.2 (`8f5067a`) + v4.3 (`51609b0`) + v4 docs (`3636da3`) Pushed to `origin/main`** (`91/91` tests passing) — remaining: **Release `v4.0.0`** polish (Playwright screenshots, a11y sweep, annotated `v4.0.0` tag). See [v4_implementation_plan.md](./agy-dashboard/v4_implementation_plan.md).
+
+### 11. [MentorMimo](file:///C:/Users/benso/source/repos/MentorMimo/knowledge/index.md)
+* **Path**: `C:\Users\benso\source\repos\MentorMimo`
+* **Repository**: `github.com/bsookying/MentorMimo` *(Local mentoring hub; upstream project clones in gitignored `repos/`)*
+* **Active Branch**: `main`
+* **Domain**: Collaborative AI mentoring & project review hub for jamming with nephew Miles (`OKAYMIMOT`) — teaching the **Mindful AI Builder Framework** (NotebookLM discovery, `/grill-me` + 1-page `PRD.md`, Google Stitch MCP, brain-vs-shell modularity, Playwright verification, OKF `knowledge/` hygiene).
+* **Current Status**: Initialized `MentorMimo`, cloned all 4 of Miles's repos (`filmbrain`, `harborlight`, `movingon`, `envior`) into gitignored `repos/`, completed full discovery/security/architecture reviews (`reviews/`), and compiled the [4-Project Portfolio Jam-Session Guide](file:///C:/Users/benso/source/repos/MentorMimo/reviews/PORTFOLIO_JAM_SESSION_GUIDE.md) ahead of today's jam session.
+* **Project Knowledge Bundle**:
+  * [MentorMimo Root Manifest](file:///C:/Users/benso/source/repos/MentorMimo/knowledge/index.md)
+  * [Mindful AI Builder Framework](file:///C:/Users/benso/source/repos/MentorMimo/knowledge/framework/mindful_ai_builder.md)
+  * [Discovery & 1-Page PRD Template](file:///C:/Users/benso/source/repos/MentorMimo/knowledge/framework/prd_and_discovery_template.md)
+  * [Reviewed Projects Portfolio](file:///C:/Users/benso/source/repos/MentorMimo/knowledge/projects/index.md) (`FilmBrain`, `Harborlight`, `MovingOn`, `Envior`)
+  * [Session & Review Log](file:///C:/Users/benso/source/repos/MentorMimo/knowledge/log.md)
 
 ---
 
