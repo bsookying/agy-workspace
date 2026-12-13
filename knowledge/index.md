@@ -146,11 +146,10 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 ### 10. [AGY Dashboard](file:///C:/Users/benso/source/repos/agy-dashboard/docs/index.md)
 * **Path**: `C:\Users\benso\source\repos\agy-dashboard`
 * **Repository**: [`github.com/learnaiwithhappy/agy-dashboard`](https://github.com/learnaiwithhappy/agy-dashboard) *(Public)*
-* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`3636da3`) · Tag `v3.0.0` (`4c5bb91`)
-* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" & command center: *Obsidian Focus* CVD-safe modular UI (**Home · Usage · Coach · Skills** + Pro Mode **Repos · MCP & Plugins**), resizable Split-Pane AGY Terminal & 3-Column Cockpit Mode, Co-Pilot bar, `▶ Send to Terminal` safe staging, live `/compact` `CHECKPOINT` meter, dual-pool quota calibration + cached `agy usage --json` sync, MCP/Plugin toggles, Idle Conversation Compactor, and real-time `GET /api/events` SSE watcher. Run: `launch.bat` → `http://127.0.0.1:8765/`.
-* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `actions.py`, `agy_cli.py`, `audio_briefing.py`, `collectors.py`, `coach.py`, `pty_bridge.py`, `sse_watcher.py`, `ws_stdlib.py`), zero-bundler `web/` (`index.html`, `css/`, `js/`, vendored MIT `xterm.js`), `unittest` (`91/91` tests), Playwright verification.
-* **Private Planning Hub**: [~/knowledge/agy-dashboard/index.md](./agy-dashboard/index.md) · [v3 Implementation Plan](./agy-dashboard/v3_implementation_plan.md) · [v4 Implementation Plan](./agy-dashboard/v4_implementation_plan.md) · [Session Log](./agy-dashboard/log.md)
-* **Status**: **`v3.0.0` Shipped (`4c5bb91`)**; **`v4` Phase 4A + v4.1 (`bde698a`) + v4.2 (`8f5067a`) + v4.3 (`51609b0`) + v4 docs (`3636da3`) Pushed to `origin/main`** (`91/91` tests passing) — remaining: **Release `v4.0.0`** polish (Playwright screenshots, a11y sweep, annotated `v4.0.0` tag). See [v4_implementation_plan.md](./agy-dashboard/v4_implementation_plan.md).
+* **Active Branch**: [`main`](https://github.com/learnaiwithhappy/agy-dashboard/tree/main) (`eedeea0`)
+* **Domain**: Zero-dependency local (loopback-only) Antigravity "habit coach" dashboard: skills explorer, usage and quota stats, Recent Tasks, and a **Smart Rules & Skills Coach Playbook** (14-day local heuristics, copy-only suggestions, Stream-Safe Mode). Run: `launch.bat` → `http://127.0.0.1:8765/`.
+* **Tech Stack**: Python 3.14 stdlib (`agy_dashboard.py`, `collectors.py`, `coach.py`), single-file `template.html`, `unittest`, Playwright for verification.
+* **Private Planning Hub**: [Planning Backlog (v3 big planning session)](file:///C:/Users/benso/knowledge/agy-dashboard/planning_backlog.md)
 
 ---
 

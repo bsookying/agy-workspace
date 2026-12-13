@@ -1,0 +1,21 @@
+# Agent & Tooling Hygiene
+.agents/
+.claude/settings.local.json
+.mcp_secrets.json
+.qa_secrets.json
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+*.pem
+*.key
+*.p12
+
+# OS & Python Cache
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
