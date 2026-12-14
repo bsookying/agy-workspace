@@ -1,33 +1,21 @@
 # Master Workspace Portfolio Log
 
-## 2026-12-12 - `[Windows]` Beer Judge Mobile Master Marketing Plan, Meta API Setup & Google Drive Docs
+## 2026-12-12 - Google Stitch MCP Enabled & Verified (`stitch.googleapis.com/mcp`)
 
-* **`[Windows]` `marketing` (`C:\Users\benso\source\repos\marketing`)**:
-  - **90-Day Master Marketing Plan & Copy Kit**: Created [`master_marketing_plan.md`](file:///C:/Users/benso/source/repos/marketing/knowledge/campaigns/master_marketing_plan.md) (`$50–$150/mo` paid budget, `2–4 hrs/wk` founder cadence) and [`club_and_creator_templates.md`](file:///C:/Users/benso/source/repos/marketing/campaigns/outreach/club_and_creator_templates.md) (homebrew club outreach, Brewfather/BeerSmith/HomebrewTalk maker posts, creator pitches, giveaway, and ASO copy anchored on `"Grain to Glass Feedback System"` + `https://beerjudgemobile.com`), plus Google Drive `.docx` handoffs in `G:\My Drive\Brew Judge Mobile & Brewing\`.
-  - **Meta Graph & Ads API Reference ([`meta_account_and_ads_reference.md`](file:///C:/Users/benso/source/repos/marketing/knowledge/campaigns/meta_account_and_ads_reference.md))**: Connected gitignored local `~/.gemini/config/.fb_page_secrets.json` (`mcp-fb-page` / `fb_page_cli.py`) and recorded verified IDs (zero tokens stored in docs): Business Portfolio `Beer Judge Mobile Beta`, Meta App `Gemini` (with Page + `ads_read`/`ads_management`), Primary Page `Beer Judge Mobile` (`477952378732661`, `83` followers), Secondary Page `Beer Judge Mobile Beta Testers` (`197819183417493`, `29` followers — rename in FB UI only), Ad Account `act_52305846` (`$138.11` lifetime spend, active campaign `52537699297606`), and API-verified interests (`Homebrewing` `6004114906824`, `Craft Beer and Brewing` `6016144802416`; `Brewfather` and `BeerSmith` unavailable).
-  - **Anti-Friction Rule**: Always query Meta Graph API directly (instead of asking Ben to hunt through Meta Business Suite), give 1 single UI click when browser action is unavoidable, and use `search_web` for `r/Homebrewing`/HomebrewTalk topics (Reddit public API/RSS and Meta Groups API are shut down).
-  - **Evening Meta System User & IG Milestone**: Claimed Ad Account `act_52305846` into `Beer Judge Mobile Beta`, renamed Meta App `1660090715855369` (`Gemini` -> `Beer Judge Mobile`), created Admin System User `BJM Automation` (`61597485211460`), and saved the verified `expires: NEVER` System User token (`26` scopes) to gitignored `~/.gemini/config/.fb_page_secrets.json`. Audited IG `@beerjudgemobile` (`17841465238615430`, `14` followers; flagged Apple-only bio link -> `https://beerjudgemobile.com/get/?src=ig`), documented `error_subcode 1885183` Dev-mode `adcreatives` limit, and noted Primary Page `477952378732661` requires **Request access to a Facebook Page** (owned by the yellow `Beer Judge Mobile` portfolio).
-  - **Night `/grill-me` Architecture Lock, Ads Guardrails, Pixel & Steve Handoff**: Locked the 3-Week `$150` Holiday Meta Ads Ramp (`Dec 12–19` `$35` live Recipe Import Reel `52537699297606` → `Dec 20–25` `$35` Concept 2 vs Concept 3 hook test → `Dec 26–Jan 3` `$80` "Q5" Holiday Brew Week surge), retired secondary *Beta Testers* Page `197819183417493` in favor of main Page `477952378732661` + `@beerjudgemobile` IG, and adopted Weekly Batch Approval (`3–4x/week`, Week 1 staged in `post_queue.json`). Applied live guardrails on `act_52305846`: paused `4` finished 2025 Boost campaigns (`6657887877202`, `6642698308402`, `6625834701602`, `6617859889002`), locked hard **`$160` new-spend ceiling (`$298.11` cumulative cap)**, set `21+` US age floor & disabled `Audience Network`, created Automated Kill Rule `1810428653586356`, and created `Beer Judge Mobile Web Pixel` (`1492549956313525`). Synced `Beer Judge Mobile - Meta Pixel & Smart Link Tracking Setup (For Steve).docx` to `G:\My Drive\Brew Judge Mobile & Brewing\` (Pixel installation + Steve's 3 Page Admin clicks at `https://www.facebook.com/settings/?tab=profile_access`: upgrade Ben to Full control, remove Karla, approve pending `Beer Judge Mobile Beta` `3665428403778320` partner request). Confirmed Business Verification on Meta App `1660090715855369` is already **`In review`** (`1–3 business days` before clicking `Publish`).
+* **Global AGY Setup (`~/.gemini/config/` & `~/knowledge/`):**
+  - Stored `MCP_HEADER_STITCH_X_GOOG_API_KEY` in local `chmod 600` [`~/.gemini/config/.mcp_secrets.json`](file:///Users/happylife/.gemini/config/.mcp_secrets.json) and enabled `stitch` (`"disabled": false`, `https://stitch.googleapis.com/mcp`) in `~/.gemini/config/mcp_config.json`.
+  - Verified live `HTTP 200` `tools/call` (`list_projects`) against `https://stitch.googleapis.com/mcp`. *(Note: CLI sessions load MCP tool definitions on startup, so native `stitch` tool calls activate in the next session; direct JSON-RPC calls work immediately.)*
+  - Synced sanitized `mcp_config.template.json` + `~/knowledge/` via `sync_agy.py push` (secret stays local only).
 
 ---
 
-## 2026-12-12 - `[Windows]` YouTube MCP Stack (`youtube-studio-mcp` + `mcp-yt-studio`) & 7-Stage Production Workflow
+## 2026-12-11 - Beer Judge Mobile Launch Reel Published LIVE on Facebook (`post_c4b_teaser`)
 
-* **`[Windows]` YouTube Production & Analytics Stack (`@LearnAIwithHappy` + `@beer-iq`)**:
-  - **Option A (`youtube-studio-mcp` `v0.3.1`):** Installed `pauling-ai/youtube-mcp-server` into isolated Python 3.12 venv (`~/.gemini/mcp-venvs/youtube-studio`), staged `client_secret.json` outside git in `~/.youtube-mcp/`, created one-click auth helper (`~/knowledge/scripts/auth_youtube_mcp.bat`), and registered in `~/.gemini/config/mcp_config.json`.
-  - **Option C (`mcp-yt-studio`):** Built pure-Python stdlib stdio MCP server (`~/knowledge/scripts/yt_studio_mcp.py`, `5/5` `unittest` cases passing in `test_yt_studio_mcp.py`) supporting both `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`) and `@beer-iq` (`UCrTevOZsL_xuQrvEWRaHciw`) with `yt_series_queue`, `yt_episode_preflight` (title/description/OPSEC/BJCP-ban/YPP `8:30`/TTS/zero-`zoompan`/thumbnail checks), `yt_render_status`, `yt_multimodal_qa`, `yt_safe_upload`, and `yt_safe_metadata` (`confirm_live=False` dry-run & hard Brand Channel lock).
-  - **Unified Workflow & Safety Plugin:** Created global skill `~/.gemini/config/skills/yt-production-workflow/SKILL.md` (7-stage Discover → Research → Script Lock → Visuals & Voice → Render & QA → Pre-Flight & Safe Stage → Analytics Feedback Loop, consolidating Visual Thinker First, stylized `Rough.js` stick-figure dudes, official logos, `#0C0E12` obsidian palette, and smooth sub-pixel zero-`zoompan` motion) plus plugin `~/.gemini/config/plugins/yt-production-studio/` (`rules/AGENTS.md`).
-  - **Next Step (Human One-Time Action):** Enable **YouTube Analytics API** and **YouTube Reporting API** on GCP project `yt-manager`, run `.\knowledge\scripts\auth_youtube_mcp.bat` once selecting `@LearnAIwithHappy`, and restart AGY CLI to load the two new MCP servers.
-
----
-
-## 2026-12-12 - `[Windows]` AGY Dashboard `v3.0.0` Shipped & `v4` Phase 4A Stitch Mockups Complete
-
-* **`[Windows]` `agy-dashboard` (`github.com/learnaiwithhappy/agy-dashboard`, `main` @ `4c5bb91`, Tag `v3.0.0`)**:
-  - **Shipped `v3.0.0`** (`54/54` unit & security tests passing, `--snapshot` offline bundle clean, Playwright 6-tab Dark/Light + `Stream-Safe: ON` verified with `0` console/CSP errors): modular CVD-safe *Obsidian Focus* UI, `/compact` `CHECKPOINT` meter fix, 7-step loopback safe-write backend (`actions.py`), Coach Brain & AI Habits Score, Actionable Tool Habits, Guided Tip of the Day, Swarm Traces, Skills Manager + opt-in Gemini Notebook (`nlm`) audio briefing, Multi-Account Repos Hub + local Commit with diff & Undo, sanitized MCP Tool Drawer, and 3-step Welcome Guide.
-  - **Locked `v4` Plan (`Embedded Terminal Cockpit & Live Control`)** via 9-question `/grill-me` → `/plan` ([`~/knowledge/agy-dashboard/v4_implementation_plan.md`](./agy-dashboard/v4_implementation_plan.md)): resizable Split-Pane Drawer + 3-Column Cockpit Mode, 100% zero-install stack (vendored MIT `xterm.js`, stdlib Windows ConPTY `ctypes` / POSIX `pty`, stdlib RFC 6455 WebSocket), strict `agy`-only PTY security gate + 30s single-use `ws_ticket` + `--no-terminal`, 3-tab Launch Bar, stage-without-Enter `▶ Send to Terminal`, equal-length Stream-Safe PTY scrubbing + Blur Curtain + `maskBranchName()`, cached `agy usage --json` Live Quota Sync, safe MCP/Plugin toggles, Idle Conversation Compactor, real-time SSE HUD watcher, and non-intrusive Live Co-Pilot bar.
-  - **Completed Phase 4A (Stitch Mockups & Neon Visual Audit):** Generated Split-Pane (`screens/e54a4dbdf75c4443b23652f1f9802ce5`) and 3-Column Cockpit (`screens/1e07db99bd2d46f9b5010c46d4f4e19c`) renders in Stitch project `6512477605481222129`, audited contrast/layout with Gemini 4 Neon, and locked Section 6 into [`~/knowledge/agy-dashboard/DESIGN.md`](./agy-dashboard/DESIGN.md).
-  - **Next Step:** Switch Orchestrator Planner to **Gemini 4 Carbon** (Executor: **Gemini 4 Hydrogen**) to build **Milestone v4.1** (`pty_bridge.py`, `ws_stdlib.py`, 8-step ticket gate, `tests/test_terminal_v41.py`) — or run `v4.1 → v4.0.0` via `/goal`.
+* **`~/marketing` (`feat/studio-and-drive-sync` — LIVE on Facebook Page `477952378732661` ✅):**
+  - Published **`post_c4b_teaser`** (*NEW in Beer Judge Mobile — BeerSmith & Brewfather Recipe Import*, `concept04b_brewfather_teaser_uifirst_4x5.mp4` · `36.6s`) live at `4:05 PM PST` after explicit `--confirm-live` approval.
+  - **Live Reel URL:** `https://www.facebook.com/reel/1834401377762989/` (`Feed Post ID: 477952378732661_122205477134611806`) + verified **First Comment** live (`122205477134611806_1920795648937802`: `📲 Grab Beer Judge Mobile on iOS & Android: https://beerjudgemobile.com`).
+  - Upcoming auto-scheduled posts already queued on Meta: **Tomorrow Sat Dec 12 · 9:00 AM PST** (`post_wk1_tip`) & **Mon Dec 14 · 10:30 AM PST** (`post_wk4_tip`).
+* **Next Step:** Triage early Launch Reel comments (`fb_page_cli.py comments-triage`), finish `Concept 6 (EZ Mode)` (`~22s`) for Dec 29, and schedule the remaining December batch (`Dec 16, 18, 21, 29, 31`).
 
 ---
 
@@ -47,14 +35,66 @@
 
 ---
 
-## 2026-12-10 - `[Windows]` `@LearnAIwithHappy` Episode #1 Locked (`jDKuS53OJro`), Mac Replication & `[Windows]` Ep #2 Tangent Checkpoint
+## 2026-12-10 (Evening) - `colab-mcp` Live Verification, `ai-bootcamp` 1-Click Colab Labs, Reusable `stick_cast.js` + `prop_kit.js` Visual Engine & Novice-First Series Pivot
 
-* **`[Windows]` `learn-ai-with-happy` (`@LearnAIwithHappy` · `UC7kfCsqqwIcAUk21EXi4j1w`)**:
-  - **Episode #1 Locked & Staged `unlisted` (`jDKuS53OJro` · Master V20 · `09:59` · `-14 LUFS`):** Finalized `3 Letters That Fixed My AI Memory & Token Problem` with grounded startup token math (`~25 files ≈ 25K → 3 OKF files ≈ 2K`), zero `bsookying` handles anywhere, plain-English `wrap up` skill alignment, full Show Notes + copy-paste prompts, neon `OKF — ZERO AI AMNESIA` thumbnail set live via API, and brand-clean companion starter repo `github.com/learnaiwithhappy/3-letters-okf-ai-memory`.
-  - **Cross-Platform Pipeline & MacBook Replication:** Packaged reusable Dark-Mode Excalidraw engine into `scripts/excalidraw_episode_kit.py`, synced MacBook (`happylife@192.168.4.54`) with `.venv` + all 5 local secrets + `sync_agy.py pull`, and locked the clean 4-episode Season 1 linear map (`Ep 1 OKF → Ep 2 GitHub Basics → Ep 3 Gemini Notebook/NotebookLM → Ep 4 Google AI Studio`, with Obsidian promoted to Season 2).
-  - **`[Windows]` Episode #2 Tangent (`GitHub Basics for AI Project Builders (Setup in 10 Min)`) — Master V1 (`06:08`):** Built independent 10-scene cut (`ep02_github_basics_ai_builders_beat_sheet.md`, `scripts/ep02_win_studio.py` on `:8778`, local gitignored `output/ep02_github/ep02_github_master_v1.mp4` + 3 thumbnails). Coexists cleanly alongside **`[macOS]`** 13-scene (`10:35`) Draft V1 (`c6d13e0`, `scripts/ep02_studio.py` on `:8769`) — nothing uploaded to YouTube yet.
-  - **Cross-Machine Convention:** Tag log entries with **`[Windows]`** or **`[macOS]`** when working in parallel across machines so merging tangents stays unambiguous.
-  - **Next Step:** Compare `[Windows]` (`06:08` 10-scene) vs. `[macOS]` (`10:35` 13-scene) Ep #2 cuts, lock the winning version (or merge best elements), stage `unlisted` to `@LearnAIwithHappy` via `youtube_cli.py`, then kick off Episode #3 (**Gemini Notebook / NotebookLM + MCP**).
+* **`agy-workspace` (`main` @ `3cb700e` — pushed):**
+  - Documented official **`colab-mcp`** (`uvx git+https://github.com/googlecolab/colab-mcp` -> `open_colab_browser_connection` + 7 dynamically unlocked notebook tools) across `~/.gemini/config/GEMINI.md`, `~/agy-workspace/gemini-config/GEMINI.md`, and `agy_plugins_and_mcp_setup.md`, and fixed repo-local `bsookying` Git credential helper.
+* **`ai-bootcamp` (`main` @ `5c96d7f` — pushed):**
+  - Live-tested `colab-mcp` end-to-end against Harborlight Community Pantry (`messy_volunteer_signups.csv`, `6/6` self-check assertions passing, dark-mode 2-chart dashboard).
+  - Shipped 1-click **"Open in Colab"** starter & verified solution notebooks (`tracks/claude-corps/labs/lab-03-python-data-cleaner/lab03_starter.ipynb`, `lab03_solution.ipynb` + README badges) and dedicated `colab-mcp-starter/` kit (`README.md`, `mcp_config.snippet.json`, `ep01_smoke_test.ipynb`).
+* **`@LearnAIwithHappy` (`learn-ai-with-happy` `main` @ `9ba5004` — pushed):**
+  - Built reusable channel visual libraries: **`scripts/stick_cast.js`** (8-pose Baseball-Cap Builder + hovering AGY Robot + Prezi Virtual Camera) and **`scripts/prop_kit.js`** (10 dark-mode SVG logos `agy`/`colab`/`google_cloud`/`python`/`github`/`mcp`/`google_docs`/`sheets`/`macos`/`windows`, 4-color Google Cloud w/ blinking server LEDs & GPU chip, Overheating Laptop, Compute Units Battery, Living Notebook, Messy Sliding Spreadsheet, Curved `<animateMotion>` Sparks, Highlighter Swipe, Hand-Drawn Callout Circles).
+  - Rendered and reviewed `en-US-Chirp3-HD-Puck` drafts (`V1`–`V3`), then completed a strategic `/grill-me` pivot locked in `docs/agy_colab_series_blueprint.md`: **Option A (Novice-First)** — **Ep 1 (`6–7 min`)** is 1-click Free Google Colab (zero terminal/JSON/library jargon), **Ep 2** introduces `AGY + colab-mcp` automation, and all scenes use **Clean Full-Stage Board Wipes** (every 6–10s, max 2–3 big centered elements per board so nothing ever crowds or overlaps).
+* **Next Step:** Draft and render the tight **`6–7 min` Novice-First Episode 1** (*1-Click Free Google Colab — Clean Any Messy Spreadsheet in 60 Seconds*, zero `pandas`/`numpy` jargon) using **Clean Full-Stage Board Wipes** + `stick_cast.js` + `prop_kit.js` + `en-US-Chirp3-HD-Puck`.
+
+---
+
+## 2026-12-10 - `beerjudgemobile.com` Shipped Live (All 5 Workstreams · `4/4` Live E2E) & BJM December Facebook Launch + Concept 5 Reel Locked
+
+* **`beerjudgemobile.com` (`~/website` `fix/website-v1-updates` @ `1a64d3c` — LIVE ✅):**
+  - Built and promoted all 5 workstreams live (Global Header `#9` + Footer `#110` `© 2026`, Refreshed Homepage `#858`, `/app-download/` `#1008` Android Play fallback fix, 9 Craft Malt & Hop inner pages, 4 stray pages moved to Draft), saved rollback backups in `backups/`, flushed Elementor cache, and verified **`2/2` Tier 3 Live Smoke** + **`4/4` Live Chrome & Safari WebKit Playwright E2E** passing (`1a64d3c` pushed to GitHub).
+* **BJM Facebook Launch & December Reels (`~/marketing` `feat/studio-and-drive-sync`):**
+  - Scheduled 2 zero-crickets warm-up Craft Tips live on Facebook Page `477952378732661`: **Sat Dec 12 · 9:00 AM PST** (`post_wk1_tip` · `122205313940611806`) & **Mon Dec 14 · 10:30 AM PST** (`post_wk4_tip` · `122205313982611806`); held Launch Reel `post_c4b_teaser` (`status: "approved"`, URL-only First Comment) pending Apple/Google app review.
+  - Refreshed 5-Card Recipe Import Carousel (fixed exposed Brewfather User ID on Card 5 with masked V1 3-tab settings).
+  - Built & locked **Video #2 — Concept 5 (`Club Night Blind Flight` · `40.4s`)** with Ben's winning `9:16` Google Flow clip (*"A bit too sour, faint metallic aftertaste."*) + glowing `Anonymous Feedback Request: ON` + EZ vs. Pro, slotted for **Fri Dec 18 · 2:30 PM PST**.
+  - Drafted **Video #3 — Concept 6 (`EZ Mode`)**; ready to drop in a zero-phone sunny-patio Flow opener + snappy `~22s` UI cuts next.
+* **Next Step:** When Apple/Google approve BJMv1, publish `post_c4b_teaser` at `2:30 PM PST`; finish `Concept 6 (EZ Mode)` with a zero-phone sunny-patio Flow opener (`~22s` snappy cuts) for **Tue Dec 29 · 2:30 PM PST**, then schedule the remaining December batch (`Dec 16, 18, 21, 29, 31`) and commit/push `~/marketing`.
+
+---
+
+## 2026-12-09 - `@LearnAIwithHappy` Episode #2 Draft V1 Built (`10:35`) & `agy-workspace` 3-Repo Split (Steps 2–3 Complete)
+
+* **`@LearnAIwithHappy` (`learn-ai-with-happy` `main`):**
+  - Pulled Ep 1 Master V20 (`bb09c29` · `jDKuS53OJro` staged `unlisted`) and the locked 4-episode Season 1 linear map (`Ep 1 OKF → Ep 2 GitHub → Ep 3 Gemini Notebook → Ep 4 Google AI Studio`; Obsidian promoted to Season 2).
+  - Designed, audited, scripted, and rendered **Episode #2 (`GitHub for AI Beginners: Save, Undo & Sync Any AI Project`)** Draft V1 (`output/ep02_github/ep02_github_draft_v1.mp4` · `10:35` · `34.19 MB` · `-14 LUFS`) with 13 Dark-Mode Excalidraw + framed GitHub/terminal scenes, 4 × `2.0s` **`⏸ PAUSE & TRY IT NOW`** interactive holds, 5 dry humor beats (codified as Rule #7 in `lean_production_workflow.md`), and local Studio viewer (`scripts/ep02_studio.py` on `:8769`).
+  - Scaffolded companion Starter Kit in `output/ep02_github/companion_repo/` for `learnaiwithhappy/github-for-ai-beginners`.
+* **Next Step:** Review Ep 2 Draft V1 on `http://127.0.0.1:8769`, swap in real `s05_new_repo.png` + `s06_fine_grained_pat.png` + Ben's real voiceover (+ 2 tiny keyframe QA polish tweaks in `s08` & `s04–s07`), and publish `learnaiwithhappy/github-for-ai-beginners`. Also queued from yesterday: finish **Step 1** of `agy-workspace` cleanup (`sync_agy.py` hardening + `~/agy-workspace/knowledge/` alignment) before running `sync_agy.py push`, and wait for Steve's store-live confirmation on BJM `v1.0.25+143`.
+
+---
+
+## 2026-12-08 - BJM `v1.0.25+143` Cross-Platform Verification, FB Launch Video Hold, Unified Free Obsidian + Native MCP & `@LearnAIwithHappy` Season 1 Map
+
+* **Beer Judge Mobile (`beerjudgemobilev1` `main` @ `6cf06a1`, tag `v1.0.25+143`):**
+  - Fast-forwarded local `main` to Steve's `v1.0.25+143` release (merged `feat/v1.0.23-resources-feedback` + refreshed Android/iOS/Web icons). Verified **Android (`Pixel_8_API_37`)** & **iOS (`iPhone 18 Pro`)** `smoke_test.dart` passing (`1/1` each) and probed production Supabase (`ekpozszoqxvhtvdrihww`): confirmed `public.app_feedback`, `submit-app-feedback` (`200 OK` live Bug Report + Feature Idea), and `20261107_security_rls_and_judge_lookup.sql` (`users_data` owner-only RLS + `lookup_judge_by_email`) are **LIVE**; flagged missing `batches.brewfather_batch_id` column.
+  - Saved plain-English pre-rollout sign-off note for Steve in Google Drive (`BJM_Steve_Release_Signoff_v1.0.25_2026-12-08.md`).
+* **BJM Marketing (`marketing` `feat/studio-and-drive-sync`):**
+  - Swapped the 2 remaining `"SOON"` badges in `concept4b_plugin.py` to **`NEW · RECIPE IMPORT`** & **`NEW · 2-WAY NOTES SYNC`**, re-rendered `concept04b_brewfather_teaser_uifirst_4x5.mp4` (`36.6s`), and staged the spoiler-free launch caption in `post_queue.json` (`status: "approved"` — cancelled 6 PM scheduled post & timer to hold until Steve confirms final store release).
+* **Unified Free Obsidian (`1.15.1`) + Native MCP + Clean 2-Folder Vault (`~/knowledge`):**
+  - Migrated all 9 plugins (`Excalidraw`, `Dataview`, `Templater`, `Local REST API with MCP` v5.6.0, `Tasks`, `Mind Map`, `PDF++`, `Git`, `Copilot`) into `~/knowledge/.obsidian/plugins/`, wired **native Streamable HTTP MCP** (`http://127.0.0.1:27123/mcp`) into `~/.gemini/config/mcp_config.json` (Bearer token isolated in `.mcp_secrets.json`), and verified `200 OK` live.
+  - Reorganized `~/knowledge` into **2 clean top-level folders** (`projects/` with all 5 repos + `toolkit/` with `playbooks/`, `scripts/`, `templates/`), built dark-mode `Dashboard.md` + `dashboard.css`, `Command_Center.canvas`, human-readable `bookmarks.json`, reusable Excalidraw deck generator (`generate_excalidraw_deck.py`), and systematic Project/Episode scaffolder (`new_obsidian_workspace.py`).
+* **Portable `agy-workspace` (`58f8556`) — Full Google Ecosystem MCP Stack & Obsidian Fix:**
+  - Wired official Google remote MCPs into `~/.gemini/config/mcp_config.json` and sanitized `gemini-config/mcp_config.template.json`: `gemini-notebook` (`notebook.googleapis.com/mcp`), `google-drive`, `google-docs`, `google-sheets`, `google-slides`, `google-gmail`, `google-calendar`, `google-tasks` (`*mcp.googleapis.com/mcp/v1`), and `google-dev-knowledge` (`developerknowledge.googleapis.com/mcp`).
+  - Documented `aistudio_cli.py` (Google AI Studio) alongside `stitch`, fixed `obsidian` MCP endpoint back to `http://127.0.0.1:27123/mcp`, and intentionally kept YouTube & Cloud TTS separate for a dedicated content-automation series.
+* **`@LearnAIwithHappy` (`learn-ai-with-happy` `main`):**
+  - Replicated Mac `.venv` + transferred `~/.gemini/` credentials (`chmod 600`, `youtube_cli.py auth` green), locked the 6-episode **Google AI Pro + Free Tools** Season 1 map (`docs/season1_episode_map.md`), saved the exhaustive capabilities catalog + Episode 2 (5-Tool Hub) beat sheet & rough script draft, and created the beginner-friendly [`agy-google-pro-setup/`](projects/learn-ai-with-happy/agy-google-pro-setup/README.md) Tier 1 / Tier 2 starter kit.
+* **`agy-workspace` 3-Repo Reorganization (Steps 2 & 3 Complete — Step 1 Queued):**
+  - **Step 2 (Done):** Split domain-specific tooling out of Core AGY into dedicated private repos + BJM marketing repo:
+    - Created & pushed `github.com/bsookying/agy-mobile-dev` (`4911567` — generic `flutter`, `android-studio`, `mobile-uiux` skills + sanitized `mcp_config.mobile.example.json`).
+    - Created & pushed `github.com/bsookying/agy-content-automation` (`5874f57` — `youtube-manager`, `youtube-studio-production`, `youtube_cli.py`, `tts_cli.py`, `faceless_youtube_production_methodology.md`).
+    - Moved BJM-specific `marketing-copy`, `fb-community-manager`, and `wp-site-manager` into `~/marketing/agy-plugins/` (uncommitted alongside staged launch assets).
+    - Cleaned `~/agy-workspace/gemini-config/` to **Core AGY only** (`okf`, `okf-init`, `wrapup`, synced `GEMINI.md` with `toolkit/scripts/` paths, and clean Core Google + Obsidian `mcp_config.template.json` — uncommitted in `~/agy-workspace` pending Step 1).
+  - **Step 3 (Done):** Stripped legacy Claude Code files (`.claude/`, `CLAUDE.md`, `.mcp.json`) from `~/knowledge/toolkit/templates/project-standard/` and updated `scaffold_project.py` + `README.md` to pure AGY + OKF (verified with `--dry-run`).
+* **Next Step:** Resume `agy-workspace` cleanup at **Step 1**: harden `sync_agy.py` (exclude `.obsidian/` & symlinks, stop clobbering `README.md`, restrict `agy-workspace` skills sync to Core AGY, fix `toolkit/scripts/` path, add `packs` command for `agy-mobile-dev` & `agy-content-automation`), mirror clean `~/knowledge/` (`projects/` + `toolkit/`) into `~/agy-workspace/knowledge/`, delete `__pycache__/`, update `agy-workspace/README.md`, and commit/push `agy-workspace`. Also pending: authenticate `gemini-notebook` & `google-drive` MCPs live, swap a fresh `GEMINI_API_KEY` into `~/.gemini/aistudio.env`, wait for Steve's store-live confirmation on BJM `v1.0.25+143`, and polish `learn-ai-with-happy` Episode 2.
 
 ---
 

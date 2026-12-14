@@ -1,0 +1,715 @@
+#!/bin/sh
+''':'
+# Cross-platform Python 3 discovery for Windows Git Bash + macOS/Linux.
+find_python3() {
+  for cand in \
+    python3 \
+    python \
+    "$LOCALAPPDATA/Python/bin/python3.exe" \
+    "$LOCALAPPDATA/Python/bin/python.exe" \
+    "$HOME/AppData/Local/Python/bin/python3.exe" \
+    "$HOME/AppData/Local/Python/bin/python.exe" \
+    "/c/Users/${USERNAME:-$USER}/AppData/Local/Python/bin/python3.exe" \
+    "/c/Users/${USERNAME:-$USER}/AppData/Local/Python/bin/python.exe" \
+    /opt/homebrew/bin/python3 \
+    /usr/local/bin/python3 \
+    /usr/bin/python3
+  do
+    [ -n "$cand" ] || continue
+    resolved=$(command -v "$cand" 2>/dev/null || printf '%s' "$cand")
+    case "$resolved" in
+      *WindowsApps*) continue ;;
+    esac
+    if "$resolved" -c "import sys; raise SystemExit(0 if sys.version_info[0] >= 3 else 1)" >/dev/null 2>&1; then
+      printf '%s\n' "$resolved"
+      return 0
+    fi
+  done
+  if command -v py >/dev/null 2>&1; then
+    if py -3 -c "import sys; raise SystemExit(0 if sys.version_info[0] >= 3 else 1)" >/dev/null 2>&1; then
+      py -3 -c "import sys; print(sys.executable)" 2>/dev/null | tr -d '\r'
+      return 0
+    fi
+  fi
+  return 1
+}
+
+PY_BIN=$(find_python3) || {
+  echo "pre-commit: ERROR: Python 3 not found. Install Python 3 or check PATH." >&2
+  exit 1
+}
+
+SCRIPT_PATH="$0"
+if command -v cygpath >/dev/null 2>&1; then
+  case "$("$PY_BIN" -c "import sys; print(sys.platform)" 2>/dev/null | tr -d '\r')" in
+    win32) SCRIPT_PATH=$(cygpath -m "$0") ;;
+  esac
+fi
+
+exec "$PY_BIN" "$SCRIPT_PATH" "$@"
+'''
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+from pathlib import PurePosixPath
+
+DEFAULT_MAX_BYTES = 5 * 1024 * 1024  # 5 MiB
+
+ALLOWLIST_MARKERS = (
+    "# pre-commit: allow",
+    "// pre-commit: allow",
+    "pragma: allowlist secret",
+)
+
+ALLOW_ENV_EXACT = {".env.example", ".env.template", ".env.sample"}
+ALLOW_ENV_SUFFIXES = (".example", ".template", ".sample")
+BLOCKED_SECRET_FILENAMES = {".mcp_secrets.json", ".qa_secrets.json"}
+BLOCKED_SECRET_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".jks")
+
+PLACEHOLDER_SUBSTRINGS = (
+    "your_",
+    "your-",
+    "example",
+    "placeholder",
+    "changeme",
+    "replace_me",
+    "replace-me",
+    "dummy",
+    "sample",
+    "redacted",
+    "xxxx",
+    "0000",
+    "1111",
+    "test_",
+    "fake_",
+    "fake-",
+    "insert_",
+    "insert-",
+)
+
+PLACEHOLDER_PREFIXES = ("/", "./", "../", "op://", "vault:", "arn:")
+UPPER_IDENT_RE = re.compile(r"^[A-Z0-9_]+$")
+TEMPLATE_TOKEN_RE = re.compile(
+    r"\$\{[A-Za-z0-9_.:/\[\]()'|-]+\}"
+    r"|\{\{[A-Za-z0-9_.:/\[\]'|-]+\}\}"
+    r"|#\{[A-Za-z0-9_.:/\[\]'|-]+\}"
+    r"|%\([A-Za-z0-9_.-]+\)[sdf]"
+)
+ANGLE_PLACEHOLDER_RE = re.compile(r"^<[^<>\s]+>$")
+ENV_VAR_RE = re.compile(r"^\$[A-Za-z_][A-Za-z0-9_]*$")
+AUTH_SCHEME_PREFIX_RE = re.compile(r"^(?:Bearer|Basic|Token)\s+", re.IGNORECASE)
+URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*://")
+URL_WITH_CREDS_RE = re.compile(
+    r"^[a-z][a-z0-9+.-]*://(?:[^/:@\s?#]*:([^/@\s]+)|([^/:@\s?#]+))@",
+    re.IGNORECASE,
+)
+CREDENTIALED_URL_FIND_RE = re.compile(
+    r"""\b[a-z][a-z0-9+.-]{1,15}://(?:[^/:@\s?#"'<>`\\]*:([^/@\s"'<>`\\]+)|([^/:@\s?#"'<>`\\]+))@""",
+    re.IGNORECASE,
+)
+
+SECRET_RULE_PLACEHOLDER_SUBSTRINGS = (
+    "your_",
+    "your-",
+    "placeholder",
+    "example",
+    "dummy",
+    "fake_",
+    "fake-",
+    "changeme",
+    "replace_me",
+    "replace-me",
+    "redacted",
+    "insert_",
+    "insert-",
+)
+REPEATED_CHAR_RE = re.compile(r"(.)\1{7,}")
+
+# Patterns are assembled cleanly so this script does not self-trigger if scanned.
+SECRET_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "Private Key Block",
+        re.compile(
+            "-----BEGIN "
+            + "(?:RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?"
+            + "PRIVATE KEY-----"
+        ),
+    ),
+    (
+        "AWS Access Key ID",
+        re.compile(r"\b(?:AK" + r"IA|AS" + r"IA)[0-9A-Z]{16}\b"),
+    ),
+    (
+        "GitHub Token",
+        re.compile(
+            r"\b(?:gh"
+            + r"p|gh"
+            + r"o|gh"
+            + r"u|gh"
+            + r"s|gh"
+            + r"r)_[A-Za-z0-9_]{36,}\b"
+            + r"|\bgithub_"
+            + r"pat_[A-Za-z0-9_]{22,}\b"
+        ),
+    ),
+    (
+        "Anthropic API Key",
+        re.compile(
+            r"\bsk"
+            + r"-ant-(?:api\d{2}|admin\d{2})-[A-Za-z0-9_-]{20,}\b"
+        ),
+    ),
+    (
+        "OpenAI API Key",
+        re.compile(
+            r"\bsk"
+            + r"-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}\b"
+            + r"|\bsk"
+            + r"-[A-Za-z0-9]{20}T3Bl"
+            + r"bkFJ[A-Za-z0-9]{20}\b"
+            + r"|\bsk"
+            + r"-[A-Za-z0-9]{32,}\b"
+        ),
+    ),
+    (
+        "Google API Key",
+        re.compile(r"\bAI" + r"za[0-9A-Za-z_-]{35}\b"),
+    ),
+    (
+        "Slack Token",
+        re.compile(r"\bxo" + r"x[baprs]-[0-9A-Za-z-]{10,}\b"),
+    ),
+    (
+        "Stripe Live Key",
+        re.compile(r"\b(?:sk|rk)_li" + r"ve_[0-9A-Za-z]{20,}\b"),
+    ),
+    (
+        "Supabase CLI PAT",
+        re.compile(r"\bsb" + r"p_[0-9a-f]{40}\b"),
+    ),
+    (
+        "JSON Web Token (JWT)",
+        re.compile(
+            r"(?<![A-Za-z0-9_-])ey"
+            + r"J[A-Za-z0-9_-]{6,}\.ey"
+            + r"J[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{8,}(?![A-Za-z0-9_-])"
+        ),
+    ),
+)
+
+GENERIC_SECRET_RE = re.compile(
+    r"""(?<![A-Za-z0-9_-])(["']?)([A-Za-z_][A-Za-z0-9_-]{2,128})\1(?:\??\s*:\s*[A-Za-z_][A-Za-z0-9_.<>\[\]?]*(?:\s*[|&,]\s*[A-Za-z_][A-Za-z0-9_.<>\[\]?]*){0,8}\s*=|\s*[:=])\s*(?:"((?:(?i:Bearer|Basic|Token)\s+)?(?:[^"\s\\]|\\[^\s]){16,}+)"|'((?:(?i:Bearer|Basic|Token)\s+)?(?:[^'\s\\]|\\[^\s]){16,}+)')"""
+)
+UNQUOTED_CONFIG_SECRET_RE = re.compile(
+    r"""(?<![A-Za-z0-9_-])([A-Za-z_][A-Za-z0-9_-]{2,128})\s*(?:=|: +)\s*(?!#)((?:(?i:Bearer|Basic|Token)\s+)?[^\s"'`<>\\]{16,}+)(?:\s+#.*|\s*)$"""
+)
+CONFIG_SECRET_EXTS = {".yml", ".yaml", ".ini", ".cfg", ".conf", ".properties", ".toml"}
+
+CAMEL_SPLIT_1 = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
+CAMEL_SPLIT_2 = re.compile(r"(?<=[A-Z])(?=[A-Z][a-z])")
+CAMEL_SPLIT_3 = re.compile(r"(?<=[A-Za-z])(?=[0-9])")
+IDENT_SPLIT_RE = re.compile(r"[_-]+")
+
+SECRET_KEY_SINGLE_WORDS = {
+    "password",
+    "passwd",
+    "pwd",
+    "secret",
+    "token",
+    "apikey",
+    "apisecret",
+    "accesstoken",
+    "accesskey",
+    "authtoken",
+    "secretkey",
+    "privatekey",
+    "clientsecret",
+    "webhooksecret",
+    "servicerolekey",
+}
+SECRET_KEY_COMPOUNDS = {
+    ("api", "key"),
+    ("api", "secret"),
+    ("access", "token"),
+    ("access", "key"),
+    ("auth", "token"),
+    ("auth", "key"),
+    ("secret", "key"),
+    ("private", "key"),
+    ("client", "secret"),
+    ("webhook", "secret"),
+    ("service", "role", "key"),
+    ("signing", "key"),
+    ("signing", "secret"),
+    ("encryption", "key"),
+    ("jwt", "secret"),
+    ("bearer", "token"),
+    ("refresh", "token"),
+    ("session", "token"),
+}
+NON_SECRET_KEY_SUFFIXES = {
+    "class",
+    "type",
+    "policy",
+    "mode",
+    "name",
+    "header",
+    "field",
+    "serializer",
+    "converter",
+    "validator",
+    "handler",
+    "provider",
+}
+
+
+def _configure_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
+def _parse_max_bytes() -> int:
+    raw_limit = os.environ.get("PRE_COMMIT_MAX_BYTES", "").strip()
+    if not raw_limit:
+        return DEFAULT_MAX_BYTES
+    try:
+        value = int(raw_limit)
+    except ValueError as exc:
+        raise ValueError(
+            f"Invalid PRE_COMMIT_MAX_BYTES={raw_limit!r}; expected positive integer."
+        ) from exc
+    if value <= 0:
+        raise ValueError(
+            f"Invalid PRE_COMMIT_MAX_BYTES={raw_limit!r}; must be > 0."
+        )
+    return value
+
+
+def _char_classes(value: str) -> int:
+    classes = 0
+    if any(c.islower() for c in value):
+        classes += 1
+    if any(c.isupper() for c in value):
+        classes += 1
+    if any(c.isdigit() for c in value):
+        classes += 1
+    if any(c in "!@#$%^&*?~" for c in value):
+        classes += 1
+    return classes
+
+
+def _is_placeholder(val: str) -> bool:
+    val_body = AUTH_SCHEME_PREFIX_RE.sub("", val, count=1)
+    if ANGLE_PLACEHOLDER_RE.fullmatch(val_body) or ENV_VAR_RE.fullmatch(val_body):
+        return True
+    stripped = TEMPLATE_TOKEN_RE.sub("", val_body)
+    if not stripped:
+        return True
+    if ENV_VAR_RE.fullmatch(stripped):
+        return True
+    lower = stripped.lower()
+    if lower.startswith(PLACEHOLDER_PREFIXES):
+        return True
+    entropy_target = stripped
+    if URL_SCHEME_RE.match(lower):
+        url_match = URL_WITH_CREDS_RE.match(stripped)
+        if url_match is None:
+            return True
+        cred = url_match.group(1) or url_match.group(2)
+        if any(token in cred.lower() for token in PLACEHOLDER_SUBSTRINGS):
+            return True
+        entropy_target = cred
+    elif any(token in lower for token in PLACEHOLDER_SUBSTRINGS):
+        return True
+    if UPPER_IDENT_RE.fullmatch(entropy_target):
+        return True
+    if REPEATED_CHAR_RE.search(entropy_target):
+        return True
+    return _char_classes(entropy_target) < 2
+
+
+def _is_credentialed_url_placeholder(url_match: re.Match[str]) -> bool:
+    has_password = url_match.group(1) is not None
+    cred = url_match.group(1) if has_password else url_match.group(2)
+    if not cred:
+        return True
+    if ANGLE_PLACEHOLDER_RE.fullmatch(cred) or ENV_VAR_RE.fullmatch(cred):
+        return True
+    stripped = TEMPLATE_TOKEN_RE.sub("", cred)
+    if not stripped or ENV_VAR_RE.fullmatch(stripped):
+        return True
+    if any(token in stripped.lower() for token in PLACEHOLDER_SUBSTRINGS):
+        return True
+    if UPPER_IDENT_RE.fullmatch(stripped):
+        return True
+    if REPEATED_CHAR_RE.search(stripped):
+        return True
+    min_len = 8 if has_password else 16
+    if len(stripped) < min_len:
+        return True
+    return _char_classes(stripped) < 2
+
+
+def _is_secret_rule_placeholder(rule_name: str, matched: str) -> bool:
+    if rule_name == "Private Key Block":
+        return False
+    lower = matched.lower()
+    if any(token in lower for token in SECRET_RULE_PLACEHOLDER_SUBSTRINGS):
+        return True
+    if REPEATED_CHAR_RE.search(matched):
+        return True
+    return False
+
+
+def _is_secret_key_name(key: str) -> bool:
+    words: list[str] = []
+    for part in IDENT_SPLIT_RE.split(key):
+        if not part:
+            continue
+        split_camel = CAMEL_SPLIT_3.sub(
+            " ", CAMEL_SPLIT_2.sub(" ", CAMEL_SPLIT_1.sub(" ", part))
+        )
+        words.extend(w.lower() for w in split_camel.split() if w)
+    if not words:
+        return False
+    for word in reversed(words):
+        if not word.isdigit():
+            if word in NON_SECRET_KEY_SUFFIXES:
+                return False
+            break
+    for word in words:
+        if word in SECRET_KEY_SINGLE_WORDS:
+            return True
+    for n in (2, 3):
+        for idx in range(len(words) - n + 1):
+            if tuple(words[idx : idx + n]) in SECRET_KEY_COMPOUNDS:
+                return True
+    return False
+
+
+def _is_config_file(rel_path: str) -> bool:
+    p = PurePosixPath(rel_path)
+    name = p.name.lower()
+    if name == ".env" or name.startswith(".env.") or name.endswith(".env"):
+        return True
+    return p.suffix.lower() in CONFIG_SECRET_EXTS
+
+
+class _ReCompileTracker:
+    def __init__(self, *, multiline: bool = False) -> None:
+        self.multiline = multiline
+        self.in_quote: str | None = None
+        self.escaped = False
+        self.depth = 0
+        self.compile_depths: list[int] = []
+
+    def advance_line(self, line: str) -> list[tuple[int, int]]:
+        if (
+            self.in_quote is None
+            and not self.compile_depths
+            and "re.compile(" not in line
+            and (
+                not self.multiline
+                or ('"""' not in line and "'''" not in line and not line.endswith("\\"))
+            )
+        ):
+            return []
+
+        spans: list[tuple[int, int]] = []
+        span_start: int | None = 0 if self.compile_depths else None
+        i = 0
+        n = len(line)
+        while i < n:
+            ch = line[i]
+            if self.in_quote is not None:
+                if self.escaped:
+                    self.escaped = False
+                    i += 1
+                    continue
+                q_char = self.in_quote[0]
+                next_q = line.find(q_char, i)
+                next_bs = line.find("\\", i)
+                if next_q == -1 and next_bs == -1:
+                    break
+                if next_bs != -1 and (next_q == -1 or next_bs < next_q):
+                    self.escaped = True
+                    i = next_bs + 1
+                    continue
+                if len(self.in_quote) == 3:
+                    if line.startswith(self.in_quote, next_q):
+                        self.in_quote = None
+                        i = next_q + 3
+                    else:
+                        i = next_q + 1
+                    continue
+                self.in_quote = None
+                i = next_q + 1
+                continue
+
+            if ch == "#":
+                break
+            if line.startswith('"""', i):
+                self.in_quote = '"""'
+                i += 3
+                continue
+            if line.startswith("'''", i):
+                self.in_quote = "'''"
+                i += 3
+                continue
+            if ch in ("'", '"'):
+                self.in_quote = ch
+                i += 1
+                continue
+            if line.startswith("re.compile(", i) and (
+                i == 0 or not (line[i - 1].isalnum() or line[i - 1] == "_")
+            ):
+                self.depth += 1
+                was_inside = bool(self.compile_depths)
+                self.compile_depths.append(self.depth)
+                if not was_inside:
+                    span_start = i + len("re.compile(")
+                i += len("re.compile(")
+                continue
+            if ch == "(":
+                self.depth += 1
+            elif ch == ")":
+                if self.depth > 0:
+                    if self.compile_depths and self.compile_depths[-1] == self.depth:
+                        self.compile_depths.pop()
+                        if not self.compile_depths and span_start is not None:
+                            spans.append((span_start, i))
+                            span_start = None
+                    self.depth -= 1
+            i += 1
+
+        if span_start is not None:
+            spans.append((span_start, n))
+
+        if self.multiline:
+            if self.in_quote in ("'", '"') and not self.escaped:
+                self.in_quote = None
+            self.escaped = False
+        else:
+            self.in_quote = None
+            self.escaped = False
+            self.depth = 0
+            self.compile_depths.clear()
+        return spans
+
+
+def _pos_in_spans(pos: int, spans: list[tuple[int, int]]) -> bool:
+    return any(start <= pos < end for start, end in spans)
+
+
+def _is_inside_re_compile(line: str, pos: int) -> bool:
+    if "re.compile(" not in line[:pos]:
+        return False
+    spans = _ReCompileTracker(multiline=False).advance_line(line[:pos])
+    return bool(spans and spans[-1][1] == pos)
+
+
+def _check_blocked_filename(rel_path: str) -> str | None:
+    name = PurePosixPath(rel_path).name.lower()
+    is_example = name in ALLOW_ENV_EXACT or name.endswith(ALLOW_ENV_SUFFIXES)
+    if not is_example and (
+        name == ".env" or name.startswith(".env.") or name.endswith(".env")
+    ):
+        return (
+            f"[ENV] {rel_path}: Blocked staged environment file "
+            f"(only *.example / *.template / *.sample may be committed)."
+        )
+    if name in BLOCKED_SECRET_FILENAMES or name.endswith(BLOCKED_SECRET_SUFFIXES):
+        return f"[ENV] {rel_path}: Blocked staged secret or key file."
+    return None
+
+
+def _get_staged_entries() -> list[tuple[str, str, str]]:
+    proc = subprocess.run(
+        [
+            "git",
+            "diff",
+            "--cached",
+            "--raw",
+            "--full-index",
+            "--no-renames",
+            "--diff-filter=ACMT",
+            "-z",
+        ],
+        capture_output=True,
+    )
+    if proc.returncode != 0:
+        err = proc.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(f"git diff --cached failed: {err or proc.returncode}")
+
+    if not proc.stdout:
+        return []
+
+    tokens = proc.stdout.split(b"\x00")
+    if tokens and tokens[-1] == b"":
+        tokens.pop()
+
+    entries: list[tuple[str, str, str]] = []
+    for idx in range(0, len(tokens), 2):
+        if idx + 1 >= len(tokens):
+            break
+        meta = tokens[idx].decode("utf-8", errors="replace")
+        rel_path = tokens[idx + 1].decode("utf-8", errors="replace")
+        if not meta.startswith(":"):
+            continue
+        parts = meta[1:].split()
+        if len(parts) < 5:
+            continue
+        dst_mode = parts[1]
+        dst_oid = parts[3]
+        entries.append((dst_mode, dst_oid, rel_path))
+    return entries
+
+
+def _get_blob_size(oid: str) -> int:
+    proc = subprocess.run(["git", "cat-file", "-s", oid], capture_output=True)
+    if proc.returncode != 0:
+        err = proc.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(f"git cat-file -s {oid} failed: {err or proc.returncode}")
+    return int(proc.stdout.decode("ascii").strip())
+
+
+def _get_blob_bytes(oid: str) -> bytes:
+    proc = subprocess.run(["git", "cat-file", "blob", oid], capture_output=True)
+    if proc.returncode != 0:
+        err = proc.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(f"git cat-file blob {oid} failed: {err or proc.returncode}")
+    return proc.stdout
+
+
+def main() -> int:
+    _configure_stdio()
+
+    try:
+        max_bytes = _parse_max_bytes()
+        entries = _get_staged_entries()
+    except (ValueError, RuntimeError) as exc:
+        print(f"pre-commit: ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    if not entries:
+        return 0
+
+    violations: list[str] = []
+
+    for dst_mode, dst_oid, rel_path in entries:
+        # Skip gitlinks / submodule entries.
+        if dst_mode == "160000":
+            continue
+
+        env_violation = _check_blocked_filename(rel_path)
+        if env_violation:
+            violations.append(env_violation)
+
+        try:
+            size_bytes = _get_blob_size(dst_oid)
+        except RuntimeError as exc:
+            print(f"pre-commit: ERROR: {exc}", file=sys.stderr)
+            return 1
+
+        if size_bytes > max_bytes:
+            size_mib = size_bytes / (1024 * 1024)
+            limit_mib = max_bytes / (1024 * 1024)
+            violations.append(
+                f"[SIZE] {rel_path}: {size_bytes} bytes ({size_mib:.2f} MiB) "
+                f"exceeds limit of {max_bytes} bytes ({limit_mib:.2f} MiB)."
+            )
+            continue
+
+        # Skip symlinks and binary blobs for line-based secret scanning.
+        if dst_mode == "120000":
+            continue
+
+        try:
+            raw = _get_blob_bytes(dst_oid)
+        except RuntimeError as exc:
+            print(f"pre-commit: ERROR: {exc}", file=sys.stderr)
+            return 1
+
+        if b"\x00" in raw[:8192]:
+            continue
+
+        is_config = _is_config_file(rel_path)
+        is_python = PurePosixPath(rel_path).suffix.lower() in {".py", ".pyi", ".pyw"}
+        tracker = _ReCompileTracker(multiline=is_python)
+        text = raw.decode("utf-8", errors="replace")
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            compile_spans = tracker.advance_line(line)
+            if any(marker in line for marker in ALLOWLIST_MARKERS):
+                continue
+
+            matched_rule: str | None = None
+            for rule_name, pattern in SECRET_RULES:
+                for rule_match in pattern.finditer(line):
+                    if not _is_secret_rule_placeholder(rule_name, rule_match.group(0)):
+                        matched_rule = rule_name
+                        break
+                if matched_rule is not None:
+                    break
+
+            if matched_rule is None:
+                for generic_match in GENERIC_SECRET_RE.finditer(line):
+                    key_name = generic_match.group(2)
+                    val = generic_match.group(3) or generic_match.group(4)
+                    if (
+                        _is_secret_key_name(key_name)
+                        and not _pos_in_spans(generic_match.start(), compile_spans)
+                        and not _is_placeholder(val)
+                    ):
+                        matched_rule = "Generic Secret Assignment"
+                        break
+
+            if matched_rule is None:
+                for url_match in CREDENTIALED_URL_FIND_RE.finditer(line):
+                    if (
+                        not _pos_in_spans(url_match.start(), compile_spans)
+                        and not _is_credentialed_url_placeholder(url_match)
+                    ):
+                        matched_rule = "Credentialed URL"
+                        break
+
+            if matched_rule is None and is_config:
+                for unquoted_match in UNQUOTED_CONFIG_SECRET_RE.finditer(line):
+                    key_name = unquoted_match.group(1)
+                    val = unquoted_match.group(2)
+                    if _is_secret_key_name(key_name) and not _is_placeholder(val):
+                        matched_rule = "Generic Secret Assignment"
+                        break
+
+            if matched_rule is not None:
+                violations.append(
+                    f"[SECRET] {rel_path}:{lineno}: Potential {matched_rule} detected."
+                )
+
+    if violations:
+        print(
+            "pre-commit: Commit blocked due to the following issue(s):",
+            file=sys.stderr,
+        )
+        for item in violations:
+            print(f"  - {item}", file=sys.stderr)
+        print(
+            "\nRemediation:\n"
+            "  * Unstage sensitive/large files: git reset HEAD <file> (or git rm --cached <file> before first commit)\n"
+            "  * For legitimate non-secret test fixtures, append '# pre-commit: allow' on the line.\n"
+            "  * For large intentional assets, override temporarily with PRE_COMMIT_MAX_BYTES=<bytes>.",
+            file=sys.stderr,
+        )
+        return 1
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

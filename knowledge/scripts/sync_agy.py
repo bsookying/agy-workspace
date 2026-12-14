@@ -39,7 +39,6 @@ MCP_SECRETS_FILE = GEMINI_CONFIG_DIR / ".mcp_secrets.json"
 KNOWLEDGE_DIR = HOME / "knowledge"
 SYNC_REPO_DIR = HOME / "agy-workspace"
 GITHUB_REPO = "bsookying/agy-workspace"
-CUSTOM_PLUGINS = ("yt-production-studio",)
 
 SECRET_KEY_RE = re.compile(r"(key|token|secret|auth|password)", re.IGNORECASE)
 
@@ -223,23 +222,6 @@ def sanitize_mcp_config_to_template(mcp_path: Path, template_path: Path):
     template_path.write_text(serialized + "\n", encoding="utf-8")
 
 
-def _normalize_server_for_posix(srv_name: str, srv_cfg: dict, home_posix: str, py3_bin: str) -> None:
-    """Translate Windows-specific Python/venv paths to POSIX equivalents on macOS/Linux."""
-    cmd = srv_cfg.get("command")
-    if not isinstance(cmd, str):
-        return
-    if srv_name == "mcp-yt-studio":
-        if cmd.lower().endswith("python.exe") or "\\" in cmd:
-            srv_cfg["command"] = py3_bin
-        args = srv_cfg.get("args")
-        if isinstance(args, list):
-            srv_cfg["args"] = [a.replace("\\", "/") if isinstance(a, str) else a for a in args]
-    elif srv_name == "youtube-studio-mcp":
-        norm_cmd = cmd.replace("\\", "/")
-        if norm_cmd.endswith(".exe") or "/Scripts/" in norm_cmd:
-            srv_cfg["command"] = f"{home_posix}/.gemini/mcp-venvs/youtube-studio/bin/youtube-studio-mcp"
-
-
 def hydrate_mcp_template_to_local(template_path: Path, mcp_path: Path):
     """Render mcp_config.template.json into ~/.gemini/config/mcp_config.json for the current machine."""
     if not template_path.exists():
@@ -259,11 +241,7 @@ def hydrate_mcp_template_to_local(template_path: Path, mcp_path: Path):
         text = text.replace(f"{{{{{key}}}}}", json.dumps(val)[1:-1])
 
     data = json.loads(text)
-    py3_bin = shutil.which("python3") or "python3"
-    home_posix = HOME.as_posix()
     for srv_name, srv_cfg in data.get("mcpServers", {}).items():
-        if os.name != "nt":
-            _normalize_server_for_posix(srv_name, srv_cfg, home_posix, py3_bin)
         if _has_unresolved_placeholder(srv_cfg) or _missing_local_command_binary(srv_cfg):
             srv_cfg["disabled"] = True
 
@@ -436,21 +414,6 @@ def copy_local_to_repo():
                     ignore=shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__"),
                 )
 
-    # 2b. custom-plugins/ (e.g. yt-production-studio)
-    custom_dst = gemini_dst / "custom-plugins"
-    custom_dst.mkdir(parents=True, exist_ok=True)
-    for plugin_name in CUSTOM_PLUGINS:
-        src_plug = PLUGINS_DIR / plugin_name
-        if src_plug.is_dir():
-            dst_plug = custom_dst / plugin_name
-            if dst_plug.exists():
-                shutil.rmtree(dst_plug)
-            shutil.copytree(
-                src_plug,
-                dst_plug,
-                ignore=shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__", "*.pyc", "*secret*", "*token*"),
-            )
-
     # 3. mcp_config.json -> sanitized mcp_config.template.json
     sanitize_mcp_config_to_template(
         GEMINI_CONFIG_DIR / "mcp_config.json",
@@ -497,22 +460,6 @@ def copy_repo_to_local():
                 if target.exists():
                     shutil.rmtree(target)
                 shutil.copytree(skill_dir, target)
-
-    # 2b. custom-plugins/ -> ~/.gemini/config/plugins/
-    custom_src = gemini_src / "custom-plugins"
-    if custom_src.is_dir():
-        PLUGINS_DIR.mkdir(parents=True, exist_ok=True)
-        for plugin_name in CUSTOM_PLUGINS:
-            src_plug = custom_src / plugin_name
-            if src_plug.is_dir():
-                dst_plug = PLUGINS_DIR / plugin_name
-                if dst_plug.exists():
-                    shutil.rmtree(dst_plug)
-                shutil.copytree(
-                    src_plug,
-                    dst_plug,
-                    ignore=shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__", "*.pyc", "*secret*", "*token*"),
-                )
 
     # 3. mcp_config.template.json -> hydrated ~/.gemini/config/mcp_config.json
     hydrate_mcp_template_to_local(
