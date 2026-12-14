@@ -21,8 +21,8 @@ Antigravity extensions operate across three distinct layers:
 
 | Layer | Local Directory / Config | Synced in `agy-workspace`? | Role |
 | :--- | :--- | :--- | :--- |
-| **1. Global Custom Skills** | `~/.gemini/config/skills/` | Yes (`gemini-config/skills/`) | Project-tailored workflows (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`). |
-| **2. CLI Plugins** | `~/.gemini/config/plugins/` | Bootstrapped via `sync_agy.py plugins` | Vendor skill & command bundles (`revenuecat`, `revenuecat-play-billing`, `Stitch`, `android-cli-plugin`, `modern-web-guidance-plugin`). |
+| **1. Global Custom Skills** | `~/.gemini/config/skills/` | Yes (`gemini-config/skills/`) | Project-tailored workflows (`okf`, `flutter`, `android-studio`, `mobile-uiux`, `youtube-manager`, `yt-production-workflow`). |
+| **2. CLI Plugins** | `~/.gemini/config/plugins/` | Bootstrapped via `sync_agy.py plugins` (+ custom plugins in `gemini-config/custom-plugins/`) | Vendor & custom skill/rule bundles (`revenuecat`, `revenuecat-play-billing`, `Stitch`, `yt-production-studio`, `android-cli-plugin`, `modern-web-guidance-plugin`). |
 | **3. Live MCP Servers** | `~/.gemini/config/mcp_config.json` | Yes (`gemini-config/mcp_config.template.json`) | Live tool bridges (`stdio` & remote `http`) connecting the agent to compilers, browsers, databases, and cloud APIs. |
 
 ---
@@ -41,6 +41,8 @@ All MCP servers live in `~/.gemini/config/mcp_config.json` and are sanitized to 
 | **`stitch`** | `http` | `https://stitch.googleapis.com/mcp` | AI UI/UX screen generation, design variants & `DESIGN.md` synthesis. | `X-Goog-Api-Key` stored locally in `~/.gemini/config/.mcp_secrets.json` (`MCP_HEADER_STITCH_X_GOOG_API_KEY`). |
 | **`mcp-lambdatest`** | `http` | `https://mcp.lambdatest.com/mcp` | Cloud mobile device QA orchestration (`testing-setup`). | `MCP_AUTH_MCP_LAMBDATEST` in `.mcp_secrets.json` (auto-disabled locally if absent). |
 | **`mcp-adb`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server` | Local Android emulator ADB bridge (`testing-setup`). | Local Python venv + Android SDK (auto-disabled on hosts without the venv). |
+| **`youtube-studio-mcp`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/youtube-studio/Scripts/youtube-studio-mcp.exe` | YouTube research, 0-quota autocomplete, transcripts, comment mining & Analytics (`pauling-ai/youtube-mcp-server`). | `yt-manager` Desktop OAuth (`~/.youtube-mcp/client_secret.json` + `~/.youtube-mcp/token.json`). Enable YouTube Analytics & Reporting APIs in `yt-manager`; run `~/knowledge/scripts/auth_youtube_mcp.bat` once per machine. |
+| **`mcp-yt-studio`** | `stdio` | `python ~/knowledge/scripts/yt_studio_mcp.py` | Multi-channel (`@LearnAIwithHappy` & `@beer-iq`) series queue, zero-quota pre-flight linter (`<>`, `BJCP`, OPSEC, `zoompan`, thumbnail), render status, `aistudio_cli` QA & guarded `unlisted` uploads. | Reuses existing `~/.gemini/youtube_token.json` (`learnai`) & `Youtube_Manager/token.json` (`beeriq`). Guarded by `yt-production-studio` plugin (`confirm_live=False` default). |
 
 ---
 
@@ -60,6 +62,10 @@ Previously, `Stitch` loaded **two** identical 18-tool MCP namespaces (`stitch` f
 Rather than loading a heavy GitHub MCP server into every conversation context, GitHub operations (`issues`, `prs`, `runs`, `api`, and repo sync) use the official `gh` CLI paired with the `github` skill:
 - Authenticated account: `bsookying` (OS keyring)
 - Git credential helper: `gh auth setup-git` on Windows; `!env -u GH_TOKEN -u GITHUB_TOKEN gh auth git-credential` on macOS/Linux.
+
+### 3.4 YouTube Production Stack (`youtube-studio-mcp` + `mcp-yt-studio` + `yt-production-studio`)
+- **Brand Account OAuth Fix (`prompt="consent"`):** `youtube-studio-mcp`'s built-in `youtube_auth` calls `run_local_server(port=0)` without `prompt="consent"`, which can skip the Brand Account selector and bind `~/.youtube-mcp/token.json` to an account with `NO CHANNEL` (causing `403 Forbidden` on Analytics). On Windows, always run `.\knowledge\scripts\auth_youtube_mcp.bat` — it deletes stale `token.json`, forces `prompt="consent"`, verifies `UC7kfCsqqwIcAUk21EXi4j1w` (`@LearnAIwithHappy`), and confirms the Analytics API.
+- **Zero-Reauth Mac Migration:** Copy `~/.youtube-mcp/client_secret.json` + `~/.youtube-mcp/token.json` (plus `~/.gemini/youtube_client_secret.json` + `~/.gemini/youtube_token.json`) via `scp` over LAN, install `youtube-studio-mcp` into `~/.gemini/mcp-venvs/youtube-studio` via `uv`, and run `python3 ~/knowledge/scripts/sync_agy.py pull`. `sync_agy.py` automatically translates `youtube-studio-mcp` and `mcp-yt-studio` paths to POSIX and pulls `yt-production-workflow` + the `yt-production-studio` plugin rules.
 
 ---
 
