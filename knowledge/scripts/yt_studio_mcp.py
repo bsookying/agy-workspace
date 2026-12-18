@@ -86,6 +86,7 @@ PUBLIC_SERIES_NUMBER_RE = re.compile(r"\b(part\s*\d+|ep\s*0?\d+)\b", re.IGNORECA
 YAML_RAW_RE = re.compile(r"\bYAML\b")
 TILDE_HOME_RE = re.compile(r"~/")
 EMDASH_AI_RE = re.compile(r"—\s*AI\b")
+SPOKEN_V_VERSUS_RE = re.compile(r"\bv\s+(?:zero|one|two|three|four|five)\b", re.IGNORECASE)
 
 
 def _resolve_channel(channel: str | None) -> dict[str, Any]:
@@ -331,6 +332,8 @@ def tool_episode_preflight(
             warnings.append("Script contains '~/' — replace with plain English (e.g. 'your home folder') for narration.")
         if EMDASH_AI_RE.search(combined_script):
             warnings.append("Script has an em-dash before 'AI' ('— AI'), which causes Chirp TTS stutters.")
+        if SPOKEN_V_VERSUS_RE.search(combined_script):
+            warnings.append("Script contains standalone 'v' before a number word (e.g. 'v zero'), which Chirp TTS reads as 'versus' — use 'version' or 'vee'.")
 
     # 8. Motion / zero-zoompan check on render_script_path
     if render_script_path:
@@ -505,6 +508,7 @@ def _find_client_secret(prof: dict[str, Any]) -> Path:
 def _get_youtube_service(prof: dict[str, Any]):
     """Lazy-import Google OAuth/API client only when confirm_live=True."""
     os.environ.setdefault("OAUTHLIB_RELAX_TOKEN_SCOPE", "1")
+    from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
@@ -516,8 +520,11 @@ def _get_youtube_service(prof: dict[str, Any]):
         creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
+            try:
+                creds.refresh(Request())
+            except RefreshError:
+                creds = None
+        if not creds or not creds.valid:
             secret_path = _find_client_secret(prof)
             flow = InstalledAppFlow.from_client_secrets_file(str(secret_path), SCOPES)
             creds = flow.run_local_server(port=0, prompt="consent")
@@ -906,4 +913,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "--auth":
+        ch_key = sys.argv[2] if len(sys.argv) >= 3 else "learnai"
+        prof = _resolve_channel(ch_key)
+        tp = Path(prof["token_path"])
+        if tp.exists():
+            tp.unlink()
+        yt = _get_youtube_service(prof)
+        verified = _verify_target_channel(yt, prof)
+        print(f"[OK] Authenticated {prof['handle']} -> {verified['title']} ({verified['id']})")
+        raise SystemExit(0)
     main()

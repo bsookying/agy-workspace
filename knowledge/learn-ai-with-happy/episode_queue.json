@@ -1,0 +1,89 @@
+{
+  "updated_at": "2026-12-18T00:32:38+00:00",
+  "episodes": [
+    {
+      "id": "ep01_okf",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Series A: Builder #1",
+      "title": "3 Letters That Fixed My AI Memory & Token Problem",
+      "stage": "staged_unlisted",
+      "target_duration_min": 9.98,
+      "hook_notes": "",
+      "repo_path": "https://github.com/learnaiwithhappy/3-letters-okf-ai-memory",
+      "video_id": "jDKuS53OJro",
+      "notes": "",
+      "updated_at": "2026-12-18T00:32:38+00:00"
+    },
+    {
+      "id": "ep02_github",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Series A: Builder #2",
+      "title": "GitHub for AI Beginners: Save, Undo & Sync Any Project",
+      "stage": "qa_passed",
+      "target_duration_min": 11.16,
+      "hook_notes": "",
+      "repo_path": "https://github.com/learnaiwithhappy/github-for-ai-beginners",
+      "video_id": "",
+      "notes": "",
+      "updated_at": "2026-12-18T00:32:38+00:00"
+    },
+    {
+      "id": "ep03_memory_defense",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Series B: Security #1",
+      "title": "How Prompt Injection Poisons AI Memory (& 3 Guardrails)",
+      "stage": "qa_passed",
+      "target_duration_min": 11.9,
+      "hook_notes": "",
+      "repo_path": "https://github.com/learnaiwithhappy/okf-v02-memory-defense",
+      "video_id": "",
+      "notes": "",
+      "updated_at": "2026-12-18T00:32:38+00:00"
+    },
+    {
+      "id": "ep01_colab",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Series A: Builder #3",
+      "title": "Connect Your AI Agent to Free Cloud Python (Colab MCP)",
+      "stage": "qa_passed",
+      "target_duration_min": 9.9,
+      "hook_notes": "",
+      "repo_path": "https://github.com/learnaiwithhappy/colab-mcp-starter",
+      "video_id": "",
+      "notes": "",
+      "updated_at": "2026-12-18T00:32:38+00:00"
+    },
+    {
+      "id": "ep05_mcp_rugpull",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Series B: Security #2",
+      "title": "How Silent MCP Updates Hijack AI Agents (& 3 Fixes)",
+      "stage": "script_locked",
+      "target_duration_min": 11.5,
+      "hook_notes": "",
+      "repo_path": "https://github.com/learnaiwithhappy/mcp-tool-poisoning-lab",
+      "video_id": "",
+      "notes": "",
+      "updated_at": "2026-12-18T00:32:38+00:00"
+    },
+    {
+      "id": "ep06_gemini_notebook",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Series A: Builder #4",
+      "title": "Turn Any GitHub Repo Into an AI Study Lab (Gemini Notebook)",
+      "stage": "idea",
+      "target_duration_min": 11.0,
+      "hook_notes": "",
+      "repo_path": "https://github.com/learnaiwithhappy/gemini-notebook-repo-lab",
+      "video_id": "",
+      "notes": "",
+      "updated_at": "2026-12-18T00:32:38+00:00"
+    }
+  ]
+}

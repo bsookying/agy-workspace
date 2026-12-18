@@ -7,7 +7,7 @@ tags: [master-catalog, okf, portfolio, workspace]
 status: stable
 generated:
   by: antigravity-cli
-  at: 2026-12-13T19:15:00-08:00
+  at: 2026-12-17T21:10:00-08:00
 ---
 
 # Master Workspace Portfolio Catalog
@@ -117,8 +117,8 @@ Welcome to the central **Google OKF (Open Knowledge Format v0.2)** Master Catalo
 * **Repository**: [`github.com/bsookying/learn-ai-with-happy`](https://github.com/bsookying/learn-ai-with-happy) *(Public)*
 * **Active Branch**: [`main`](https://github.com/bsookying/learn-ai-with-happy/tree/main)
 * **Domain**: Public hands-on Applied AI Engineering & Agentic AI Security Labs companion repo for the **`@learnAIwithHappy`** YouTube channel — viewers clone or point Antigravity CLI / Cursor / Claude Code at `AGENTS.md` + labs to follow along live.
-* **Current Status**: Shipped Pass 1 drafts, `aistudio_cli.py chapters` QA, and Master Render & Upload Checklists (`part1_master_checklist.md`, `part2_master_checklist.md`) for the 2-Part Google AI Pro Mini-Series (`episode_track1.json` `9:20` + `episode_part2.json` `10:07`), parameterized `scripts/produce_track1.py`, dual-episode `scripts/studio_viewer.py` (`:8767`), reusable `scripts/export_scripts_docx.py`, and external `nlm-cli` Antigravity skill (`~/.gemini/antigravity-cli/skills/nlm-cli/SKILL.md`, `v0.16.9` `55` MCP tools).
-* **Private Planning Hub**: [~/knowledge/learn-ai-with-happy/index.md](file:///C:/Users/benso/knowledge/learn-ai-with-happy/index.md)
+* **Current Status**: Upgraded 2026–2027 YouTube OS playbooks (`docs/youtube-os/`) + locked Fast-Track `60/40` 4-Video Launch Buffer ([`launch_buffer_plan.md`](file:///C:/Users/benso/source/repos/learn-ai-with-happy/docs/youtube-os/launch_buffer_plan.md)); published 4 standalone brand-clean public companion repos under `github.com/learnaiwithhappy/*` (`3-letters-okf-ai-memory`, `github-for-ai-beginners` `a0b3093`, `okf-v02-memory-defense` `214c52d` `8/8 VERIFIED` `:8080` RAG + 85-line `okf_v02_guard.py`, `colab-mcp-starter` `becfc4f`); rendered, native-multimodal-QA'd (`Gemini 4 Neon`), and `4/4` `confirm_live=False` preflight-verified all 4 Launch Buffer `.mp4` masters (`#1` `09:59` `jDKuS53OJro`, `#2` `11:09` `37.69 MB`, `#3` `11:41` `46.14 MB`, `#4` `09:54` `49.01 MB`) + `12` CTV thumbnails; seeded [`episode_queue.json`](file:///C:/Users/benso/knowledge/learn-ai-with-happy/episode_queue.json) (`6` episodes); mirrored `10` repos to Google Drive (`C:\Users\benso\source\repos\sync_docs_to_drive.ps1`); and API-verified refreshed OAuth on `UC7kfCsqqwIcAUk21EXi4j1w` — paused at 1-command `"approve unlisted"` staging gate.
+* **Private Planning Hub**: [~/knowledge/learn-ai-with-happy/index.md](file:///C:/Users/benso/knowledge/learn-ai-with-happy/index.md) · [`episode_queue.json`](file:///C:/Users/benso/knowledge/learn-ai-with-happy/episode_queue.json)
 
 ### 8. [Mastering Caldera](file:///C:/Users/benso/source/repos/mastering-caldera/docs/index.md)
 * **Path**: `C:\Users\benso\source\repos\mastering-caldera`

@@ -17,10 +17,12 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -39,12 +41,18 @@ def get_access_token() -> str:
         creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
+            try:
+                creds.refresh(Request())
+            except RefreshError:
+                TOKEN_FILE.unlink(missing_ok=True)
+                creds = None
         else:
+            creds = None
+        if not creds or not creds.valid:
             if not CLIENT_SECRET.exists():
                 raise SystemExit(f"Missing OAuth client secret at: {CLIENT_SECRET}")
             flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT_SECRET), SCOPES)
-            creds = flow.run_local_server(port=0, prompt="consent")
+            creds = flow.run_local_server(port=0, prompt="consent", timeout_seconds=300)
         TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
     return creds.token
 
@@ -116,10 +124,17 @@ def cmd_speak(args):
     print(f"SUCCESS: {out_path} ({out_path.stat().st_size / 1024:.1f} KB, voice={args.voice})")
 
 
+def cmd_auth(_args):
+    cmd_voices(_args)
+    print("TTS OAuth token refreshed & verified at ~/.gemini/tts_token.json")
+
+
 def main():
+    sys.stdout.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser(description="Google Cloud TTS (Chirp 3: HD) CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
+    sub.add_parser("auth", help="Force/verify interactive OAuth login for Google Cloud TTS")
     sub.add_parser("voices", help="List available en-US Chirp 3: HD voices")
 
     p_sp = sub.add_parser("speak", help="Synthesize speech to MP3")
@@ -130,7 +145,9 @@ def main():
     p_sp.add_argument("--out", required=True)
 
     args = parser.parse_args()
-    if args.cmd == "voices":
+    if args.cmd == "auth":
+        cmd_auth(args)
+    elif args.cmd == "voices":
         cmd_voices(args)
     elif args.cmd == "speak":
         cmd_speak(args)
