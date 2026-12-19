@@ -54,9 +54,9 @@ updated: 2026-12-19T13:09:00-08:00
 
 ## Voice Upgrade Milestone (Parallel Prep)
 
-- [ ] Complete **ElevenLabs Professional Voice Clone** recording & training.
-- [ ] Store credentials locally in `~/.gemini/elevenlabs.env` *(never committed to Git)*.
-- [ ] Add `--engine elevenlabs` backend to `~/knowledge/toolkit/scripts/tts_cli.py` so any episode can switch between `chirp3` and `elevenlabs` with one flag.
+- [x] Wire **ElevenLabs `eleven_v4` Dual-Engine CLI & Cost Ledger** (`learn-ai-with-happy/scripts/elevenlabs_client.py` + `scripts/elevenlabs_tts.py`, `--provider chirp|elevenlabs` in episode audio builders, `eleven_v4_text` preflight checks in `yt_studio_mcp.py`, and [`elevenlabs_v4_voice_clone_playbook.md`](file:///C:/Users/benso/source/repos/learn-ai-with-happy/docs/youtube-os/elevenlabs_v4_voice_clone_playbook.md)).
+- [x] Configure `ELEVENLABS_API_KEY` outside Git (`learn-ai-with-happy/.env` for CLI scripts + `~/.gemini/config/.mcp_secrets.json` `MCP_ENV_ELEVENLABS_ELEVENLABS_API_KEY` for the `elevenlabs` MCP server).
+- [ ] Record clean continuous voice sample (`2–3 min` IVC or `30+ min` PVC), create cloned voice (`scripts/elevenlabs_tts.py clone-ivc --confirm` or ElevenLabs UI), and set `ELEVENLABS_VOICE_ID` in gitignored `learn-ai-with-happy/.env`.
 
 ---
 

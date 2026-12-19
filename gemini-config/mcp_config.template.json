@@ -80,6 +80,18 @@
         "{{HOME}}/knowledge\\scripts\\yt_studio_mcp.py"
       ],
       "disabled": false
+    },
+    "elevenlabs": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.12",
+        "elevenlabs-mcp"
+      ],
+      "env": {
+        "ELEVENLABS_API_KEY": "{{MCP_ENV_ELEVENLABS_ELEVENLABS_API_KEY}}"
+      },
+      "disabled": false
     }
   }
 }

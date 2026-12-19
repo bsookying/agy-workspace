@@ -6,7 +6,7 @@ description: Canonical configuration, OAuth/secret onboarding, deduplication rul
 resource: https://github.com/bsookying/agy-workspace
 tags: [antigravity, agy, mcp, plugins, flutter, supabase, revenuecat, stitch, chrome-devtools, github-cli, cross-platform]
 status: stable
-timestamp: 2026-11-16T22:30:00-08:00
+timestamp: 2026-12-19T14:50:00-08:00
 ---
 
 # AGY Plugins, MCP Servers & Cross-Platform Setup
@@ -43,6 +43,7 @@ All MCP servers live in `~/.gemini/config/mcp_config.json` and are sanitized to 
 | **`mcp-adb`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/adb/bin/r-adb-mcp-server` | Local Android emulator ADB bridge (`testing-setup`). | Local Python venv + Android SDK (auto-disabled on hosts without the venv). |
 | **`youtube-studio-mcp`** | `stdio` | `{{HOME}}/.gemini/mcp-venvs/youtube-studio/Scripts/youtube-studio-mcp.exe` | YouTube research, 0-quota autocomplete, transcripts, comment mining & Analytics (`pauling-ai/youtube-mcp-server`). | `yt-manager` Desktop OAuth (`~/.youtube-mcp/client_secret.json` + `~/.youtube-mcp/token.json`). Enable YouTube Analytics & Reporting APIs in `yt-manager`; run `~/knowledge/scripts/auth_youtube_mcp.bat` once per machine. |
 | **`mcp-yt-studio`** | `stdio` | `python ~/knowledge/scripts/yt_studio_mcp.py` | Multi-channel (`@LearnAIwithHappy` & `@beer-iq`) series queue, zero-quota pre-flight linter (`<>`, `BJCP`, OPSEC, `zoompan`, thumbnail), render status, `aistudio_cli` QA & guarded `unlisted` uploads. | Reuses existing `~/.gemini/youtube_token.json` (`learnai`) & `Youtube_Manager/token.json` (`beeriq`). Guarded by `yt-production-studio` plugin (`confirm_live=False` default). |
+| **`elevenlabs`** | `stdio` | `uvx --python 3.12 elevenlabs-mcp` | ElevenLabs MCP bridge (voice/model/subscription lookups + opt-in TTS, cloning, SFX, isolation, transcription); paired with cost-guarded `learn-ai-with-happy/scripts/elevenlabs_tts.py` (`eleven_v4` Dual-Engine narration + `character-cost` ledger). | `MCP_ENV_ELEVENLABS_ELEVENLABS_API_KEY` in `~/.gemini/config/.mcp_secrets.json` (auto-disabled locally if absent). **Human-in-the-Loop Credit Gate** required before any credit-spending tool call. |
 
 ---
 
@@ -76,7 +77,8 @@ Secrets **never** enter `~/agy-workspace` or Git history. All header and environ
 ```json
 {
   "MCP_HEADER_STITCH_X_GOOG_API_KEY": "<your-stitch-google-api-key>",
-  "MCP_AUTH_MCP_LAMBDATEST": "Basic <your-lambdatest-credentials>"
+  "MCP_AUTH_MCP_LAMBDATEST": "Basic <your-lambdatest-credentials>",
+  "MCP_ENV_ELEVENLABS_ELEVENLABS_API_KEY": "<your-elevenlabs-api-key>"
 }
 ```
 
