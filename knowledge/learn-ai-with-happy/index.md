@@ -6,6 +6,12 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 
 ---
 
+## Brand & Release Operating System
+
+* [Channel Brand Bible (`@learnAIwithHappy`)](./brand_bible.md) - Locked positioning (*Practical AI System Builders*), CCN Fit, "Obsidian Blueprint" (`#0C0E12`) faceless visual identity, 3 reusable thumbnail archetypes, Chirp 3: HD → ElevenLabs voice-clone roadmap, and Packaging-First rules.
+* [Release Pipeline & Launch Slate](./release_pipeline.md) - Single Kanban board (`0. Backlog → 7. 48h Review`), WIP limit (max 2 active), Active Launch Slate, parked backlog, and 48-hour post-publish analytics log.
+* **Global AGY Skills:** `youtube-brand-strategist` (Paddy Galloway / Film Booth / George Blackman / Colin & Samir / Fireship frameworks) + `youtube-release-ops` (showrunner conveyor belt & strict human publish gate) + `youtube-studio-production` (automated capture & rendering guardrails).
+
 ## Template & Rules
 
 * [1-Page Applied Lab Card Template](./lab_template.md) - Reusable 6-block OKF template (Problem, AGY Superpower, Exact Prompt & Mechanics, Verification Gate, 1-Line Sanitized Resume Bullet, YouTube Script Seed).
@@ -13,9 +19,6 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 * [My Killer AI Setup — Master Ecosystem Map](./my_killer_ai_setup.md) - Complete 11-tool, 2-layer inventory, Mermaid connection map, and capabilities of the portable Windows ↔ Mac AI operating system.
 * [Video #1 Lessons Learned & Mac Replication Playbook](./ep01_lessons_learned_and_mac_playbook.md) - Hard-won production lessons, Playwright/FFmpeg/TTS/YouTube API pitfalls, visual craft standards, and 5-step MacBook replication checklist.
 * [Zero-Install Browser Delivery for Lab Videos](./browser_based_lab_delivery.md) - Decision matrix and parked roadmap for 1-click browser labs (**Google Colab** for Python/AI/telemetry, **GitHub Codespaces** & **Google Cloud Shell** via `compose.yml` + `.devcontainer` for Podman/Docker container & network labs).
-* **Unified YouTube MCP & Production Workflow (`yt-production-workflow`):** Global skill at [`~/.gemini/config/skills/yt-production-workflow/SKILL.md`](file:///C:/Users/benso/.gemini/config/skills/yt-production-workflow/SKILL.md) + safety plugin [`yt-production-studio`](file:///C:/Users/benso/.gemini/config/plugins/yt-production-studio/rules/AGENTS.md), pairing **`youtube-studio-mcp`** (research, 0-quota suggestions, transcripts, comments, YouTube Analytics) with **`mcp-yt-studio`** ([`~/knowledge/scripts/yt_studio_mcp.py`](file:///C:/Users/benso/knowledge/scripts/yt_studio_mcp.py) — series queue at `~/knowledge/learn-ai-with-happy/episode_queue.json`, zero-quota pre-flight linter, render status, multimodal QA, and Brand-Channel-locked `unlisted` uploads). Enforces **Visual Thinker First** (stylized `Rough.js` stick-figure dudes + official logos on `#0C0E12`) and **smooth sub-pixel motion (zero FFmpeg `zoompan`)**.
-* [Fast-Track 4-Video Launch Buffer Plan](file:///C:/Users/benso/source/repos/learn-ai-with-happy/docs/youtube-os/launch_buffer_plan.md) & [Live 13-Episode Queue (`episode_queue.json`)](./episode_queue.json) - Launch Buffer `#1–#4` (`#1` OKF `jDKuS53OJro`, `#2` GitHub `11:09`, `#3` Hybrid `OKF v0.2` + RAG Memory Defense `11:41`, `#4` Colab MCP `09:54`) + `12` CTV thumbnails preflight-verified and ready for `"approve unlisted"`, followed by `#5–#6` and **Learn with Antigravity `#7–#13`** (Ep 1 Master V1 `11:41` rendered).
-* [Learn with Antigravity 7-Episode Blueprint](file:///C:/Users/benso/source/repos/learn-ai-with-happy/applied-ai-engineering/youtube/learn_with_antigravity_series.md) & [ElevenLabs `eleven_v4` Voice Clone Playbook](file:///C:/Users/benso/source/repos/learn-ai-with-happy/docs/youtube-os/elevenlabs_v4_voice_clone_playbook.md) - Crawled all `15` official `/docs/learn/*` guides into `7` episodes (`learnaiwithhappy/learn-with-antigravity` `62d03e9`) paired with Dual-Engine `Chirp 3: HD` draft -> `eleven_v4` Voice Clone master TTS wiring (`scripts/elevenlabs_tts.py`, `character-cost` ledger, zero SSML `<break>`).
 
 ---
 
