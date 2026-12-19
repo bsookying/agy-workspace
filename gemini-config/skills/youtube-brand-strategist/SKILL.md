@@ -54,8 +54,9 @@ Apply these five proven frameworks explicitly when vetting ideas, packaging, or 
 
 ### E. Fireship / ByteByteGo / 3Blue1Brown — *Faceless Visual & Sonic Benchmarks*
 1. **0.5-Second Visual Recognition:** Enforce the channel's locked canvas, typography, and accent palette (`#0C0E12` Obsidian Blueprint for `@learnAIwithHappy`) across every diagram, bezel, and thumbnail.
-2. **Architecture Before Commands:** Explain *why* with a clean visual diagram before showing terminal commands, JSON, or clicks.
-3. **Tight Pacing & Sonic Cues:** Visual change every `5–15s`, zero dead air at `0:00`, clean audio transitions, and consistent voice cadence (written in natural spoken English—never raw file paths or unpronounceable jargon).
+2. **Visual Source Rotation (No 20-Second Sameness):** Never let one visual layer (like plain Excalidraw) carry an entire episode. Rotate intentionally across the Brand Bible's visual layers (`StickCast` character camera, `Nano Banana` bespoke visual gags, `Kinetic HTML/SVG` metric cards, Real Dark-Bezel Live UI/Terminal, Clean Architecture Diagrams, and optional 2s real-world cutaways).
+3. **Architecture Before Commands:** Explain *why* with a clean visual diagram before showing terminal commands, JSON, or clicks.
+4. **Tight Pacing & Sonic Cues:** Visual change every `5–15s`, zero dead air at `0:00`, clean audio transitions, and consistent voice cadence (written in natural spoken English—never raw file paths or unpronounceable jargon).
 
 ---
 
@@ -74,13 +75,16 @@ Run this **before** scripting any new episode:
 ### Workflow 2: Script Audit & Rewrite (One Section at a Time)
 When reviewing or drafting a script:
 1. Present and refine **one section at a time** (Hook → Beat 1 → Beat 2 → Mid-Roll → Payoff → End-Screen Bridge) so the user never gets hit with a wall of text.
-2. Score each draft on the **Brand & Retention Scorecard (0–10)**:
+2. **Dry Builder Humor & Dad Joke Pass (Mandatory for `@learnAIwithHappy`):**
+   * Tech/AI tutorials are traditionally stiff and dry—weave **3–5 crisp, deadpan humor beats** across an 8–10 minute episode (relatable builder pain, subtle self-deprecating moments, and clean groan-worthy dad jokes).
+   * Keep each joke **<= 1–2 sentences** so it boosts retention and warmth without slowing pacing; pair with a quick 1–2s Excalidraw visual gag where it lands naturally.
+3. Score each draft on the **Brand & Retention Scorecard (0–10)**:
    * **Packaging Alignment (0–2):** Does 0:00–0:15 immediately pay off the thumbnail/title?
-   * **Plain-English Clarity (0–2):** Zero unexplained jargon, natural spoken rhythm (TTS/voice-clone friendly).
+   * **Plain-English Clarity & Humor (0–2):** Zero unexplained jargon, natural spoken rhythm (TTS/voice-clone friendly), and 3–5 well-timed dry humor / dad-joke beats that make learning fun.
    * **Value Loop Tension (0–2):** Clear Setup → Tension → Payoff beats with at least 1 real gotcha/fix.
    * **Visual Rhythm (0–2):** Every spoken beat maps to a clear visual metaphor or live UI action (zero bullet-wall slides).
    * **Binge & Action Loop (0–2):** Strong `45%` comment question + cliffhanger bridge to next video + Shorts extraction points identified.
-3. Flag TTS / voice-clone pronunciation traps (acronyms, slashes, em-dashes before `AI`) and suggest spoken-text equivalents while keeping exact technical spelling on screen.
+4. Flag TTS / voice-clone pronunciation traps (acronyms, slashes, em-dashes before `AI`) and suggest spoken-text equivalents while keeping exact technical spelling on screen.
 
 ### Workflow 3: Brand Consistency Audit
 When auditing a finished thumbnail, video draft, or channel page:
