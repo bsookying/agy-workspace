@@ -29,6 +29,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -535,9 +536,24 @@ def copy_repo_to_local():
     deduplicate_stitch_plugin()
 
 
+def pull_remote_main(allow_missing_remote_branch: bool = False):
+    """Pull origin/main with --rebase and abort immediately on git/network/conflict errors."""
+    res = run_cmd(["git", "pull", "--rebase", "origin", "main"], cwd=SYNC_REPO_DIR, check=False)
+    if res.returncode == 0:
+        return
+    err_text = (res.stderr or res.stdout or "").strip()
+    if allow_missing_remote_branch and "couldn't find remote ref main" in err_text.lower():
+        return
+    print(
+        f"✗ `git pull --rebase origin main` failed in {SYNC_REPO_DIR} (exit {res.returncode}):\n{err_text}",
+        file=sys.stderr,
+    )
+    sys.exit(res.returncode or 1)
+
+
 def cmd_push(message: str = None):
     ensure_repo_initialized()
-    run_cmd(["git", "pull", "--rebase", "origin", "main"], cwd=SYNC_REPO_DIR, check=False)
+    pull_remote_main(allow_missing_remote_branch=True)
     copy_local_to_repo()
 
     run_cmd(["git", "add", "-A"], cwd=SYNC_REPO_DIR)
@@ -556,7 +572,7 @@ def cmd_push(message: str = None):
 
 def cmd_pull(skip_plugins: bool = False):
     ensure_repo_initialized()
-    run_cmd(["git", "pull", "--rebase", "origin", "main"], cwd=SYNC_REPO_DIR, check=False)
+    pull_remote_main(allow_missing_remote_branch=False)
     copy_repo_to_local()
     if not skip_plugins:
         cmd_plugins()
