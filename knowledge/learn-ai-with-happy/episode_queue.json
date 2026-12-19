@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:46:00-08:00",
+  "updated_at": "2026-12-19T20:39:34+00:00",
   "episodes": [
     {
       "id": "ep01_okf",
@@ -13,7 +13,7 @@
       "repo_path": "https://github.com/learnaiwithhappy/3-letters-okf-ai-memory",
       "video_id": "jDKuS53OJro",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T20:27:47+00:00"
     },
     {
       "id": "ep02_github",
@@ -21,13 +21,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series A: Builder #2",
       "title": "GitHub for AI Beginners: Save, Undo & Sync Any Project",
-      "stage": "qa_passed",
+      "stage": "staged_unlisted",
       "target_duration_min": 11.16,
       "hook_notes": "",
       "repo_path": "https://github.com/learnaiwithhappy/github-for-ai-beginners",
-      "video_id": "",
+      "video_id": "vt28NFUxF9I",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T20:27:56+00:00"
     },
     {
       "id": "ep03_memory_defense",
@@ -35,13 +35,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series B: Security #1",
       "title": "How Prompt Injection Poisons AI Memory (& 3 Guardrails)",
-      "stage": "qa_passed",
+      "stage": "staged_unlisted",
       "target_duration_min": 11.9,
       "hook_notes": "",
       "repo_path": "https://github.com/learnaiwithhappy/okf-v02-memory-defense",
-      "video_id": "",
+      "video_id": "6Fm_77oAZZk",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T20:28:06+00:00"
     },
     {
       "id": "ep01_colab",
@@ -49,13 +49,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series A: Builder #3",
       "title": "Connect Your AI Agent to Free Cloud Python (Colab MCP)",
-      "stage": "qa_passed",
+      "stage": "staged_unlisted",
       "target_duration_min": 9.9,
       "hook_notes": "",
       "repo_path": "https://github.com/learnaiwithhappy/colab-mcp-starter",
-      "video_id": "",
+      "video_id": "rKfKGE_VGEg",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T20:28:18+00:00"
     },
     {
       "id": "ep05_mcp_rugpull",
@@ -91,13 +91,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Learn with Antigravity #1",
       "title": "4 Habits That Stop AI Coding Chaos (Antigravity)",
-      "stage": "rendered",
+      "stage": "qa_passed",
       "target_duration_min": 11.5,
       "hook_notes": "Show AI guessing APIs vs. 4-part spec + AGENTS.md + /compact + /diff + /browser",
       "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
       "video_id": "",
-      "notes": "Sources: /prompting/, /context-and-tokens/, /how-agents-work/, /verification-and-guardrails/",
-      "updated_at": "2026-12-19T00:46:00-08:00"
+      "notes": "Multimodal QA PASSED via aistudio_cli.py (03:02-04:04, 07:06-08:02, 09:28-10:25 Shorts). Ready for voice clone / unlisted upload.",
+      "updated_at": "2026-12-19T20:39:34+00:00"
     },
     {
       "id": "ep08_lwa_knowledge_work",

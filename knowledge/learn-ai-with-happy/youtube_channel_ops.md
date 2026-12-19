@@ -33,7 +33,10 @@ timestamp: 2026-11-27T10:26:00-08:00
 | Video | ID | URL | Studio Edit | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | AI Agent Builder Bootcamp — 2-Minute Start Here Overview | `lAUQLlpouUo` | `https://youtu.be/lAUQLlpouUo` | `https://studio.youtube.com/video/lAUQLlpouUo/edit` | Embedded in `bsookying/ai-bootcamp` `README.md` |
-| 3 Letters That Fixed My AI Memory & Token Problem (OKF Video #1) | `jDKuS53OJro` | `https://youtu.be/jDKuS53OJro` | `https://studio.youtube.com/video/jDKuS53OJro/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); Final Locked Master V20 (`09:59`, Ep 2 GitHub outro) + full Show Notes + neon OKF thumbnail |
+| 3 Letters That Fixed My AI Memory & Token Problem (OKF Video #1 / Buffer #1) | `jDKuS53OJro` | `https://youtu.be/jDKuS53OJro` | `https://studio.youtube.com/video/jDKuS53OJro/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); V20 metadata & `thumb_D_neon_okf.jpg` synced (`09:59`) |
+| GitHub for AI Beginners: Save, Undo & Sync Any Project (Buffer #2) | `vt28NFUxF9I` | `https://youtu.be/vt28NFUxF9I` | `https://studio.youtube.com/video/vt28NFUxF9I/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); `ep02_github_draft_v1.mp4` (`11:09`) + `thumb_A_win_mac_git.png` |
+| How Prompt Injection Poisons AI Memory (& 3 Guardrails) (Buffer #3) | `6Fm_77oAZZk` | `https://youtu.be/6Fm_77oAZZk` | `https://studio.youtube.com/video/6Fm_77oAZZk/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); `ep03_memory_defense_master_v1.mp4` (`11:41`) + `thumb_A_hidden_pdf_trap.png` |
+| Connect Your AI Agent to Free Cloud Python (Colab MCP) (Buffer #4) | `rKfKGE_VGEg` | `https://youtu.be/rKfKGE_VGEg` | `https://studio.youtube.com/video/rKfKGE_VGEg/edit` | Staged `unlisted` on `@LearnAIwithHappy` (`UC7kfCsqqwIcAUk21EXi4j1w`); `ep01_colab_draft_v3.mp4` (`09:54`) + `thumb_A_free_cloud_python.png` |
 
 ## Replicating on macOS
 1. Copy secret/token files securely via `scp` over LAN (copying `token.json` and `youtube_token.json` carries over the `@LearnAIwithHappy` Brand Account grant with **zero browser re-auth** needed):

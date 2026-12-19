@@ -23,9 +23,9 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`12.66 cr`** (`67` turns · `126,639` tok) | `22 cr` | `9.37 cr` | `[███████░░░░░] 57.5%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`55.47 cr`** (`327` turns · `554,709` tok) | `88 cr` | `32.65 cr` | `[████████░░░░] 62.9%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`282.46 cr`** (`1584` turns · `2,824,616` tok) | `634 cr` | `351.94 cr` | `[█████░░░░░░░] 44.5%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`15.14 cr`** (`82` turns · `151,384` tok) | `22 cr` | `6.89 cr` | `[████████░░░░] 68.7%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`57.95 cr`** (`342` turns · `579,454` tok) | `88 cr` | `30.17 cr` | `[████████░░░░] 65.8%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`277.97 cr`** (`1569` turns · `2,779,717` tok) | `634 cr` | `356.43 cr` | `[█████░░░░░░░] 43.8%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-12-11 19:53` | AGY Dashboard PRD gap analysis & OKF scope lock | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `274` | `316` | `289,730` | **`2.32 cr`** | None (Direct) | Claude Opus 5.5 — multi-doc PRD vs. plan synthesis |
 | `2026-12-11 20:35` | AGY Dashboard v3 Phase 1A: Stitch mockups (CVD-safe Focus Cards) & DESIGN.md | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `310` | `378` | `327,248` | **`8.18 cr`** | None (Direct) | Gemini 4 Carbon — 0.25x weight multimodal review + Stitch orchestration |
 | `2026-12-11 21:07` | AGY Dashboard v3 Phase 1B Build (meter fix, modular web/ UI, CVD tokens, CSP static server) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `337` | `448` | `413,917` | **`10.35 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) or Claude Sonnet 5.5 — ideal 4x lighter credit spend for multi-file Python/HTML/CSS/JS build & TDD |
 | `2026-12-11 21:34` | AGY Dashboard v3 Phase 1C (Playwright Audit, Polish & Push) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `367` | `547` | `460,459` | **`46.05 cr`** | None (Direct) | Gemini 4 Neon / Claude Opus 5.5 — multimodal screenshot review & a11y/UX polish |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-18 18:21` | mdBook YouTube Companion Prototype (@LearnAIwithHappy) | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `47` | `72` | `66,941` | **`6.69 cr`** | None (Direct) | Orchestrator (Carbon) — efficient Planner + Hydrogen Executor fit for doc/web prototyping |
 | `2026-12-19 09:26` | Learn with Antigravity Ep 1 (ep07_lwa_foundations) Repo Publish & Master V1 Render | `Orchestrator (Neon)` | **Argon (Pro)** | `97` | `181` | `163,807` | **`16.38 cr`** | Antigravity Docs Browser Researcher (browser:inherit), Antigravity Learn Docs Crawler (browser:inherit), Antigravity Learn Docs Crawler (browser:inherit) | Orchestrator (Carbon) — fast multi-file pipeline + Hydrogen execution |
 | `2026-12-19 12:12` | Session Wrap-Up: Learn with Antigravity Ep 1, ElevenLabs v4 Dual-Engine Wiring & OKF Sync | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) — efficient Carbon Planner + Hydrogen Executor split |
+| `2026-12-19 12:56` | Stage Launch Buffer 1-4 unlisted & LWA Ep 1 multimodal QA | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) + Gemini 3.8 Flash via aistudio_cli.py - Hydrogen executed API uploads/doc sync lightly while AI Studio handled MP4 QA |
