@@ -19,13 +19,13 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ## 1. Live Quota Utilization Dashboard (Active Model: `Orchestrator (Neon)`)
 
-✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
+⚠️ **QUOTA NOTICE (>=70%)**: Rolling usage is above 70%. Prefer **`flash` (`Carbon`)** and **`flash_lite` (`Hydrogen`)** for file searches, test runs, and UI edits.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`15.14 cr`** (`82` turns · `151,384` tok) | `22 cr` | `6.89 cr` | `[████████░░░░] 68.7%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`57.95 cr`** (`342` turns · `579,454` tok) | `88 cr` | `30.17 cr` | `[████████░░░░] 65.8%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`277.97 cr`** (`1569` turns · `2,779,717` tok) | `634 cr` | `356.43 cr` | `[█████░░░░░░░] 43.8%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`17.93 cr`** (`92` turns · `179,268` tok) | `22 cr` | `4.10 cr` | `[██████████░░] 81.4%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`60.73 cr`** (`352` turns · `607,338` tok) | `88 cr` | `27.39 cr` | `[████████░░░░] 68.9%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`274.03 cr`** (`1544` turns · `2,740,336` tok) | `634 cr` | `360.37 cr` | `[█████░░░░░░░] 43.2%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-12-11 20:35` | AGY Dashboard v3 Phase 1A: Stitch mockups (CVD-safe Focus Cards) & DESIGN.md | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `310` | `378` | `327,248` | **`8.18 cr`** | None (Direct) | Gemini 4 Carbon — 0.25x weight multimodal review + Stitch orchestration |
 | `2026-12-11 21:07` | AGY Dashboard v3 Phase 1B Build (meter fix, modular web/ UI, CVD tokens, CSP static server) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `337` | `448` | `413,917` | **`10.35 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) or Claude Sonnet 5.5 — ideal 4x lighter credit spend for multi-file Python/HTML/CSS/JS build & TDD |
 | `2026-12-11 21:34` | AGY Dashboard v3 Phase 1C (Playwright Audit, Polish & Push) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `367` | `547` | `460,459` | **`46.05 cr`** | None (Direct) | Gemini 4 Neon / Claude Opus 5.5 — multimodal screenshot review & a11y/UX polish |
 | `2026-12-11 21:43` | AGY Dashboard v3.1 security design | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `382` | `571` | `484,621` | **`48.46 cr`** | None (Direct) | Claude Opus 5.5 — security threat modelling on the separate Claude pool while Gemini 5h was at 87% |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-19 09:26` | Learn with Antigravity Ep 1 (ep07_lwa_foundations) Repo Publish & Master V1 Render | `Orchestrator (Neon)` | **Argon (Pro)** | `97` | `181` | `163,807` | **`16.38 cr`** | Antigravity Docs Browser Researcher (browser:inherit), Antigravity Learn Docs Crawler (browser:inherit), Antigravity Learn Docs Crawler (browser:inherit) | Orchestrator (Carbon) — fast multi-file pipeline + Hydrogen execution |
 | `2026-12-19 12:12` | Session Wrap-Up: Learn with Antigravity Ep 1, ElevenLabs v4 Dual-Engine Wiring & OKF Sync | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) — efficient Carbon Planner + Hydrogen Executor split |
 | `2026-12-19 12:56` | Stage Launch Buffer 1-4 unlisted & LWA Ep 1 multimodal QA | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) + Gemini 3.8 Flash via aistudio_cli.py - Hydrogen executed API uploads/doc sync lightly while AI Studio handled MP4 QA |
+| `2026-12-19 14:01` | OKF index refresh & complete session handover wrapup | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) / Gemini 4 Hydrogen - lightweight doc and git sync |
