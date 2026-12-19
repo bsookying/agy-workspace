@@ -33,6 +33,16 @@ Personal mastery curriculum, Living Resume proof track, and faceless YouTube epi
 
 ## Future Series Backlog (After Mastering Caldera Season 1)
 
+### Antigravity CLI Context Management, Power Habits & Low-Vision Themes (Episode + Shorts Seed)
+* **Status**: Backlog *(Idea Logged — 1 Standalone Episode + 3 Shorts)*
+* **Spec**: [Antigravity CLI Context Management & CLI Tips](./agy_context_management_and_cli_tips.md)
+* **Core Concept**: Plain-English guide treating the context window like RAM (`/context`, `/compact`, `/btw`, `/new`, `Esc` `Esc` rewind, isolated `research` subagents, and lossless resets via Markdown `log.md`), plus a bonus `/theme` & high-contrast terminal accessibility tip for tired or low-vision eyes.
+
+### Everyday Gemini: Simple Automations for Real Life (AI Beginners Series)
+* **Status**: Backlog *(Idea Logged — 8-Part Beginner Series)*
+* **Spec**: [Everyday Gemini Automation Series](./everyday_gemini_automation_series.md)
+* **Core Concept**: 8 everyday, zero-code-to-5-minute workflows combining **Gemini Live** (voice + camera) with **Gmail, Calendar, Maps, Keep/Tasks, Docs, Sheets, Drive, YouTube, Gemini Notebook *(formerly NotebookLM)*, and Google Home** for AI beginners.
+
 ### My Killer AI Setup — The Connected Portable Ecosystem (Mini-Series)
 * **Status**: Active (2-Part Google AI Pro Mini-Series Drafted + `ep01`–`ep03`)
 * **Core Concept**: Show how **GitHub + OKF (`docs/`) + Dual-Pool Gemini + Claude 5.5 inside Antigravity + Gemini Notebook (formerly NotebookLM) + `nlm` MCP bridge + AI Studio CLI + Two-Pass Studio (`produce_track1.py` / `studio_viewer.py` `:8767`)** tie together into one portable Windows ↔ Mac personal AI operating system.
