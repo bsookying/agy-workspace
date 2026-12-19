@@ -17,15 +17,15 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Argon (Medium)`)
+## 1. Live Quota Utilization Dashboard (Active Model: `Orchestrator (Neon)`)
 
 ✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`7.71 cr`** (`42` turns · `77,077` tok) | `22 cr` | `14.32 cr` | `[████░░░░░░░░] 35.0%` | 🟢 HEALTHY |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`60.46 cr`** (`287` turns · `604,623` tok) | `88 cr` | `27.66 cr` | `[████████░░░░] 68.6%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`66.01 cr`** (`321` turns · `660,056` tok) | `634 cr` | `568.39 cr` | `[█░░░░░░░░░░░] 10.4%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`12.66 cr`** (`67` turns · `126,639` tok) | `22 cr` | `9.37 cr` | `[███████░░░░░] 57.5%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`55.47 cr`** (`327` turns · `554,709` tok) | `88 cr` | `32.65 cr` | `[████████░░░░] 62.9%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`282.46 cr`** (`1584` turns · `2,824,616` tok) | `634 cr` | `351.94 cr` | `[█████░░░░░░░] 44.5%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,9 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-12-10 22:58` | AGY Dashboard v2.1 Coach + git identity + v3 planning backlog | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `169` | `206` | `195,877` | **`19.59 cr`** | None (Direct) | Claude Sonnet 5.5 — backlog capture and docs are light; Sonnet on the separate Claude pool is cheaper than Opus |
-| `2026-12-10 23:31` | AGY Dashboard v3 /plan & Mac Handover | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `226` | `262` | `252,928` | **`2.02 cr`** | None (Direct) | Claude Opus 5.5 — multi-decision planning synthesis |
-| `2026-12-11 07:30` | AGY Dashboard v3 /plan + NotebookLM Deep Dive & Wrapup | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `243` | `281` | `266,493` | **`2.13 cr`** | None (Direct) | Claude Opus 5.5 (/plan) + Gemini 4 Hydrogen (logging, NotebookLM & wrapup) |
 | `2026-12-11 19:53` | AGY Dashboard PRD gap analysis & OKF scope lock | `Gemini 4 Hydrogen (Medium)` | **Hydrogen (Flash-Lite)** | `274` | `316` | `289,730` | **`2.32 cr`** | None (Direct) | Claude Opus 5.5 — multi-doc PRD vs. plan synthesis |
 | `2026-12-11 20:35` | AGY Dashboard v3 Phase 1A: Stitch mockups (CVD-safe Focus Cards) & DESIGN.md | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `310` | `378` | `327,248` | **`8.18 cr`** | None (Direct) | Gemini 4 Carbon — 0.25x weight multimodal review + Stitch orchestration |
 | `2026-12-11 21:07` | AGY Dashboard v3 Phase 1B Build (meter fix, modular web/ UI, CVD tokens, CSP static server) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `337` | `448` | `413,917` | **`10.35 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) or Claude Sonnet 5.5 — ideal 4x lighter credit spend for multi-file Python/HTML/CSS/JS build & TDD |
@@ -63,3 +60,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-17 15:48` | Phase 3 Complete: Buffer #3 Hybrid OKF v0.2 + RAG Lab Live & Master MP4 Rendered | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `267` | `531` | `558,007` | **`55.80 cr`** | None (Direct) | Gemini 4 Neon — Phase 4 native multimodal MP4/CTV QA & guarded mcp-yt-studio unlisted staging |
 | `2026-12-17 16:44` | Phase 4 Part A: Multimodal MP4 QA, Buffer #3 TTS Phonetic Repair & 4/4 Guarded Preflight Dry-Runs | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `298` | `597` | `616,995` | **`61.70 cr`** | None (Direct) | Gemini 4 Neon — completed multimodal MP4/CTV inspection; light execution follow-up only after OAuth approval |
 | `2026-12-17 21:12` | Session Wrap-Up: Log @LearnAIwithHappy 4-Video Launch Buffer, Master OKF Catalog & Verified OAuth Handover | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `321` | `635` | `660,413` | **`66.04 cr`** | None (Direct) | Orchestrator (Carbon) — lightweight OKF handover logging, 10-repo Drive sync, and AGY workspace push |
+| `2026-12-18 18:21` | mdBook YouTube Companion Prototype (@LearnAIwithHappy) | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `47` | `72` | `66,941` | **`6.69 cr`** | None (Direct) | Orchestrator (Carbon) — efficient Planner + Hydrogen Executor fit for doc/web prototyping |
+| `2026-12-19 09:26` | Learn with Antigravity Ep 1 (ep07_lwa_foundations) Repo Publish & Master V1 Render | `Orchestrator (Neon)` | **Argon (Pro)** | `97` | `181` | `163,807` | **`16.38 cr`** | Antigravity Docs Browser Researcher (browser:inherit), Antigravity Learn Docs Crawler (browser:inherit), Antigravity Learn Docs Crawler (browser:inherit) | Orchestrator (Carbon) — fast multi-file pipeline + Hydrogen execution |
+| `2026-12-19 12:12` | Session Wrap-Up: Learn with Antigravity Ep 1, ElevenLabs v4 Dual-Engine Wiring & OKF Sync | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) — efficient Carbon Planner + Hydrogen Executor split |

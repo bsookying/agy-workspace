@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T00:32:38+00:00",
+  "updated_at": "2026-12-19T00:46:00-08:00",
   "episodes": [
     {
       "id": "ep01_okf",
@@ -84,6 +84,104 @@
       "video_id": "",
       "notes": "",
       "updated_at": "2026-12-18T00:32:38+00:00"
+    },
+    {
+      "id": "ep07_lwa_foundations",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #1",
+      "title": "4 Habits That Stop AI Coding Chaos (Antigravity)",
+      "stage": "rendered",
+      "target_duration_min": 11.5,
+      "hook_notes": "Show AI guessing APIs vs. 4-part spec + AGENTS.md + /compact + /diff + /browser",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "Sources: /prompting/, /context-and-tokens/, /how-agents-work/, /verification-and-guardrails/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
+    },
+    {
+      "id": "ep08_lwa_knowledge_work",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #2",
+      "title": "One AI Workspace for Docs, Sheets & Gmail (No Code)",
+      "stage": "idea",
+      "target_duration_min": 12.0,
+      "hook_notes": "4 messy fictional files -> 1-page brief + 4-tab /generative_ui hub + unsent Gmail draft",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "App-first, fictional local sample packets only (zero real Drive/Gmail PII). Sources: /knowledge-work/, /draft-a-launch-brief/, /build-interactive-quarterly-review/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
+    },
+    {
+      "id": "ep09_lwa_workflows",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #3",
+      "title": "Pick the Right Antigravity Setup for Any Job",
+      "stage": "idea",
+      "target_duration_min": 11.0,
+      "hook_notes": "Stop using /swarm for a 1-file fix; App vs CLI vs IDE vs SDK + 5 agent patterns",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "Sources: /choosing-a-surface/, /extending-antigravity/, /choosing-an-agent-pattern/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
+    },
+    {
+      "id": "ep10_lwa_3d_world",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #4",
+      "title": "Build a Playable 3D World in 1 Swarm Prompt",
+      "stage": "idea",
+      "target_duration_min": 12.0,
+      "hook_notes": "Empty folder -> Skycrest Archipelago (Three.js, 3 sky presets) via /swarm + /browser",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "CLI-first (agy) + quick App equivalent. Source: /build-3d-browser-world/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
+    },
+    {
+      "id": "ep11_lwa_bounce_odds",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #5",
+      "title": "Plan-First Game Dev: Live Odds App Without Spaghetti",
+      "stage": "idea",
+      "target_duration_min": 11.5,
+      "hook_notes": "BounceOdds zero-dep Node + Canvas + SSE + 3 bots locked via /plan + /browser",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "CLI-first (agy) + quick App equivalent. Source: /build-live-bouncing-ball-odds-game/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
+    },
+    {
+      "id": "ep12_lwa_3d_poster",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #6",
+      "title": "Split Any Flat Image Into 3D Layers (With Undo)",
+      "stage": "idea",
+      "target_duration_min": 11.0,
+      "hook_notes": "Kyoto Twilight 4-layer 3D poster + neon glitch + /rewind rollback + /copy btw",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "CLI-first (agy) + quick App equivalent. Source: /build-3d-pop-out-poster-studio/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
+    },
+    {
+      "id": "ep13_lwa_remote_auto",
+      "channel": "learnai",
+      "channel_handle": "@LearnAIwithHappy",
+      "series": "Learn with Antigravity #7",
+      "title": "Run AI Agents Remotely & Overnight (Safely)",
+      "stage": "idea",
+      "target_duration_min": 12.0,
+      "hook_notes": "SSH vs Remote Control vs Remote Agents + /schedule, /automation, agy -p --sandbox",
+      "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
+      "video_id": "",
+      "notes": "Bridges into Series B Security Labs. Sources: /working-remotely/, /permissions-and-unattended-runs/",
+      "updated_at": "2026-12-19T00:46:00-08:00"
     }
   ]
 }

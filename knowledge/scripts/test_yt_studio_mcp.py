@@ -254,6 +254,27 @@ class TestYtStudioMcp(unittest.TestCase):
                     )
                 self.assertIn("CHANNEL LOCK ABORT", str(ctx.exception))
 
+    def test_eleven_v4_preflight_rules(self):
+        res_bad = mcp.tool_episode_preflight(
+            channel="learnai",
+            title="Clean Title For Eleven V4 Check",
+            description="Clean description",
+            eleven_v4_text='Wait <break time="1.0s" /> [standing] let us check bsookying.',
+        )
+        self.assertFalse(res_bad["ok"])
+        self.assertTrue(any("SSML" in e for e in res_bad["errors"]))
+        self.assertTrue(any("non-auditory" in e for e in res_bad["errors"]))
+        self.assertTrue(any("personal_github_handle" in e for e in res_bad["errors"]))
+
+        res_ok = mcp.tool_episode_preflight(
+            channel="learnai",
+            title="Clean Title For Eleven V4 Check",
+            description="Clean description",
+            eleven_v4_text='[deadpan] Stop repeating commands... try "/ˌbaɪoʊˈkemɪstri/" cleanly.',
+        )
+        self.assertTrue(res_ok["ok"])
+        self.assertEqual(res_ok["errors"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

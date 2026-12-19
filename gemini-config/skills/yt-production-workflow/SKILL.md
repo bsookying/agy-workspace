@@ -71,9 +71,10 @@ This skill connects **research, Gemini Notebook grounding, script locking, visua
 ### Stage 3 — Script Lock Gate (Hard Human Approval)
 1. Draft narration in plain human English + matching shot list, reviewed **one section at a time** (Hook → Beat 1 → ... → Outro).
 2. **Dry Builder Humor Pass (`4–5` beats max per 10-min video):** Relatable builder pain, deadpan narration backed by a visual punchline, and honest 1-line asides — ~1 light beat every 2 minutes, never cheesy puns.
-3. **TTS & Narration Polish:**
-   - Prefer **real mic voiceover** when recording live OBS/Resolve beats to minimize YPP synthetic-content risk.
-   - For Chirp 3 HD TTS drafts (`tts_cli.py`), substitute phonetic `"Yammel"` for `YAML` in spoken text (keep `YAML` on screen), expand `~/` paths into plain English, and avoid `— AI` em-dashes before acronyms.
+3. **TTS & Narration Polish (Dual-Engine: `Chirp 3: HD` Draft + `ElevenLabs eleven_v4` Master):**
+   - Prefer **real mic voiceover** when recording live OBS/Resolve beats, or a **cloned host voice on ElevenLabs `eleven_v4`** (`ELEVENLABS_VOICE_ID`) once trained, to minimize YPP synthetic-content risk.
+   - For `$0` **Chirp 3: HD** timing drafts (`tts_cli.py`), substitute phonetic `"Yammel"` for `YAML` in spoken text (`tts_text`), expand `~/` paths into plain English, and avoid `— AI` em-dashes before acronyms.
+   - For **ElevenLabs `eleven_v4`** (`eleven_v4_text` + `scripts/elevenlabs_tts.py`), **never** use SSML `<break>` or XML `<phoneme>` tags (use restrained auditory `[audio tags]` like `[thoughtful]`, `[deadpan]`, `[short pause]`, ellipses `...`, CAPS emphasis, and inline `"/IPA/"` slashes with stress markers). Always preview character counts via `--dry-run` / `estimate` first and pass `--confirm-credits` only when authorized (`with_raw_response` logs `character-cost` to `output/.elevenlabs_cost_ledger.jsonl`).
 4. **Hard Lock:** Zero browser captures, TTS generation, or video renders until the user approves the script and shot list (`stage="script_locked"`).
 
 ### Stage 4 — Visuals & Voice (Visual Thinker Standard)

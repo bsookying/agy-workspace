@@ -87,6 +87,11 @@ YAML_RAW_RE = re.compile(r"\bYAML\b")
 TILDE_HOME_RE = re.compile(r"~/")
 EMDASH_AI_RE = re.compile(r"—\s*AI\b")
 SPOKEN_V_VERSUS_RE = re.compile(r"\bv\s+(?:zero|one|two|three|four|five)\b", re.IGNORECASE)
+ELEVEN_SSML_TAG_RE = re.compile(r"<\s*(?:break|phoneme|lexeme)\b", re.IGNORECASE)
+ELEVEN_BAD_AUDIO_TAG_RE = re.compile(
+    r"\[\s*(?:standing|grinning|pacing|music|smiling|nodding|pointing|walking)\s*\]",
+    re.IGNORECASE,
+)
 
 
 def _resolve_channel(channel: str | None) -> dict[str, Any]:
@@ -252,6 +257,7 @@ def tool_episode_preflight(
     description: str = "",
     tags: list[str] | None = None,
     script_text: str = "",
+    eleven_v4_text: str = "",
     script_path: str = "",
     render_script_path: str = "",
     thumbnail_path: str = "",
@@ -303,6 +309,7 @@ def tool_episode_preflight(
             ("description", sanitized_description),
             ("tags", tags_joined),
             ("script", combined_script),
+            ("eleven_v4_text", eleven_v4_text),
         ):
             if val and tm_re.search(val):
                 errors.append(f"Forbidden third-party trademark '{tm}' found in {fname} for {prof['handle']}.")
@@ -313,8 +320,22 @@ def tool_episode_preflight(
         ("description", sanitized_description),
         ("tags", tags_joined),
         ("script", combined_script),
+        ("eleven_v4_text", eleven_v4_text),
     ):
         _scan_opsec(val, fname, errors)
+
+    # 5b. ElevenLabs eleven_v4 tag validation
+    if eleven_v4_text:
+        if ELEVEN_SSML_TAG_RE.search(eleven_v4_text):
+            errors.append(
+                "eleven_v4_text contains unsupported SSML <break>/<phoneme>/<lexeme> tag; "
+                "use [short pause], ellipses (...), or \"/IPA/\" slashes."
+            )
+        if ELEVEN_BAD_AUDIO_TAG_RE.search(eleven_v4_text):
+            errors.append(
+                "eleven_v4_text contains non-auditory stage tag(s) (e.g. [standing], [music]); "
+                "use vocal delivery directions only."
+            )
 
     # 6. YPP duration target check (>= 8:30 / 510s for long-form)
     if duration_seconds is not None:
@@ -742,6 +763,7 @@ TOOLS: list[dict[str, Any]] = [
                 "description": {"type": "string"},
                 "tags": {"type": "array", "items": {"type": "string"}},
                 "script_text": {"type": "string"},
+                "eleven_v4_text": {"type": "string"},
                 "script_path": {"type": "string"},
                 "render_script_path": {"type": "string"},
                 "thumbnail_path": {"type": "string"},
