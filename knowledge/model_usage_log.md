@@ -17,15 +17,15 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 ---
 
-## 1. Live Quota Utilization Dashboard (Active Model: `Orchestrator (Neon)`)
+## 1. Live Quota Utilization Dashboard (Active Model: `Gemini 4 Argon (Medium)`)
 
-⚠️ **QUOTA NOTICE (>=70%)**: Rolling usage is above 70%. Prefer **`flash` (`Carbon`)** and **`flash_lite` (`Hydrogen`)** for file searches, test runs, and UI edits.
+✅ **QUOTA HEALTHY (<70%)**: Safe to keep top-level model on **`Gemini 4 Argon (Medium/High)`** while delegating searches/edits to **`Carbon`** and **`Hydrogen`** subagents.
 
 | Quota Window | Used Credits | Quota Budget | Remaining | Utilization | Status & Auto-Routing Recommendation |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Rolling 5-Hour Window** *(Burst Quota)* | **`17.93 cr`** (`92` turns · `179,268` tok) | `22 cr` | `4.10 cr` | `[██████████░░] 81.4%` | 🟡 HIGH (Delegate via Carbon/Hydrogen) |
-| **Rolling 24-Hour Window** *(Daily Quota)* | **`60.73 cr`** (`352` turns · `607,338` tok) | `88 cr` | `27.39 cr` | `[████████░░░░] 68.9%` | 🟢 HEALTHY |
-| **Rolling 7-Day Window** *(Weekly Quota)* | **`274.03 cr`** (`1544` turns · `2,740,336` tok) | `634 cr` | `360.37 cr` | `[█████░░░░░░░] 43.2%` | 🟢 HEALTHY |
+| **Rolling 5-Hour Window** *(Burst Quota)* | **`2.71 cr`** (`7` turns · `27,058` tok) | `22 cr` | `19.32 cr` | `[█░░░░░░░░░░░] 12.3%` | 🟢 HEALTHY |
+| **Rolling 24-Hour Window** *(Daily Quota)* | **`2.71 cr`** (`7` turns · `27,058` tok) | `88 cr` | `85.41 cr` | `[░░░░░░░░░░░░] 3.1%` | 🟢 HEALTHY |
+| **Rolling 7-Day Window** *(Weekly Quota)* | **`31.34 cr`** (`183` turns · `313,419` tok) | `634 cr` | `603.06 cr` | `[█░░░░░░░░░░░] 4.9%` | 🟢 HEALTHY |
 
 ---
 
@@ -33,7 +33,6 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 
 | Timestamp | Task / Milestone | Primary Model | Tier | Turns | Tool Calls | Est. Tokens | Est. Credit Units | Subagents Invoked | Recommended Model |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `2026-12-11 21:07` | AGY Dashboard v3 Phase 1B Build (meter fix, modular web/ UI, CVD tokens, CSP static server) | `Gemini 4 Carbon (Medium)` | **Carbon (Flash)** | `337` | `448` | `413,917` | **`10.35 cr`** | None (Direct) | Gemini 4 Carbon (0.25x) or Claude Sonnet 5.5 — ideal 4x lighter credit spend for multi-file Python/HTML/CSS/JS build & TDD |
 | `2026-12-11 21:34` | AGY Dashboard v3 Phase 1C (Playwright Audit, Polish & Push) | `Gemini 4 Neon (Medium)` | **Argon (Pro)** | `367` | `547` | `460,459` | **`46.05 cr`** | None (Direct) | Gemini 4 Neon / Claude Opus 5.5 — multimodal screenshot review & a11y/UX polish |
 | `2026-12-11 21:43` | AGY Dashboard v3.1 security design | `Claude Opus 5.5 (Medium)` | **Argon (Pro)** | `382` | `571` | `484,621` | **`48.46 cr`** | None (Direct) | Claude Opus 5.5 — security threat modelling on the separate Claude pool while Gemini 5h was at 87% |
 | `2026-12-11 22:50` | AGY Dashboard v3.1 — Safe Write Backend, Quota Calibration & Tests | `Orchestrator (Neon)` | **Argon (Pro)** | `450` | `716` | `627,955` | **`62.80 cr`** | None (Direct) | Orchestrator (Carbon + Hydrogen) — planner/executor split for spec-driven backend + UI build |
@@ -63,3 +62,4 @@ Tracks real-time rolling quota utilization and per-task credit spend across **Ar
 | `2026-12-19 12:12` | Session Wrap-Up: Learn with Antigravity Ep 1, ElevenLabs v4 Dual-Engine Wiring & OKF Sync | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) — efficient Carbon Planner + Hydrogen Executor split |
 | `2026-12-19 12:56` | Stage Launch Buffer 1-4 unlisted & LWA Ep 1 multimodal QA | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) + Gemini 3.8 Flash via aistudio_cli.py - Hydrogen executed API uploads/doc sync lightly while AI Studio handled MP4 QA |
 | `2026-12-19 14:01` | OKF index refresh & complete session handover wrapup | `Orchestrator (Neon)` | **Argon (Pro)** | `7` | `16` | `26,651` | **`2.67 cr`** | None (Direct) | Orchestrator (Carbon) / Gemini 4 Hydrogen - lightweight doc and git sync |
+| `2026-12-21 17:07` | ElevenLabs Account/PVC Audit, ep01_okf_v2 Scene 1 Voice Preview & Windows Audiate/Fifine Studio Fixes | `Gemini 4 Argon (Medium)` | **Argon (Pro)** | `183` | `274` | `313,611` | **`31.36 cr`** | Farm Ram Gag Artist (image-generator:inherit), Diner Menu Gag Artist (image-generator:inherit), Squished Robot Gag Artist (image-generator:inherit), Brain USB Gag Artist (image-generator:inherit) | Orchestrator (Carbon) or Claude Sonnet 5.5 — lightweight CLI diagnostics, 1-scene TTS preview, and OKF handover logging |

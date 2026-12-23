@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:46:00-08:00",
+  "updated_at": "2026-12-21T17:05:00-08:00",
   "episodes": [
     {
       "id": "ep01_okf",
@@ -7,13 +7,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series A: Builder #1",
       "title": "Every AI Project Needs This! (Step-by-Step Setup)",
-      "stage": "script_locked",
-      "target_duration_min": 8.6,
+      "stage": "qa_passed",
+      "target_duration_min": 8.92,
       "hook_notes": "MacBook downstairs -> Windows PC upstairs -> 5s 'catch me up' live proof -> Day-3 Wall -> 3 files (OKF) + dry humor & 6-layer visuals",
       "repo_path": "https://github.com/learnaiwithhappy/3-letters-okf-ai-memory",
       "video_id": "jDKuS53OJro",
-      "notes": "V2 script & 6-layer shotlist locked in applied-ai-engineering/youtube/episodes/ep01_okf_v2_script_and_shotlist.md (ElevenLabs voice clone + StickCast + Nano Banana gags + Kinetic + Live Terminal). Legacy V20 stays unlisted at jDKuS53OJro until V2 replaces it.",
-      "updated_at": "2026-12-19T14:09:00-08:00"
+      "notes": "V2 6-layer master built & multimodal QA PASS (output/ep01_okf_v2/ep01_okf_v2_master_v1.mp4, 41.16 MB, 08:55, :8773 Studio). Scene 1 live-voiced with 'My own voice 1' (LBmZZcVURlCUOick5RMV) on eleven_v4 (217 credits; 37,770/40,000 remaining; grandfathered 227 MB PVC 'Pro clone test' sOX1pyTxJnU7KoPm20Vm available for A/B). Legacy V20 stays unlisted at jDKuS53OJro until V2 replaces it.",
+      "updated_at": "2026-12-21T17:05:00-08:00"
     },
     {
       "id": "ep02_github",
@@ -21,13 +21,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series A: Builder #2",
       "title": "GitHub for AI Beginners: Save, Undo & Sync Any Project",
-      "stage": "qa_passed",
+      "stage": "staged_unlisted",
       "target_duration_min": 11.16,
       "hook_notes": "",
       "repo_path": "https://github.com/learnaiwithhappy/github-for-ai-beginners",
-      "video_id": "",
+      "video_id": "vt28NFUxF9I",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T18:00:00-08:00"
     },
     {
       "id": "ep03_memory_defense",
@@ -35,13 +35,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series B: Security #1",
       "title": "How Prompt Injection Poisons AI Memory (& 3 Guardrails)",
-      "stage": "qa_passed",
+      "stage": "staged_unlisted",
       "target_duration_min": 11.9,
       "hook_notes": "",
       "repo_path": "https://github.com/learnaiwithhappy/okf-v02-memory-defense",
-      "video_id": "",
+      "video_id": "6Fm_77oAZZk",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T18:00:00-08:00"
     },
     {
       "id": "ep01_colab",
@@ -49,13 +49,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Series A: Builder #3",
       "title": "Connect Your AI Agent to Free Cloud Python (Colab MCP)",
-      "stage": "qa_passed",
+      "stage": "staged_unlisted",
       "target_duration_min": 9.9,
       "hook_notes": "",
       "repo_path": "https://github.com/learnaiwithhappy/colab-mcp-starter",
-      "video_id": "",
+      "video_id": "rKfKGE_VGEg",
       "notes": "",
-      "updated_at": "2026-12-18T00:32:38+00:00"
+      "updated_at": "2026-12-19T18:00:00-08:00"
     },
     {
       "id": "ep05_mcp_rugpull",
@@ -91,13 +91,13 @@
       "channel_handle": "@LearnAIwithHappy",
       "series": "Learn with Antigravity #1",
       "title": "4 Habits That Stop AI Coding Chaos (Antigravity)",
-      "stage": "rendered",
-      "target_duration_min": 11.5,
+      "stage": "qa_passed",
+      "target_duration_min": 11.68,
       "hook_notes": "Show AI guessing APIs vs. 4-part spec + AGENTS.md + /compact + /diff + /browser",
       "repo_path": "https://github.com/learnaiwithhappy/learn-with-antigravity",
       "video_id": "",
-      "notes": "Sources: /prompting/, /context-and-tokens/, /how-agents-work/, /verification-and-guardrails/",
-      "updated_at": "2026-12-19T00:46:00-08:00"
+      "notes": "Master V1 (39.19 MB, 11:41) passed aistudio_cli.py multimodal QA (:8772 Studio, 10,787 chars eleven_v4_text ready; Shorts 03:02-04:04, 07:06-08:02, 09:28-10:25). Sources: /prompting/, /context-and-tokens/, /how-agents-work/, /verification-and-guardrails/",
+      "updated_at": "2026-12-19T18:00:00-08:00"
     },
     {
       "id": "ep08_lwa_knowledge_work",
